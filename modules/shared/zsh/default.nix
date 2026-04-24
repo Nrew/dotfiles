@@ -72,7 +72,7 @@
       # Input/Output
       setopt CORRECT              # Command correction
       setopt INTERACTIVE_COMMENTS # Allow comments in interactive shell
-      setopt RC_QUOTES            #
+      setopt RC_QUOTES
       unsetopt FLOW_CONTROL       # Disable start/stop characters in shell editor
     '';
 
@@ -111,8 +111,5 @@
       ports = "sudo lsof -iTCP -sTCP:LISTEN -n -P";
     };
 
-    # ZSH plugins
-    plugins = [
-    ];
   };
 }
