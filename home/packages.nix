@@ -1,8 +1,8 @@
-{ pkgs, lib, system, ... }:
+{ pkgs, lib, ... }:
 
 let
-  isDarwin = lib.hasSuffix "darwin" system;
-  isLinux  = lib.hasSuffix "linux"  system;
+  isDarwin = pkgs.stdenv.isDarwin;
+  isLinux  = pkgs.stdenv.isLinux;
 in
 {
   # User-space packages (managed by home-manager)

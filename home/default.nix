@@ -1,7 +1,7 @@
-{ config, pkgs, lib, user, system, ... }:
+{ config, pkgs, lib, user, ... }:
 let
-    isDarwin = lib.hasSuffix "darwin" system;
-    isLinux  = lib.hasSuffix "linux"  system;
+    isDarwin = pkgs.stdenv.isDarwin;
+    isLinux  = pkgs.stdenv.isLinux;
 in
 {
     #──────────────────────────────────────────────────────────────────
