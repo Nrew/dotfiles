@@ -102,8 +102,6 @@ in
   # macOS-Specific System-Level Packages
   # ────────────────────────────────────────────────────────────────
 
-  environment.systemPackages = with pkgs; [ ];
-
   fonts = {
     packages = with pkgs; [
       source-code-pro
@@ -157,7 +155,7 @@ in
       # Add additional Homebrew taps
       "mocki-toki/formulae"
       "nikitabobko/tap" # Aerospace tap
-      "felixkratz/formulae" # Sketchybar tap
+      "felixkratz/formulae"
     ];
     masApps = { }; # Add any macOS App Store apps here
     onActivation = {
