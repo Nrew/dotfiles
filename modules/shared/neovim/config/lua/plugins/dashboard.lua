@@ -17,7 +17,6 @@ return {
       opts.dashboard.enabled = true
 
       -- Set the ASCII header string (rendered by { section = "header" }).
-      -- SnacksDashboardHeader → NierDashHeader in colors/theme.lua.
       -- Do NOT replace the whole preset — LazyVim sets preset.pick here too.
       opts.dashboard.preset = opts.dashboard.preset or {}
       opts.dashboard.preset.header = table.concat({
@@ -43,11 +42,11 @@ return {
 
       opts.dashboard.sections = {
         { section = "header", padding = 2 },
-        { text = "  ══════════════════════════════════════  ", hl = "NierDashSeparator", align = "center", padding = 1 },
+        { text = "  ══════════════════════════════════════  ", hl = "SnacksDashboardSectionTitle", align = "center", padding = 1 },
         { section = "keys", gap = 0, padding = 1 },
-        { text = "  ══════════════════════════════════════  ", hl = "NierDashSeparator", align = "center", padding = 1 },
-        { text = '"' .. quote .. '"',                         hl = "NierDashFooter",    align = "center", padding = 1 },
-        { section = "startup",                                hl = "NierDashFooter" },
+        { text = "  ══════════════════════════════════════  ", hl = "SnacksDashboardSectionTitle", align = "center", padding = 1 },
+        { text = '"' .. quote .. '"', hl = "SnacksDashboardFooter", align = "center", padding = 1 },
+        { section = "startup",        hl = "SnacksDashboardFooter" },
       }
 
       return opts
