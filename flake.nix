@@ -123,7 +123,6 @@
           inputs
           self
           user
-          system
           ;
         pkgs = pkgsFor system;
       };
