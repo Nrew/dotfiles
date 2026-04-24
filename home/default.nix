@@ -35,8 +35,8 @@ in
         borderRadius = 8;
         gap = 16;
         opacity = {
-        terminal = 0.97;
-        popup = 10;
+          terminal = 0.97;
+          popup = 10;
         };
     };
 
