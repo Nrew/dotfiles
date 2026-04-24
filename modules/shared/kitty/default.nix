@@ -50,7 +50,10 @@
     # ────────────────────────────────────────────────────────────────
 
     keybindings = {
-      # Window management
+      # OS-level windows (each gets its own tmux session via zsh)
+      "cmd+n" = "new_os_window";
+
+      # Kitty pane splits (use tmux splits inside a session instead)
       "cmd+enter" = "new_window";
       "cmd+w" = "close_window";
       "cmd+]" = "next_window";
