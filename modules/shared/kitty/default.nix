@@ -1,4 +1,4 @@
-{ lib, pkgs, config, ... }:
+{ pkgs, config, ... }:
 
 {
   catppuccin.kitty.enable = true;
@@ -51,7 +51,7 @@
 
     keybindings = {
       # Window management
-      "cmd+enter" = "new_window_with_cwd";
+      "cmd+enter" = "new_window";
       "cmd+w" = "close_window";
       "cmd+]" = "next_window";
       "cmd+[" = "previous_window";
@@ -72,3 +72,4 @@
     };
   };
 }
+
