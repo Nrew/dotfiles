@@ -21,7 +21,7 @@ in
     theme = {
         enable = true;
         colorScheme = "catppuccin";
-        catppuccin.flavor = "mocha"; # mocha, macchiato, frappe, latte
+        catppuccin.flavor = "latte"; # mocha, macchiato, frappe, latte
         rosePine.variant = "main"; # main, moon, dawn
         font = {
             mono = "JetBrainsMono Nerd Font";
