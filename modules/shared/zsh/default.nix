@@ -28,7 +28,7 @@
       # Each kitty window gets its own tmux session; other terminals attach to main.
       if command -v tmux &>/dev/null && [[ -z "$TMUX" && -z "$NVIM" ]]; then
         if [[ -n "$KITTY_WINDOW_ID" ]]; then
-          tmux new-session -A -s "kitty-${KITTY_WINDOW_ID}"
+          tmux new-session -A -s "kitty-''${KITTY_WINDOW_ID}"
         else
           tmux attach-session -t main 2>/dev/null || tmux new-session -s main
         fi
