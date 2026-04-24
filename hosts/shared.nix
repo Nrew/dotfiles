@@ -1,12 +1,6 @@
 { pkgs, user, ... }:
 {
     # ────────────────────────────────────────────────────────────────
-    # Import Modules
-    # ────────────────────────────────────────────────────────────────
-
-    imports = [];
-
-    # ────────────────────────────────────────────────────────────────
     # System Packages
     # ────────────────────────────────────────────────────────────────
 
@@ -56,28 +50,25 @@
 
     nix = {
       package = pkgs.nix;
-	    settings = {
-            trusted-users = [ "@admin" "${user}" ];
-            substituters = [ "https://nix-community.cachix.org" "https://cache.nixos.org" ];
-            trusted-public-keys = [
-              "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-              "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCUSeBc="
-            ];
-        };
+      settings = {
+        trusted-users = [ "@admin" "${user}" ];
+        substituters = [ "https://nix-community.cachix.org" "https://cache.nixos.org" ];
+        trusted-public-keys = [
+          "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+          "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCUSeBc="
+        ];
+      };
 
-        gc = {
-            automatic = true;
-            interval = { Weekday = 0; Hour = 2; Minute = 0; };
-            options = "--delete-older-than 30d";
-        };
+      gc = {
+        automatic = true;
+        interval = { Weekday = 0; Hour = 2; Minute = 0; };
+        options = "--delete-older-than 30d";
+      };
 
-        extraOptions = ''
-            experimental-features = nix-command flakes
-        '';
+      extraOptions = ''
+        experimental-features = nix-command flakes
+      '';
     };
 
-    # The stateVersion attribute is used to specify the version of NixOS
-    # to maintain backwards compatibility with older configurations.
-    # Changing this value can affect the behavior of the system.
     system.stateVersion = 4;
 }
