@@ -50,11 +50,11 @@
     # ────────────────────────────────────────────────────────────────
 
     keybindings = {
-      # OS-level windows (each gets its own tmux session via zsh)
-      "cmd+n" = "new_os_window";
+      # Tmux splits — sends prefix (C-space = \x00) then the split key
+      "cmd+n" = "send_text normal \\x00|";        # vertical split
+      "cmd+shift+n" = "send_text normal \\x00-";  # horizontal split
 
-      # Kitty pane splits (use tmux splits inside a session instead)
-      "cmd+enter" = "new_window";
+      # Window management
       "cmd+w" = "close_window";
       "cmd+]" = "next_window";
       "cmd+[" = "previous_window";
