@@ -25,9 +25,13 @@
         fastfetch
       fi
 
-      # Auto-attach to tmux when opening a new terminal (skip if already in tmux or inside neovim)
+      # Each kitty window gets its own tmux session; other terminals attach to main.
       if command -v tmux &>/dev/null && [[ -z "$TMUX" && -z "$NVIM" ]]; then
-        tmux attach-session 2>/dev/null || tmux new-session -s main
+        if [[ -n "$KITTY_WINDOW_ID" ]]; then
+          tmux new-session -A -s "kitty-${KITTY_WINDOW_ID}"
+        else
+          tmux attach-session -t main 2>/dev/null || tmux new-session -s main
+        fi
       fi
 
       # Better history search
