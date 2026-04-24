@@ -38,41 +38,60 @@
   # Outputs Configuration
   #──────────────────────────────────────────────────────────────────
 
-  outputs = { self, darwin, home-manager, nix-homebrew, nixpkgs, catppuccin, spicetify-nix, ... } @ inputs:
+  outputs =
+    {
+      self,
+      darwin,
+      home-manager,
+      nix-homebrew,
+      nixpkgs,
+      catppuccin,
+      spicetify-nix,
+      ...
+    }@inputs:
     let
       user = "nrew";
       linuxSystems = [ "x86_64-linux" ];
       darwinSystems = [ "aarch64-darwin" ];
-      
+
       forAllSystems = f: nixpkgs.lib.genAttrs (darwinSystems ++ linuxSystems) f;
 
       #──────────────────────────────────────────────────────────────────
       # Nixpkgs Configuration
       #──────────────────────────────────────────────────────────────────
-      
-      devShell = system: let pkgs = pkgsFor system; in {
-        default = with pkgs; mkShell {
-          nativeBuildInputs = with pkgs; [ 
-            bashInteractive
-            git 
-            nil 
-            nixpkgs-fmt
-          ];
-          
-          shellHook = with pkgs; ''
-            export EDITOR=vim
-          '';
+
+      devShell =
+        system:
+        let
+          pkgs = pkgsFor system;
+        in
+        {
+          default =
+            with pkgs;
+            mkShell {
+              nativeBuildInputs = with pkgs; [
+                bashInteractive
+                git
+                nil
+                nixpkgs-fmt
+              ];
+
+              shellHook = with pkgs; ''
+                export EDITOR=vim
+              '';
+            };
         };
-      };
 
       mkApp = scriptName: system: {
         type = "app";
-        program = "${(nixpkgs.legacyPackages.${system}.writeScriptBin scriptName ''
-          #!/usr/bin/env bash
-          PATH=${nixpkgs.legacyPackages.${system}.git}/bin:$PATH
-          echo "Running ${scriptName} for ${system}"
-          exec ${self}/apps/${system}/${scriptName}
-        '')}/bin/${scriptName}";
+        program = "${
+          (nixpkgs.legacyPackages.${system}.writeScriptBin scriptName ''
+            #!/usr/bin/env bash
+            PATH=${nixpkgs.legacyPackages.${system}.git}/bin:$PATH
+            echo "Running ${scriptName} for ${system}"
+            exec ${self}/apps/${system}/${scriptName}
+          '')
+        }/bin/${scriptName}";
       };
       mkLinuxApps = system: {
         "apply" = mkApp "apply" system;
@@ -89,17 +108,23 @@
         "rollback" = mkApp "rollback" system;
       };
 
-
-      pkgsFor = system: import nixpkgs {
-        inherit system;
-        config = {
-          allowUnfree = true;
-          allowBroken = false;
+      pkgsFor =
+        system:
+        import nixpkgs {
+          inherit system;
+          config = {
+            allowUnfree = true;
+            allowBroken = false;
+          };
         };
-      };
 
       mkSpecialArgs = system: {
-        inherit inputs self user system;
+        inherit
+          inputs
+          self
+          user
+          system
+          ;
         pkgs = pkgsFor system;
       };
 
@@ -107,47 +132,51 @@
       # macOS (nix-darwin) Configuration
       #──────────────────────────────────────────────────────────────────
 
-      mkDarwinConfiguration = system: hostname:
+      mkDarwinConfiguration =
+        system: hostname:
         let
           specialArgs = mkSpecialArgs system;
-        in 
-          darwin.lib.darwinSystem { 
-            inherit system;
-            specialArgs = specialArgs;
-            modules = [
-              (./. + "/hosts/${hostname}")
+        in
+        darwin.lib.darwinSystem {
+          inherit specialArgs;
+          modules = [
+            { nixpkgs.hostPlatform = system; }
+            (./. + "/hosts/${hostname}")
 
-              home-manager.darwinModules.home-manager {
-                home-manager = {
-                  useGlobalPkgs = true;
-                  useUserPackages = true;
-                  extraSpecialArgs = specialArgs;
-                  users.${user} = {
-                    imports = [
-                      ./home
-                      catppuccin.homeModules.catppuccin
-                      spicetify-nix.homeManagerModules.default
-                    ];
-                  };
-
-                  backupFileExtension = "backup";
+            home-manager.darwinModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = specialArgs;
+                users.${user} = {
+                  imports = [
+                    ./home
+                    catppuccin.homeModules.catppuccin
+                    spicetify-nix.homeManagerModules.default
+                  ];
                 };
-              }
-              nix-homebrew.darwinModules.nix-homebrew
-            ];
-          };
-    
+
+                backupFileExtension = "backup";
+              };
+            }
+            nix-homebrew.darwinModules.nix-homebrew
+          ];
+        };
+
       #──────────────────────────────────────────────────────────────────
       #  Configuration
       #──────────────────────────────────────────────────────────────────
-      
+
       legacyPackages = forAllSystems pkgsFor;
 
-    in {
+    in
+    {
       inherit legacyPackages;
       devShells = forAllSystems devShell;
 
-      apps = nixpkgs.lib.genAttrs linuxSystems mkLinuxApps // nixpkgs.lib.genAttrs darwinSystems mkDarwinApps;
+      apps =
+        nixpkgs.lib.genAttrs linuxSystems mkLinuxApps // nixpkgs.lib.genAttrs darwinSystems mkDarwinApps;
 
       #──────────────────────────────────────────────────────────────────
       # Outputs
@@ -163,8 +192,6 @@
 
       overlays = import ./overlays { inherit inputs; };
 
-      formatter = forAllSystems (system:
-        nixpkgs.legacyPackages.${system}.nixpkgs-fmt
-      );
+      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixpkgs-fmt);
     };
 }
