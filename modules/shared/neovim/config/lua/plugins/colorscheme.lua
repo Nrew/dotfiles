@@ -11,7 +11,7 @@ return {
     name = "catppuccin",
     priority = 1000,
     opts = {
-      flavour = "latte",
+      flavour = "mocha",
     },
   },
 }
