@@ -47,7 +47,6 @@
   };
 
   xdg.configFile."nvim/lua".source = ./config/lua;
-  xdg.configFile."nvim/colors".source = ./config/colors;
 
   programs.neovim.initLua = ''
     require("config.lazy")
