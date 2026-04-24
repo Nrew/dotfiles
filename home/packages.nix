@@ -2,7 +2,6 @@
 
 let
   isDarwin = lib.hasSuffix "darwin" system;
-  isLinux  = lib.hasSuffix "linux"  system;
 in
 {
   # User-space packages (managed by home-manager)
