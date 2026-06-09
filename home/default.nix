@@ -68,7 +68,6 @@ in
 
         # Theme configuration
         sessionVariables = {
-            TERM = "xterm-256color";
             EDITOR = "nvim";
             VISUAL = "nvim";
         };
