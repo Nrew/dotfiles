@@ -1,8 +1,4 @@
-{ pkgs, ... }:
-
-let
-  user = "nrew";
-in
+{ pkgs, user, ... }:
 
 {
   # ───────────────────────────────────────────────────────────────────────────────
@@ -102,11 +98,6 @@ in
   # macOS-Specific System-Level Packages
   # ────────────────────────────────────────────────────────────────
 
-  fonts = {
-    packages = with pkgs; [
-      source-code-pro
-    ];
-  };
 
   # ────────────────────────────────────────────────────────────────
   # Homebrew-Specific Settings
@@ -144,8 +135,8 @@ in
       "raycast"
       "visual-studio-code"
       "sf-symbols"
-      "homebrew/cask-fonts/font-sf-mono"
-      "homebrew/cask-fonts/font-sf-pro"
+      "font-sf-mono"
+      "font-sf-pro"
       "zen"
       "barik"
       "aerospace"
