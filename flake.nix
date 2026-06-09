@@ -8,6 +8,7 @@
   inputs = {
     # NixPKGS
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     # Nix Darwin (for macOS)
     darwin = {
@@ -45,6 +46,7 @@
       home-manager,
       nix-homebrew,
       nixpkgs,
+      nixpkgs-unstable,
       catppuccin,
       spicetify-nix,
       ...
@@ -85,9 +87,9 @@
       mkApp = scriptName: system: {
         type = "app";
         program = "${
-          (nixpkgs.legacyPackages.${system}.writeScriptBin scriptName ''
+          ((pkgsFor system).writeScriptBin scriptName ''
             #!/usr/bin/env bash
-            PATH=${nixpkgs.legacyPackages.${system}.git}/bin:$PATH
+            PATH=${(pkgsFor system).git}/bin:$PATH
             echo "Running ${scriptName} for ${system}"
             exec ${self}/apps/${system}/${scriptName}
           '')
@@ -96,10 +98,6 @@
       mkLinuxApps = system: {
         "apply" = mkApp "apply" system;
         "build-switch" = mkApp "build-switch" system;
-        "copy-keys" = mkApp "copy-keys" system;
-        "create-keys" = mkApp "create-keys" system;
-        "check-keys" = mkApp "check-keys" system;
-        "install" = mkApp "install" system;
       };
       mkDarwinApps = system: {
         "apply" = mkApp "apply" system;
@@ -116,6 +114,7 @@
             allowUnfree = true;
             allowBroken = false;
           };
+          overlays = builtins.attrValues (import ./overlays { inherit inputs; });
         };
 
       mkSpecialArgs = system: {
@@ -191,6 +190,6 @@
 
       overlays = import ./overlays { inherit inputs; };
 
-      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixpkgs-fmt);
+      formatter = forAllSystems (system: (pkgsFor system).nixpkgs-fmt);
     };
 }
