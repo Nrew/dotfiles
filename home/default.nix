@@ -1,4 +1,4 @@
-{ config, pkgs, lib, user, ... }:
+{ config, pkgs, lib, inputs, user, ... }:
 let
     isDarwin = pkgs.stdenv.isDarwin;
     isLinux  = pkgs.stdenv.isLinux;
@@ -10,6 +10,8 @@ in
     imports = [
         ./packages.nix
         ../modules/shared
+        inputs.catppuccin.homeModules.catppuccin
+        inputs.spicetify-nix.homeManagerModules.default
     ] ++ lib.optionals pkgs.stdenv.isDarwin [
         ../modules/owl
     ] ++ lib.optionals pkgs.stdenv.isLinux [

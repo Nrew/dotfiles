@@ -147,13 +147,7 @@
                 useGlobalPkgs = true;
                 useUserPackages = true;
                 extraSpecialArgs = specialArgs;
-                users.${user} = {
-                  imports = [
-                    ./home
-                    catppuccin.homeModules.catppuccin
-                    spicetify-nix.homeManagerModules.default
-                  ];
-                };
+                users.${user}.imports = [ ./home ];
 
                 backupFileExtension = "backup";
               };
