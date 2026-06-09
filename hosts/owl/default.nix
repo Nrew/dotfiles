@@ -133,7 +133,6 @@
       # `brew install`
       "mas"
       "lua"
-      "spicetify-cli"
       "switchaudio-osx"
       "nowplaying-cli"
     ];
@@ -156,7 +155,6 @@
       # Add additional Homebrew taps
       "mocki-toki/formulae"
       "nikitabobko/tap" # Aerospace tap
-      "felixkratz/formulae"
     ];
     masApps = { }; # Add any macOS App Store apps here
     onActivation = {
