@@ -4,8 +4,11 @@
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
-    
-    # Default options for better UX
+
+    defaultCommand = "fd --type f --hidden --follow --exclude .git";
+    fileWidgetCommand = "fd --type f --hidden --follow --exclude .git";
+    changeDirWidgetCommand = "fd --type d --hidden --follow --exclude .git";
+
     defaultOptions = [
       "--height=40%"
       "--layout=reverse"
@@ -17,7 +20,6 @@
       "--pointer='▶'"
       "--marker='✓'"
       "--ansi"
-      # Smooth animations
       "--bind='ctrl-/:toggle-preview'"
       "--bind='ctrl-u:preview-page-up'"
       "--bind='ctrl-d:preview-page-down'"
