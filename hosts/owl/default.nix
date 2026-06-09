@@ -34,7 +34,11 @@
   # Garbage collection on a launchd schedule
   nix.gc = {
     automatic = true;
-    interval = { Weekday = 0; Hour = 2; Minute = 0; };
+    interval = {
+      Weekday = 0;
+      Hour = 2;
+      Minute = 0;
+    };
     options = "--delete-older-than 30d";
   };
 
@@ -107,7 +111,6 @@
   # ────────────────────────────────────────────────────────────────
   # macOS-Specific System-Level Packages
   # ────────────────────────────────────────────────────────────────
-
 
   # ────────────────────────────────────────────────────────────────
   # Homebrew-Specific Settings

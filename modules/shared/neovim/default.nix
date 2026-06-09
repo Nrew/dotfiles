@@ -45,8 +45,7 @@
   };
 
   xdg.configFile."nvim/lua".source =
-    config.lib.file.mkOutOfStoreSymlink
-      "${config.home.homeDirectory}/.config/dotfiles/modules/shared/neovim/config/lua";
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dotfiles/modules/shared/neovim/config/lua";
 
   programs.neovim.initLua = ''
     require("config.lazy")

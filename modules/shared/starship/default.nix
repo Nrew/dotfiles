@@ -95,8 +95,14 @@
         unknown_symbol = "░";
         empty_symbol = "▃";
         display = [
-          { threshold = 10; style = "italic bold red"; }
-          { threshold = 25; style = "italic dimmed bright-purple"; }
+          {
+            threshold = 10;
+            style = "italic bold red";
+          }
+          {
+            threshold = 25;
+            style = "italic dimmed bright-purple";
+          }
         ];
       };
 
@@ -106,7 +112,10 @@
         style = "italic bright-blue";
         truncation_symbol = "⋯";
         truncation_length = 11;
-        ignore_branches = [ "main" "master" ];
+        ignore_branches = [
+          "main"
+          "master"
+        ];
         only_attached = true;
       };
 
@@ -148,7 +157,10 @@
       nodejs = {
         format = " [node](italic) [◫ ($version)](bold bright-green)";
         version_format = "\${raw}";
-        detect_files = [ "package-lock.json" "yarn.lock" ];
+        detect_files = [
+          "package-lock.json"
+          "yarn.lock"
+        ];
         detect_folders = [ "node_modules" ];
         detect_extensions = [ ];
       };

@@ -1,4 +1,9 @@
-{ config, pkgs, self, ... }:
+{
+  config,
+  pkgs,
+  self,
+  ...
+}:
 {
   xdg.configFile."fastfetch/logo/tvchany.png".source = "${self}/images/tvchany.png";
 

@@ -1,84 +1,90 @@
-{ config, pkgs, inputs, user, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  user,
+  ...
+}:
 let
-    isDarwin = pkgs.stdenv.isDarwin;
+  isDarwin = pkgs.stdenv.isDarwin;
 in
 {
-    #──────────────────────────────────────────────────────────────────
-    # Imports & Core Configuration
-    # Host-specific home modules (modules/owl, modules/crow) are added
-    # per host in flake.nix.
-    #──────────────────────────────────────────────────────────────────
-    imports = [
-        ./packages.nix
-        ../modules/shared
-        inputs.catppuccin.homeModules.catppuccin
-        inputs.spicetify-nix.homeManagerModules.default
-    ];
+  #──────────────────────────────────────────────────────────────────
+  # Imports & Core Configuration
+  # Host-specific home modules (modules/owl, modules/crow) are added
+  # per host in flake.nix.
+  #──────────────────────────────────────────────────────────────────
+  imports = [
+    ./packages.nix
+    ../modules/shared
+    inputs.catppuccin.homeModules.catppuccin
+    inputs.spicetify-nix.homeManagerModules.default
+  ];
 
-    # Change colorScheme to switch themes globally
-    # Options: "catppuccin", "rose-pine", "nord", "gruvbox", "tokyo-night"
-    theme = {
-        enable = true;
-        colorScheme = "catppuccin";
-        catppuccin.flavor = "latte"; # mocha, macchiato, frappe, latte
-        rosePine.variant = "main"; # main, moon, dawn
-        font = {
-            mono = "JetBrainsMono Nerd Font";
-            sans = "Inter";
-            size = {
-                small = 12;
-                normal = 14;
-                large = 16;
-            };
-        };
-        borderRadius = 8;
-        gap = 16;
-        opacity.terminal = 0.97;
+  # Change colorScheme to switch themes globally
+  # Options: "catppuccin", "rose-pine", "nord", "gruvbox", "tokyo-night"
+  theme = {
+    enable = true;
+    colorScheme = "catppuccin";
+    catppuccin.flavor = "latte"; # mocha, macchiato, frappe, latte
+    rosePine.variant = "main"; # main, moon, dawn
+    font = {
+      mono = "JetBrainsMono Nerd Font";
+      sans = "Inter";
+      size = {
+        small = 12;
+        normal = 14;
+        large = 16;
+      };
+    };
+    borderRadius = 8;
+    gap = 16;
+    opacity.terminal = 0.97;
+  };
+
+  catppuccin = {
+    enable = (config.theme.colorScheme == "catppuccin");
+    flavor = config.theme.catppuccin.flavor;
+  };
+
+  # Enable home-manager
+  programs.home-manager.enable = true;
+
+  # XDG Configuration
+  xdg = {
+    enable = true;
+    configHome = "${config.home.homeDirectory}/.config";
+    cacheHome = "${config.home.homeDirectory}/.cache";
+    dataHome = "${config.home.homeDirectory}/.local/share";
+    stateHome = "${config.home.homeDirectory}/.local/state";
+  };
+
+  #──────────────────────────────────────────────────────────────────
+  # Home Configuration
+  #──────────────────────────────────────────────────────────────────
+  home = {
+    username = user;
+    homeDirectory = if isDarwin then "/Users/${user}" else "/home/${user}";
+
+    # This value determines the Home Manager release that your
+    # configuration is compatible with. This helps avoid breakage
+    # when a new Home Manager release introduces backwards
+    # incompatible changes.
+    stateVersion = "26.05";
+
+    # Theme configuration
+    sessionVariables = {
+      EDITOR = "nvim";
+      VISUAL = "nvim";
     };
 
-    catppuccin = {
-        enable = (config.theme.colorScheme == "catppuccin");
-        flavor = config.theme.catppuccin.flavor;
+    shellAliases = {
+      ls = "eza --icons --group-directories-first";
+      ll = "eza -l --icons --group-directories-first";
+      la = "eza -la --icons --group-directories-first";
+      cat = "bat --style=plain";
+      conf = "cd ~/.config/dotfiles && nvim";
+      sys = "fastfetch";
     };
-
-    # Enable home-manager
-    programs.home-manager.enable = true;
-
-    # XDG Configuration
-    xdg = {
-        enable = true;
-        configHome = "${config.home.homeDirectory}/.config";
-        cacheHome = "${config.home.homeDirectory}/.cache";
-        dataHome = "${config.home.homeDirectory}/.local/share";
-        stateHome = "${config.home.homeDirectory}/.local/state";
-    };
-
-    #──────────────────────────────────────────────────────────────────
-    # Home Configuration
-    #──────────────────────────────────────────────────────────────────
-    home = {
-        username = user;
-        homeDirectory = if isDarwin then "/Users/${user}" else "/home/${user}";
-
-        # This value determines the Home Manager release that your
-        # configuration is compatible with. This helps avoid breakage
-        # when a new Home Manager release introduces backwards
-        # incompatible changes.
-        stateVersion = "26.05";
-
-        # Theme configuration
-        sessionVariables = {
-            EDITOR = "nvim";
-            VISUAL = "nvim";
-        };
-
-        shellAliases = {
-          ls = "eza --icons --group-directories-first";
-          ll = "eza -l --icons --group-directories-first";
-          la = "eza -la --icons --group-directories-first";
-          cat = "bat --style=plain";
-          conf = "cd ~/.config/dotfiles && nvim";
-          sys = "fastfetch";
-        };
-    };
+  };
 }

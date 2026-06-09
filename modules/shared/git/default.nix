@@ -1,7 +1,7 @@
 { pkgs, ... }:
 let
-    name = "Nrew";
-    email = "andrew.sayegh29@gmail.com";
+  name = "Nrew";
+  email = "andrew.sayegh29@gmail.com";
 in
 {
 
@@ -9,8 +9,8 @@ in
   # Core Git Package and Extensions
   # ────────────────────────────────────────────────────────────────
   home.packages = with pkgs; [
-    git-absorb     # automatically absorb staged changes into previous commits
-    git-revise     # rewrite git commit history
+    git-absorb # automatically absorb staged changes into previous commits
+    git-revise # rewrite git commit history
     git-branchless # streamlined workflow for stacked changes
   ];
 
@@ -78,7 +78,6 @@ in
 
       # Remote URL shortcuts
       url."git@github.com:".insteadOf = "gh:";
-
 
       # ────────────────────────────────────────────────────────────────
       # Git Aliases
