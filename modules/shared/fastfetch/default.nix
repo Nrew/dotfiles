@@ -1,9 +1,6 @@
 { config, pkgs, self, ... }:
 {
-  home.file.".config/fastfetch/logo/tvchany.png" = {
-    source = "${self}/images/tvchany.png";
-    recursive = true;
-  };
+  xdg.configFile."fastfetch/logo/tvchany.png".source = "${self}/images/tvchany.png";
 
   programs.fastfetch = {
     enable = true;
@@ -59,6 +56,17 @@
           type = "uptime";
           key = " uptime";
           format = "{?1}{1}d{?} {?2}{2}h{?} {?3}{3}m{?}";
+        }
+        {
+          type = "cpu";
+          key = " cpu";
+          format = "{1} ({5})";
+        }
+        {
+          type = "disk";
+          key = " disk";
+          folders = "/";
+          format = "{1} / {2} ({3})";
         }
         {
           type = "separator";
