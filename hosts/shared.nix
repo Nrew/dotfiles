@@ -5,7 +5,6 @@
     # ────────────────────────────────────────────────────────────────
 
     environment.systemPackages = with pkgs; [
-        docker
         git
         git-lfs
         cmake
