@@ -63,7 +63,7 @@
       };
 
       cmd_duration = {
-        min_time = 0;
+        min_time = 500;
         format = "[◄ $duration ](italic white)";
       };
 
@@ -95,9 +95,8 @@
         unknown_symbol = "░";
         empty_symbol = "▃";
         display = [
-          { threshold = 20; style = "italic bold red"; }
-          { threshold = 60; style = "italic dimmed bright-purple"; }
-          { threshold = 70; style = "italic dimmed yellow"; }
+          { threshold = 10; style = "italic bold red"; }
+          { threshold = 25; style = "italic dimmed bright-purple"; }
         ];
       };
 
