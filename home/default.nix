@@ -34,10 +34,7 @@ in
         };
         borderRadius = 8;
         gap = 16;
-        opacity = {
-          terminal = 0.97;
-          popup = 10;
-        };
+        opacity.terminal = 0.97;
     };
 
     catppuccin = {
@@ -61,7 +58,6 @@ in
     # Home Configuration
     #──────────────────────────────────────────────────────────────────
     home = {
-        enableNixpkgsReleaseCheck = false;
         username = user;
         homeDirectory = if isDarwin then "/Users/${user}" else "/home/${user}";
 
@@ -83,7 +79,6 @@ in
           ll = "eza -l --icons --group-directories-first";
           la = "eza -la --icons --group-directories-first";
           cat = "bat --style=plain";
-          g = "git";
           conf = "cd ~/.config/dotfiles && nvim";
           sys = "fastfetch";
         };

@@ -72,24 +72,12 @@ in
       description = "Gap/padding size in pixels";
     };
 
-    # Wallpaper
-    wallpaperDir = lib.mkOption {
-      type = lib.types.str;
-      default = "${config.home.homeDirectory}/.config/dotfiles/images/wallpapers";
-      description = "Wallpaper directory path";
-    };
-
     # Opacity settings
     opacity = {
       terminal = lib.mkOption {
         type = lib.types.float;
         default = 0.97;
         description = "Terminal background opacity (0.0 to 1.0)";
-      };
-      popup = lib.mkOption {
-        type = lib.types.int;
-        default = 10;
-        description = "Popup menu pseudo-transparency (0 to 100)";
       };
     };
   };
