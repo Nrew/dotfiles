@@ -3,8 +3,8 @@
 {
   catppuccin.tmux.enable = true;
   programs.tmux = {
-    enable = true; 
-    
+    enable = true;
+
     terminal = "tmux-256color";
     mouse = true;
     baseIndex = 1;
@@ -15,49 +15,47 @@
     prefix = "C-space";
 
     extraConfig = ''
-      # Status bar configuration
+      # Status bar
       set -g status on
       set -g status-justify left
       set -g status-position top
-      set -g status-interval 2
+      set -g status-interval 5
       set -g status-left-length 100
       set -g status-right-length 100
-      
+
       # Window status separator
       set -g window-status-separator ""
 
-      # Key bindings
-      # Split panes
+      # Automatically renumber windows when one is closed
+      set -g renumber-windows on
+
+      # Split panes, preserving current path
       bind | split-window -h -c "#{pane_current_path}"
       bind - split-window -v -c "#{pane_current_path}"
-      
-      # Vim-like pane navigation
-      bind h select-pane -L
-      bind j select-pane -D
-      bind k select-pane -U
-      bind l select-pane -R
-      
-      # Vim-like pane resizing
-      bind -r H resize-pane -L 2
-      bind -r J resize-pane -D 2
-      bind -r K resize-pane -U 2
-      bind -r L resize-pane -R 2
-      
+
       # Copy mode
       bind -T copy-mode-vi v send -X begin-selection
-      bind -T copy-mode-vi y send -X copy-pipe-and-cancel "pbcopy"
       bind -T copy-mode-vi r send -X rectangle-toggle
-      
+
       # Reload config
       bind r source-file ${config.xdg.configHome}/tmux/tmux.conf \; display "Config reloaded!"
 
-      # Continuum auto-restore on startup
-      set -g @continuum-restore 'on'
+      # Focus events — lets neovim know when the terminal gains/loses focus
+      set -g focus-events on
+
+      # True colour passthrough
+      set -sa terminal-overrides ",xterm*:Tc"
     '';
 
     plugins = with pkgs; [
-      tmuxPlugins.resurrect
-      tmuxPlugins.continuum
+      {
+        plugin = tmuxPlugins.resurrect;
+        extraConfig = "set -g @resurrect-strategy-nvim 'session'";
+      }
+      {
+        plugin = tmuxPlugins.continuum;
+        extraConfig = "set -g @continuum-restore 'on'";
+      }
       tmuxPlugins.yank
       tmuxPlugins.vim-tmux-navigator
     ];
