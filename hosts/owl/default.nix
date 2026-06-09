@@ -152,7 +152,7 @@
       "zen"
       "barik"
       "aerospace"
-      "claude-code"
+      "claude-code@latest"
     ];
     taps = [
       # Add additional Homebrew taps
