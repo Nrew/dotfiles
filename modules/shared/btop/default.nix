@@ -9,6 +9,10 @@
       proc_sorting = "cpu lazy";
       proc_tree = true;
       vim_keys = true;
+      cpu_single_graph = false;
+      mem_graphs = true;
+      net_auto = true;
+      show_disks = true;
     };
   };
 }
