@@ -16,3 +16,5 @@ result-*
 *.tmp
 .tmp/
 .superpowers/
+.claude
+docs/
