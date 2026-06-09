@@ -43,7 +43,8 @@ in
   };
 
   catppuccin = {
-    enable = (config.theme.colorScheme == "catppuccin");
+    enable = true;
+    autoEnable = config.theme.colorScheme == "catppuccin";
     flavor = config.theme.catppuccin.flavor;
   };
 
