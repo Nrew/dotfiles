@@ -1,21 +1,18 @@
-{ config, pkgs, lib, inputs, user, ... }:
+{ config, pkgs, inputs, user, ... }:
 let
     isDarwin = pkgs.stdenv.isDarwin;
-    isLinux  = pkgs.stdenv.isLinux;
 in
 {
     #──────────────────────────────────────────────────────────────────
     # Imports & Core Configuration
+    # Host-specific home modules (modules/owl, modules/crow) are added
+    # per host in flake.nix.
     #──────────────────────────────────────────────────────────────────
     imports = [
         ./packages.nix
         ../modules/shared
         inputs.catppuccin.homeModules.catppuccin
         inputs.spicetify-nix.homeManagerModules.default
-    ] ++ lib.optionals pkgs.stdenv.isDarwin [
-        ../modules/owl
-    ] ++ lib.optionals pkgs.stdenv.isLinux [
-        ../modules/crow
     ];
 
     # Change colorScheme to switch themes globally

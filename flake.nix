@@ -1,14 +1,12 @@
 {
-  description = "Owl NixOS Configuration";
+  description = "Nix configuration for Owl (macOS) and Crow (Linux)";
 
   #──────────────────────────────────────────────────────────────────
-  # Inputs Configuration
+  # Inputs
   #──────────────────────────────────────────────────────────────────
 
   inputs = {
-    # NixPKGS
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     # Nix Darwin (for macOS)
     darwin = {
@@ -36,7 +34,7 @@
   };
 
   #──────────────────────────────────────────────────────────────────
-  # Outputs Configuration
+  # Outputs
   #──────────────────────────────────────────────────────────────────
 
   outputs =
@@ -46,9 +44,6 @@
       home-manager,
       nix-homebrew,
       nixpkgs,
-      nixpkgs-unstable,
-      catppuccin,
-      spicetify-nix,
       ...
     }@inputs:
     let
@@ -58,132 +53,100 @@
 
       forAllSystems = f: nixpkgs.lib.genAttrs (darwinSystems ++ linuxSystems) f;
 
-      #──────────────────────────────────────────────────────────────────
-      # Nixpkgs Configuration
-      #──────────────────────────────────────────────────────────────────
+      specialArgs = {
+        inherit inputs self user;
+      };
 
-      devShell =
-        system:
-        let
-          pkgs = pkgsFor system;
-        in
-        {
-          default =
-            with pkgs;
-            mkShell {
-              nativeBuildInputs = with pkgs; [
-                bashInteractive
-                git
-                nil
-                nixpkgs-fmt
-              ];
-
-              shellHook = with pkgs; ''
-                export EDITOR=vim
-              '';
-            };
+      # Home-manager wiring shared by the Owl and Crow hosts.
+      # Platform-specific home modules are passed per host because imports
+      # cannot depend on pkgs without infinite recursion.
+      mkHome = hostModules: {
+        home-manager = {
+          useGlobalPkgs = true;
+          useUserPackages = true;
+          extraSpecialArgs = specialArgs;
+          backupFileExtension = "backup";
+          users.${user}.imports = [ ./home ] ++ hostModules;
         };
+      };
+
+      #──────────────────────────────────────────────────────────────────
+      # Apps (wrappers around the scripts in apps/<system>/)
+      #──────────────────────────────────────────────────────────────────
 
       mkApp = scriptName: system: {
         type = "app";
         program = "${
-          ((pkgsFor system).writeScriptBin scriptName ''
+          (nixpkgs.legacyPackages.${system}.writeScriptBin scriptName ''
             #!/usr/bin/env bash
-            PATH=${(pkgsFor system).git}/bin:$PATH
+            PATH=${nixpkgs.legacyPackages.${system}.git}/bin:$PATH
             echo "Running ${scriptName} for ${system}"
             exec ${self}/apps/${system}/${scriptName}
           '')
         }/bin/${scriptName}";
       };
       mkLinuxApps = system: {
-        "apply" = mkApp "apply" system;
         "build-switch" = mkApp "build-switch" system;
+        "check" = mkApp "check" system;
+        "update" = mkApp "update" system;
       };
       mkDarwinApps = system: {
-        "apply" = mkApp "apply" system;
         "build" = mkApp "build" system;
         "build-switch" = mkApp "build-switch" system;
         "rollback" = mkApp "rollback" system;
+        "check" = mkApp "check" system;
+        "update" = mkApp "update" system;
       };
-
-      pkgsFor =
-        system:
-        import nixpkgs {
-          inherit system;
-          config = {
-            allowUnfree = true;
-            allowBroken = false;
-          };
-          overlays = builtins.attrValues (import ./overlays { inherit inputs; });
-        };
-
-      mkSpecialArgs = system: {
-        inherit
-          inputs
-          self
-          user
-          ;
-        pkgs = pkgsFor system;
-      };
-
-      #──────────────────────────────────────────────────────────────────
-      # macOS (nix-darwin) Configuration
-      #──────────────────────────────────────────────────────────────────
-
-      mkDarwinConfiguration =
-        system: hostname:
-        let
-          specialArgs = mkSpecialArgs system;
-        in
-        darwin.lib.darwinSystem {
-          inherit specialArgs;
-          modules = [
-            { nixpkgs.hostPlatform = system; }
-            (./. + "/hosts/${hostname}")
-
-            home-manager.darwinModules.home-manager
-            {
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                extraSpecialArgs = specialArgs;
-                users.${user}.imports = [ ./home ];
-
-                backupFileExtension = "backup";
-              };
-            }
-            nix-homebrew.darwinModules.nix-homebrew
-          ];
-        };
-
-      #──────────────────────────────────────────────────────────────────
-      #  Configuration
-      #──────────────────────────────────────────────────────────────────
-
-      legacyPackages = forAllSystems pkgsFor;
-
     in
     {
-      inherit legacyPackages;
-      devShells = forAllSystems devShell;
+      #──────────────────────────────────────────────────────────────────
+      # Hosts
+      #──────────────────────────────────────────────────────────────────
+
+      darwinConfigurations.owl = darwin.lib.darwinSystem {
+        inherit specialArgs;
+        modules = [
+          { nixpkgs.hostPlatform = "aarch64-darwin"; }
+          ./hosts/owl
+          home-manager.darwinModules.home-manager
+          (mkHome [ ./modules/owl ])
+          nix-homebrew.darwinModules.nix-homebrew
+        ];
+      };
+
+      nixosConfigurations.crow = nixpkgs.lib.nixosSystem {
+        inherit specialArgs;
+        modules = [
+          { nixpkgs.hostPlatform = "x86_64-linux"; }
+          ./hosts/crow
+          home-manager.nixosModules.home-manager
+          (mkHome [ ./modules/crow ])
+        ];
+      };
+
+      #──────────────────────────────────────────────────────────────────
+      # Tooling
+      #──────────────────────────────────────────────────────────────────
 
       apps =
         nixpkgs.lib.genAttrs linuxSystems mkLinuxApps // nixpkgs.lib.genAttrs darwinSystems mkDarwinApps;
 
-      #──────────────────────────────────────────────────────────────────
-      # Outputs
-      #──────────────────────────────────────────────────────────────────
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.mkShell {
+            packages = with pkgs; [
+              git
+              nixd
+              nixfmt
+            ];
+          };
+        }
+      );
 
-      darwinConfigurations = {
-        owl = mkDarwinConfiguration (builtins.head darwinSystems) "owl";
-      };
-
-      #──────────────────────────────────────────────────────────────────
-      # Overlays Configuration
-      #──────────────────────────────────────────────────────────────────
-
-      overlays = import ./overlays { inherit inputs; };
-
-      formatter = forAllSystems (system: (pkgsFor system).nixpkgs-fmt);
+      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
     };
 }
