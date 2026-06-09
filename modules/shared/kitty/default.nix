@@ -11,7 +11,9 @@
 
     font = {
       name = config.theme.font.mono;
-      size = if pkgs.stdenv.isDarwin then 14.0 else 13.0;
+      size = if pkgs.stdenv.isDarwin
+        then config.theme.font.size.normal
+        else config.theme.font.size.normal - 1;
     };
 
     # ────────────────────────────────────────────────────────────────
@@ -21,7 +23,6 @@
     settings = {
       cursor_shape = "beam";
 
-      tab_bar_edge = "top";
       tab_bar_style = "hidden";
 
       window_padding_width = toString config.theme.gap;
@@ -36,7 +37,7 @@
 
       shell_integration = "enabled";
       allow_remote_control = "yes";
-      listen_on = "unix:/tmp/kitty";
+      listen_on = "unix:/tmp/kitty-{kitty_pid}";
       enable_audio_bell = "no";
 
       macos_option_as_alt = "yes";
@@ -51,8 +52,8 @@
 
     keybindings = {
       # Tmux splits — sends prefix (C-space = \x00) then the split key
-      "cmd+n" = "send_text normal \\x00|";        # vertical split
-      "cmd+shift+n" = "send_text normal \\x00-";  # horizontal split
+      "cmd+n" = "send_text normal \\x00|"; # vertical split
+      "cmd+shift+n" = "send_text normal \\x00-"; # horizontal split
 
       # Window management
       "cmd+w" = "close_window";
@@ -75,4 +76,3 @@
     };
   };
 }
-
