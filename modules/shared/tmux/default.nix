@@ -40,7 +40,7 @@
       # Reload config
       bind r source-file ${config.xdg.configHome}/tmux/tmux.conf \; display "Config reloaded!"
 
-      # Focus events — lets neovim know when the terminal gains/loses focus
+      # Focus events so neovim knows when the terminal gains/loses focus
       set -g focus-events on
 
       # True colour passthrough

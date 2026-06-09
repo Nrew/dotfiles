@@ -51,7 +51,7 @@
     # ────────────────────────────────────────────────────────────────
 
     keybindings = {
-      # Tmux splits — sends prefix (C-space = \x00) then the split key
+      # Tmux splits: sends prefix (C-space = \x00) then the split key
       "cmd+n" = "send_text normal \\x00|"; # vertical split
       "cmd+shift+n" = "send_text normal \\x00-"; # horizontal split
 

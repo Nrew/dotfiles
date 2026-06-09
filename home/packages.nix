@@ -22,7 +22,7 @@ in
     ffmpeg          # Media processing
     htop            # Process viewer
     imagemagick     # Image processing
-    gowall          # Image processing
+    gowall          # Wallpaper palette converter
 
     # Development tools
     lazygit         # Git TUI
