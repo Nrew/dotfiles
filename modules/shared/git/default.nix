@@ -1,16 +1,9 @@
-{ config, lib, pkgs, ... }:
+{ pkgs, ... }:
 let
     name = "Nrew";
-    user = "nrew";
     email = "andrew.sayegh29@gmail.com";
 in
 {
-
-  home.activation.removeExistingGitconfig = lib.hm.dag.entryBefore ["checkLinkTargets"] ''
-    if [ -f "${config.home.homeDirectory}/.gitconfig" ]; then
-      rm -f "${config.home.homeDirectory}/.gitconfig"
-    fi
-  '';
 
   # ────────────────────────────────────────────────────────────────
   # Core Git Package and Extensions
@@ -56,7 +49,9 @@ in
       init.defaultBranch = "main";
       pull.rebase = true;
       push.autoSetupRemote = true;
-      
+      fetch.prune = true;
+      branch.sort = "-committerdate";
+
       # Core settings
       core = {
         whitespace = "trailing-space,space-before-tab";
@@ -70,7 +65,7 @@ in
 
       # Diff and merge settings
       diff.colorMoved = "default";
-      merge.conflictstyle = "diff3";
+      merge.conflictstyle = "zdiff3";
 
       # Rebase configuration
       rebase = {
