@@ -78,7 +78,7 @@ in
 
       # Remote URL shortcuts
       url."git@github.com:".insteadOf = "gh:";
-    
+
 
       # ────────────────────────────────────────────────────────────────
       # Git Aliases
@@ -89,7 +89,7 @@ in
         ci = "commit";
         co = "checkout";
         st = "status -sb";
-        
+
         # Diff operations
         df = "diff";
         dc = "diff --cached";
@@ -98,23 +98,23 @@ in
         lg = "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit";
         lga = "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --all";
         ls = "log --pretty=format:'%C(yellow)%h%Cred%d %Creset%s%Cblue [%cn]' --decorate";
-        
+
         # Branch management
         bb = "branch -v";
         bd = "branch -d";
         bdd = "branch -D";
-        
+
         # Commit operations
         amend = "commit --amend -C HEAD";
         undo = "reset HEAD~1 --mixed";
         unstage = "reset HEAD --";
-        
+
         # Stash operations
         sa = "stash apply";
         sl = "stash list";
         sp = "stash pop";
-        ss = "stash save";
-        
+        ss = "stash push";
+
         # Utility
         aliases = "!git config --get-regexp '^alias\\.' | sed 's/alias\\.\\([^ ]*\\) \\(.*\\)/\\1\\\t => \\2/' | sort";
         find = "!git ls-files | grep -i";
