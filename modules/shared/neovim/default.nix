@@ -1,10 +1,12 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   programs.neovim = {
     enable = true;
     defaultEditor = true;
     vimAlias = true;
     viAlias = true;
+    withPython3 = false;
+    withRuby = false;
     extraPackages = with pkgs; [
       # Lua
       lua-language-server
@@ -13,7 +15,6 @@
       # Nix
       nixd
       nixfmt
-      statix
 
       # TypeScript / JS
       typescript-language-server
@@ -34,9 +35,6 @@
       clang-tools
 
       # Tools required by LazyVim and plugins
-      ripgrep
-      fd
-      lazygit
       tree-sitter
 
       # Render tools (snacks/render-markdown: PDF, LaTeX, Mermaid)
@@ -46,7 +44,9 @@
     ];
   };
 
-  xdg.configFile."nvim/lua".source = ./config/lua;
+  xdg.configFile."nvim/lua".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/.config/dotfiles/modules/shared/neovim/config/lua";
 
   programs.neovim.initLua = ''
     require("config.lazy")
