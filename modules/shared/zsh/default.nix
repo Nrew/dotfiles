@@ -1,5 +1,19 @@
 { config, lib, pkgs, ... }:
 {
+  programs.zoxide = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  catppuccin.bat.enable = true;
+  programs.bat = {
+    enable = true;
+    config = {
+      pager = "less -FR";
+      style = "plain";
+    };
+  };
+
   programs.zsh = {
     enable = true;
 
@@ -8,7 +22,6 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
-    # History configuration
     history = {
       size = 10000;
       path = "${config.xdg.dataHome}/zsh/history";
@@ -18,7 +31,6 @@
       extended = true;
     };
 
-    # Initialize plugins
     initContent = ''
       # Run fastfetch on shell start (kitty terminal, before tmux attaches)
       if [[ -n "$KITTY_WINDOW_ID" && -z "$TMUX" ]] && command -v fastfetch &>/dev/null; then
@@ -45,7 +57,7 @@
       # Fix backspace in vi mode
       bindkey "^?" backward-delete-char
 
-      # Better word navigation
+      # Remove / from WORDCHARS for better path word navigation
       export WORDCHARS=''${WORDCHARS/\//}
 
       # Directory stack
@@ -60,18 +72,16 @@
       setopt AUTO_MENU            # Show completion menu on tab press
       setopt COMPLETE_ALIASES     # Complete aliases
 
-      # History improvements
-      setopt EXTENDED_HISTORY          # Write timestamps to history
+      # History improvements (EXTENDED_HISTORY and HIST_IGNORE_DUPS handled by HM declarative options)
       setopt HIST_EXPIRE_DUPS_FIRST    # Expire duplicate entries first
-      setopt HIST_IGNORE_DUPS          # Don't record duplicates
       setopt HIST_FIND_NO_DUPS         # Don't show duplicates when searching
       setopt HIST_REDUCE_BLANKS        # Remove superfluous blanks
       setopt HIST_VERIFY               # Don't execute immediately upon history expansion
 
       # Job control
       setopt LONG_LIST_JOBS        # List jobs in long format
-      setopt AUTO_RESUME          # Resume existing jobs instead of creating new ones
-      setopt NOTIFY              # Report status of background jobs immediately
+      setopt AUTO_RESUME           # Resume existing jobs instead of creating new ones
+      setopt NOTIFY                # Report status of background jobs immediately
 
       # Input/Output
       setopt CORRECT              # Command correction
@@ -80,7 +90,6 @@
       unsetopt FLOW_CONTROL       # Disable start/stop characters in shell editor
     '';
 
-    # Shell aliases
     shellAliases = {
       # Navigation
       ".." = "cd ..";
@@ -89,7 +98,6 @@
       "....." = "cd ../../../..";
 
       # Git
-      g = "git";
       ga = "git add";
       gc = "git commit";
       gco = "git checkout";
@@ -114,6 +122,10 @@
       path = "echo -e \${PATH//:/\\n}";
       ports = "sudo lsof -iTCP -sTCP:LISTEN -n -P";
     };
+  };
 
+  home.sessionVariables = {
+    MANPAGER = "sh -c 'col -bx | bat -l man -p'";
+    MANWIDTH = "80";
   };
 }
