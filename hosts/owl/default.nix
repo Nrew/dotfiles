@@ -31,6 +31,13 @@
   # Enable TouchID for sudo
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  # Garbage collection on a launchd schedule
+  nix.gc = {
+    automatic = true;
+    interval = { Weekday = 0; Hour = 2; Minute = 0; };
+    options = "--delete-older-than 30d";
+  };
+
   # ───────────────────────────────────────────────────────────────────────────────
   # macOS System Settings
   # NOTE: Some options are not supported by nix-darwin directly, manually configure
@@ -38,6 +45,9 @@
   # ───────────────────────────────────────────────────────────────────────────────
 
   system = {
+    # Set once when this machine was first configured. Do not change.
+    stateVersion = 4;
+
     checks.verifyNixPath = false;
     primaryUser = user;
     defaults = {
