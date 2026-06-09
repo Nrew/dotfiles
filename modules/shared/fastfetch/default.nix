@@ -42,6 +42,8 @@
           type = "separator";
           string = "─────────────────────────────────────────";
         }
+
+        # System
         {
           type = "os";
           key = "󰒋 os";
@@ -54,7 +56,7 @@
         }
         {
           type = "kernel";
-          key = "❯ kernel";
+          key = " kernel";
           format = "{1} {2}";
         }
         {
@@ -63,20 +65,15 @@
           format = "{?1}{1}d{?} {?2}{2}h{?} {?3}{3}m{?}";
         }
         {
-          type = "cpu";
-          key = " cpu";
-          format = "{1} ({5})";
-        }
-        {
-          type = "disk";
-          key = " disk";
-          folders = "/";
-          format = "{1} / {2} ({3})";
+          type = "packages";
+          key = "󰏖 packages";
         }
         {
           type = "separator";
           string = "─────────────────────────────────────────";
         }
+
+        # Environment
         {
           type = "shell";
           key = " shell";
@@ -86,17 +83,50 @@
           key = " terminal";
         }
         {
-          type = "memory";
-          key = " memory";
-          format = "{1} / {2} ({3})";
+          type = "wm";
+          key = "󰖲 wm";
+        }
+        {
+          type = "display";
+          key = "󰍹 display";
         }
         {
           type = "separator";
           string = "─────────────────────────────────────────";
         }
+
+        # Hardware
         {
-          type = "break";
+          type = "cpu";
+          key = " cpu";
+          format = "{1} ({5})";
         }
+        {
+          type = "gpu";
+          key = "󰢮 gpu";
+        }
+        {
+          type = "memory";
+          key = " memory";
+          format = "{1} / {2} ({3})";
+        }
+        {
+          type = "disk";
+          key = " disk";
+          folders = "/";
+          format = "{1} / {2} ({3})";
+        }
+        {
+          type = "battery";
+          key = "󰁹 battery";
+          format = "{4} ({5})";
+        }
+        {
+          type = "separator";
+          string = "─────────────────────────────────────────";
+        }
+
+        { type = "break"; }
         {
           type = "colors";
           paddingLeft = 2;
