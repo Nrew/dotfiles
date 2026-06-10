@@ -138,7 +138,7 @@
       "lua"
       "switchaudio-osx"
       "nowplaying-cli"
-      "borders" # JankyBorders: focused-window outline, launched by aerospace
+      "felixkratz/formulae/borders" # JankyBorders: focused-window outline, launched by aerospace
     ];
     casks = [
       # Install GUI apps via Homebrew
