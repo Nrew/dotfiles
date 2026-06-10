@@ -46,6 +46,7 @@ in
     enable = true;
     autoEnable = config.theme.colorScheme == "catppuccin";
     flavor = config.theme.catppuccin.flavor;
+    accent = "peach";
   };
 
   # Enable home-manager
