@@ -19,7 +19,11 @@ start-at-login = true
 after-login-command = []
 
 # Commands to run immediately after AeroSpace successfully starts up.
-after-startup-command = ['exec-and-forget barik']
+# Borders: catppuccin latte peach on the focused window, surface1 inactive.
+after-startup-command = [
+  'exec-and-forget /opt/homebrew/bin/borders active_color=0xfffe640b inactive_color=0xffbcc0cc width=5.0',
+  'exec-and-forget barik',
+]
 
 # Notify barik about workspace changes for smooth status bar updates
 exec-on-workspace-change = [

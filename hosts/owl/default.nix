@@ -138,6 +138,7 @@
       "lua"
       "switchaudio-osx"
       "nowplaying-cli"
+      "borders" # JankyBorders: focused-window outline, launched by aerospace
     ];
     casks = [
       # Install GUI apps via Homebrew
@@ -158,6 +159,7 @@
       # Add additional Homebrew taps
       "mocki-toki/formulae"
       "nikitabobko/tap" # Aerospace tap
+      "felixkratz/formulae" # JankyBorders tap
     ];
     masApps = { }; # Add any macOS App Store apps here
     onActivation = {
