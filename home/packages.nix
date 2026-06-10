@@ -26,6 +26,13 @@ in
       imagemagick # Image processing
       gowall # Wallpaper palette converter
 
+      # Modern CLI replacements
+      dust # du with charts
+      duf # df with readable output
+      hyperfine # Command benchmarking
+      tealdeer # Fast tldr pages
+      glow # Markdown renderer
+
       # Development tools
       lazygit # Git TUI
     ]
