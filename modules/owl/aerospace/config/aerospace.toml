@@ -20,17 +20,17 @@ after-login-command = []
 
 # Commands to run immediately after AeroSpace successfully starts up.
 # Borders: catppuccin latte peach on the focused window, surface1 inactive.
+# Barik is disabled for now; re-add 'exec-and-forget barik' and the
+# exec-on-workspace-change SIGUSR1 notify below to bring it back.
 after-startup-command = [
   'exec-and-forget /opt/homebrew/bin/borders active_color=0xfffe640b inactive_color=0xffbcc0cc width=5.0',
-  'exec-and-forget barik',
 ]
 
-# Notify barik about workspace changes for smooth status bar updates
-exec-on-workspace-change = [
-  '/bin/bash',
-  '-c',
-  'pkill -SIGUSR1 barik 2>/dev/null || true'
-]
+# exec-on-workspace-change = [
+#   '/bin/bash',
+#   '-c',
+#   'pkill -SIGUSR1 barik 2>/dev/null || true'
+# ]
 
 # ─────────────────────────────────────────────────────────────────────
 # Normalization Settings - Hyprland-like Tiling Behavior
@@ -71,7 +71,8 @@ on-focus-changed = ['move-mouse window-lazy-center']
   inner.vertical   = 12
   outer.left       = 12
   outer.bottom     = 12
-  outer.top        = [{ monitor.'^built-in.*$' = 12 }, 64]
+  # With barik enabled this was [{ monitor.'^built-in.*$' = 12 }, 64]
+  outer.top        = 12
   outer.right      = 12
 
 # ─────────────────────────────────────────────────────────────────────
