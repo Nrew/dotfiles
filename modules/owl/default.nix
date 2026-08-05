@@ -3,6 +3,5 @@
 {
   imports = [
     ./aerospace
-    ./wallpaper
   ];
 }

@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   lib,
   user,
@@ -7,14 +6,6 @@
 }:
 
 let
-  # macOS wants the highlight colour as space-separated floats plus a name.
-  # Taken from the home-manager theme so the desktop selection colour follows
-  # `catppuccin.accent` along with everything else, instead of being a second
-  # place a colour is written down.
-  accentHex = lib.removePrefix "#" config.home-manager.users.${user}.theme.accentHex;
-  channel = offset: toString ((lib.fromHexString (builtins.substring offset 2 accentHex)) / 255.0);
-  highlightColor = "${channel 0} ${channel 2} ${channel 4} Purple";
-
   # Non-official Homebrew taps. Declared once and reused for both the tap
   # list and the trust store below so the two never drift apart.
   homebrewTaps = [
@@ -203,15 +194,6 @@ in
       };
 
       CustomUserPreferences = {
-        # System Settings > Appearance. nix-darwin has no first-class options
-        # for these, and without them the desktop UI keeps macOS's default blue
-        # accent and selection colour — the last part of the system that was
-        # not catppuccin.
-        NSGlobalDomain = {
-          AppleAccentColor = 5; # Purple: closest of macOS's eight to mauve
-          AppleHighlightColor = highlightColor; # Exact accent hex for selections
-        };
-
         "com.apple.desktopservices" = {
           DSDontWriteNetworkStores = true; # Disable .DS_Store files on network volumes
           DSDontWriteUSBStores = true; # Disable .DS_Store files on USB drives
