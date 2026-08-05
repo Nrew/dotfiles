@@ -151,13 +151,11 @@
       "font-sf-mono"
       "font-sf-pro"
       "zen"
-      "barik"
       "aerospace"
       "claude-code@latest"
     ];
     taps = [
       # Add additional Homebrew taps
-      "mocki-toki/formulae"
       "nikitabobko/tap" # Aerospace tap
       "felixkratz/formulae" # JankyBorders tap
     ];
