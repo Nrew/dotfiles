@@ -6,11 +6,31 @@
 }:
 
 let
-  # No non-official taps are needed any more: aerospace and jankyborders were
-  # the only two, and both now come from nixpkgs via services.* in
-  # ./aerospace.nix. That also retires the trust store this file used to write
-  # — Homebrew 6 only requires trust for taps outside homebrew/core and
-  # homebrew/cask, and nothing here is.
+  # Non-official Homebrew taps. Empty: aerospace and jankyborders were the last
+  # two, and both now come from nixpkgs (see ./aerospace.nix). Kept as a list
+  # rather than deleted so adding one later is a single line and none of the
+  # trust handling below has to be rediscovered.
+  #
+  # Homebrew 6 turns on HOMEBREW_REQUIRE_TAP_TRUST, which refuses to load
+  # formulae and casks from taps outside homebrew/core and homebrew/cask —
+  # aborting activation. `trusted = true` puts `trusted: true` in the Brewfile
+  # entry, which is what gets them loaded during `brew bundle`.
+  #
+  # Upstream now recommends trusting individual casks over whole repositories
+  # (`tap "u/r", trusted: { cask: "x" }`), but nix-darwin's `trusted` option is
+  # a plain bool, so whole-tap is all this can express today.
+  #
+  #   homebrewTaps = [ "someone/tap" ];
+  homebrewTaps = [ ];
+
+  # Homebrew rewrites its own trust store from the Brewfile during cleanup, so
+  # this only exists to keep *interactive* `brew` working, where the Brewfile is
+  # not consulted. Skipped entirely when there are no taps: an empty file would
+  # be written for no gain, and would silently drop anything trusted by hand
+  # with `brew tap --trust`.
+  brewTrustFile = pkgs.writeText "homebrew-trust.json" (
+    builtins.toJSON { trustedtaps = homebrewTaps; }
+  );
 
   # Homebrew sources this on every invocation, including the `brew bundle` run
   # during activation. Opting out here (instead of `brew analytics off`, which
@@ -261,10 +281,10 @@ in
     brews = [
       # Install CLI tools via Homebrew
       # `brew install`
-      # switchaudio-osx and nowplaying-cli used to be here for barik; nothing
-      # has referenced them since it was removed.
       "mas"
       "lua"
+      "switchaudio-osx"
+      "nowplaying-cli"
     ];
     casks = [
       # Install GUI apps via Homebrew
@@ -279,10 +299,10 @@ in
       "zen"
       "claude-code@latest"
     ];
-    # Empty: everything above is homebrew/core or homebrew/cask, which are
-    # trusted implicitly. aerospace was the last entry needing a third-party
-    # tap and now comes from nixpkgs.
-    taps = [ ];
+    taps = map (name: {
+      inherit name;
+      trusted = true;
+    }) homebrewTaps;
     masApps = { }; # Add any macOS App Store apps here
     onActivation = {
       cleanup = "zap"; # Cleanup unused Homebrew packages on activation
@@ -308,11 +328,20 @@ in
     done
     /bin/chmod 0644 "$crashReporterPlist.plist"
 
-    for trustDir in "/Users/${user}/.homebrew" "/Users/${user}/.config/homebrew"; do
-      mkdir -p "$trustDir"
-      cp -f ${brewEnvFile} "$trustDir/brew.env"
-      chown ${user} "$trustDir" "$trustDir/brew.env"
-      chmod 0644 "$trustDir/brew.env"
+    # Which of the two brew resolves depends on XDG_CONFIG_HOME: interactive
+    # shells set it and get ~/.config/homebrew, while activation runs under
+    # `sudo --preserve-env=PATH`, which drops it, so brew falls back to
+    # ~/.homebrew. Both are written so neither can go stale.
+    for brewDir in "/Users/${user}/.homebrew" "/Users/${user}/.config/homebrew"; do
+      mkdir -p "$brewDir"
+      cp -f ${brewEnvFile} "$brewDir/brew.env"
+      chown ${user} "$brewDir" "$brewDir/brew.env"
+      chmod 0644 "$brewDir/brew.env"
+    ${lib.optionalString (homebrewTaps != [ ]) ''
+      cp -f ${brewTrustFile} "$brewDir/trust.json"
+      chown ${user} "$brewDir/trust.json"
+      chmod 0600 "$brewDir/trust.json"
+    ''}
     done
   '';
 }
