@@ -10,13 +10,10 @@ in
     with pkgs;
     [
       # CLI utilities
-      ripgrep # Fast grep alternative
       fd # Fast find alternative
       bat # Cat with syntax highlighting
-      eza # Modern ls replacement
       zoxide # Smart cd command
       jq # JSON processor
-      gh # GitHub CLI
       wget # File downloader
       curl # URL transfer tool
 
@@ -34,7 +31,6 @@ in
       glow # Markdown renderer
 
       # Development tools
-      lazygit # Git TUI
       nodejs_24 # node/npm/npx — required by npx-launched MCP servers (context7)
     ]
     ++ lib.optionals isDarwin [ m-cli ];
