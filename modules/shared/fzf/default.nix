@@ -18,7 +18,10 @@
       "--preview 'eza --tree --level=2 --icons --colour=always {}'"
       "--preview-window=right:60%:border-rounded"
     ];
-    historyWidget.options = [ "--preview-window=hidden" ];
+    # Atuin owns ctrl-r (modules/shared/atuin). Its zsh integration is sourced
+    # after fzf's and would shadow this binding anyway; disabling it here makes
+    # that explicit instead of order-dependent.
+    historyWidget.command = "";
 
     defaultOptions = [
       "--height=40%"

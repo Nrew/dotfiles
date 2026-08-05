@@ -15,5 +15,6 @@
     ./spicetify
     ./yazi
     ./direnv
+    ./atuin
   ];
 }
