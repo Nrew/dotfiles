@@ -18,5 +18,6 @@
     ./atuin
     ./eza
     ./ripgrep
+    ./nh
   ];
 }
