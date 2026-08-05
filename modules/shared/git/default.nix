@@ -44,14 +44,20 @@ in
         nerdFontsVersion = "3";
         skipDiscardChangeWarning = false;
       };
-      git = {
-        paging = {
+      # `pagers` (a list), not the old `paging` mapping. lazygit migrates the
+      # old key on startup and writes the result back to its config file — which
+      # home-manager symlinks read-only into the nix store, so the write fails
+      # and lazygit refuses to start:
+      #   "While attempting to write back migrated user config ... permission denied"
+      #
+      # No --dark: the theme comes from the catppuccin-<flavor> delta feature in
+      # gitconfig, so hardcoding it here would survive a flavor switch.
+      git.pagers = [
+        {
           colorArg = "always";
-          pager = "delta --dark --paging=never";
-        };
-        # Matches pull.rebase below so the TUI and the CLI agree.
-        pull.mode = "rebase";
-      };
+          pager = "delta --paging=never";
+        }
+      ];
       promptToReturnFromSubprocess = false;
     };
   };
