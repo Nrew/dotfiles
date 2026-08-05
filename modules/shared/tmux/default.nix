@@ -1,7 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  catppuccin.tmux.enable = true;
   programs.tmux = {
     enable = true;
 
