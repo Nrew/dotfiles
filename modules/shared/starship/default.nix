@@ -5,7 +5,7 @@
     enable = true;
     settings = {
       add_newline = false;
-      continuation_prompt = "[▸▹ ](dimmed white)";
+      continuation_prompt = "[▸▹ ](overlay1)";
 
       format = ''
         ($nix_shell$container$fill$git_metrics
@@ -22,8 +22,8 @@
 
       character = {
         format = "$symbol ";
-        success_symbol = "[◎](bold italic bright-yellow)";
-        error_symbol = "[○](italic purple)";
+        success_symbol = "[◎](bold italic yellow)";
+        error_symbol = "[○](italic mauve)";
         vimcmd_symbol = "[■](italic dimmed green)";
         vimcmd_replace_one_symbol = "◌";
         vimcmd_replace_symbol = "□";
@@ -37,14 +37,14 @@
 
       sudo = {
         format = "[$symbol]($style)";
-        style = "bold italic bright-purple";
+        style = "bold italic mauve";
         symbol = "⋈┈";
         disabled = false;
       };
 
       username = {
-        style_user = "bright-yellow bold italic";
-        style_root = "purple bold italic";
+        style_user = "yellow bold italic";
+        style_root = "mauve bold italic";
         format = "[⭘ $user]($style) ";
         disabled = false;
         show_always = false;
@@ -59,23 +59,23 @@
         style = "italic blue";
         format = "[$path]($style)[$read_only]($read_only_style)";
         repo_root_style = "bold blue";
-        repo_root_format = "[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) [△](bold bright-blue)";
+        repo_root_format = "[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) [△](bold sapphire)";
       };
 
       cmd_duration = {
         min_time = 500;
-        format = "[◄ $duration ](italic white)";
+        format = "[◄ $duration ](italic text)";
       };
 
       jobs = {
         format = "[$symbol$number]($style) ";
-        style = "white";
+        style = "text";
         symbol = "[▶](blue italic)";
       };
 
       localip = {
         ssh_only = true;
-        format = " ◯[$localipv4](bold magenta)";
+        format = " ◯[$localipv4](bold pink)";
         disabled = false;
       };
 
@@ -84,7 +84,7 @@
         format = "[ $time]($style)";
         time_format = "%R";
         utc_time_offset = "local";
-        style = "italic dimmed white";
+        style = "italic overlay1";
       };
 
       battery = {
@@ -101,15 +101,15 @@
           }
           {
             threshold = 25;
-            style = "italic dimmed bright-purple";
+            style = "italic dimmed mauve";
           }
         ];
       };
 
       git_branch = {
         format = " [$branch(:$remote_branch)]($style)";
-        symbol = "[△](bold italic bright-blue)";
-        style = "italic bright-blue";
+        symbol = "[△](bold italic sapphire)";
+        style = "italic sapphire";
         truncation_symbol = "⋯";
         truncation_length = 11;
         ignore_branches = [
@@ -128,17 +128,17 @@
       };
 
       git_status = {
-        style = "bold italic bright-blue";
+        style = "bold italic sapphire";
         format = "([⎪$ahead_behind$staged$modified$untracked$renamed$deleted$conflicted$stashed⎥]($style))";
-        conflicted = "[◪◦](italic bright-magenta)";
-        ahead = "[▴│[\${count}](bold white)│](italic green)";
-        behind = "[▿│[\${count}](bold white)│](italic red)";
-        diverged = "[◇ ▴┤[\${ahead_count}](regular white)│▿┤[\${behind_count}](regular white)│](italic bright-magenta)";
-        untracked = "[◌◦](italic bright-yellow)";
-        stashed = "[◃◈](italic white)";
+        conflicted = "[◪◦](italic pink)";
+        ahead = "[▴│[\${count}](bold text)│](italic green)";
+        behind = "[▿│[\${count}](bold text)│](italic red)";
+        diverged = "[◇ ▴┤[\${ahead_count}](regular text)│▿┤[\${behind_count}](regular text)│](italic pink)";
+        untracked = "[◌◦](italic yellow)";
+        stashed = "[◃◈](italic text)";
         modified = "[●◦](italic yellow)";
-        staged = "[▪┤[$count](bold white)│](italic bright-cyan)";
-        renamed = "[◎◦](italic bright-blue)";
+        staged = "[▪┤[$count](bold text)│](italic sky)";
+        renamed = "[◎◦](italic sapphire)";
         deleted = "[✕](italic red)";
       };
 
@@ -151,11 +151,11 @@
         format = " [lua](italic) [\${symbol}\${version}]($style)";
         version_format = "\${raw}";
         symbol = "⨀ ";
-        style = "bold bright-yellow";
+        style = "bold yellow";
       };
 
       nodejs = {
-        format = " [node](italic) [◫ ($version)](bold bright-green)";
+        format = " [node](italic) [◫ ($version)](bold green)";
         version_format = "\${raw}";
         detect_files = [
           "package-lock.json"
@@ -167,9 +167,9 @@
 
       python = {
         format = " [py](italic) [\${symbol}\${version}]($style)";
-        symbol = "[⌉](bold bright-blue)⌊ ";
+        symbol = "[⌉](bold sapphire)⌊ ";
         version_format = "\${raw}";
-        style = "bold bright-yellow";
+        style = "bold yellow";
       };
 
       ruby = {
@@ -196,7 +196,7 @@
       swift = {
         format = " [sw](italic) [\${symbol}\${version}]($style)";
         symbol = "◁ ";
-        style = "bold bright-red";
+        style = "bold maroon";
         version_format = "\${raw}";
       };
 
@@ -275,7 +275,7 @@
       nix_shell = {
         style = "bold italic dimmed blue";
         symbol = "✶";
-        format = "[$symbol nix⎪$state⎪]($style) [$name](italic dimmed white)";
+        format = "[$symbol nix⎪$state⎪]($style) [$name](italic overlay1)";
         impure_msg = "[⌽](bold dimmed red)";
         pure_msg = "[⌾](bold dimmed green)";
         unknown_msg = "[◌](bold dimmed yellow)";
