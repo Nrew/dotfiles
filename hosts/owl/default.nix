@@ -34,8 +34,18 @@ let
   # during activation. Opting out here (instead of `brew analytics off`, which
   # mutates the brew git repo) keeps the setting declarative and silences the
   # first-run analytics notice.
+  #
+  # Also set in environment.variables (hosts/shared.nix) so interactive shells
+  # get them even if brew resolves a different config home; brew.env is what
+  # covers the sudo activation run, which does not inherit the user's env.
   brewEnvFile = pkgs.writeText "brew.env" ''
+    # No telemetry: analytics are Google Analytics + InfluxDB uploads.
     HOMEBREW_NO_ANALYTICS=1
+
+    # Refuse HTTPS -> HTTP downgrades when fetching bottles and casks.
+    HOMEBREW_NO_INSECURE_REDIRECT=1
+
+    # Suppress the shell-environment hint block on every invocation.
     HOMEBREW_NO_ENV_HINTS=1
   '';
 in
@@ -183,7 +193,53 @@ in
           DSDontWriteNetworkStores = true; # Disable .DS_Store files on network volumes
           DSDontWriteUSBStores = true; # Disable .DS_Store files on USB drives
         };
+
+        # ────────────────────────────────────────────────────────────
+        # Privacy: no advertising identifier, no analytics sharing, no
+        # keystrokes leaving the machine. nix-darwin has no first-class
+        # options for these, hence the raw domains.
+        # ────────────────────────────────────────────────────────────
+
+        # System Settings > Privacy & Security > Apple Advertising.
+        "com.apple.AdLib" = {
+          allowApplePersonalizedAdvertising = false;
+          allowIdentifierForAdvertising = false;
+          forceLimitAdTracking = true;
+        };
+
+        # Privacy & Security > Analytics & Improvements: stop sharing crash and
+        # usage data with Apple, and with third-party developers.
+        "com.apple.SubmitDiagInfo" = {
+          AutoSubmit = false;
+          AutoSubmitVersion = 4;
+          ThirdPartyDataSubmit = false;
+          ThirdPartyDataSubmitVersion = 4;
+        };
+
+        # "Improve Siri & Dictation" — 2 means explicitly opted out, which is
+        # distinct from unset (never asked).
+        "com.apple.assistant.support"."Siri Data Sharing Opt-In Status" = 2;
+
+        # Spotlight/Lookup: do not send what is typed in the search field to
+        # Apple for suggestions.
+        "com.apple.lookup.shared".LookupSuggestionsDisabled = true;
+        "com.apple.Spotlight".suggestionsEnabled = false;
+
+        # Safari: same for the unified address/search bar. Safari is sandboxed,
+        # so this only takes effect if the activation user has Full Disk Access;
+        # harmless otherwise.
+        "com.apple.Safari" = {
+          UniversalSearchEnabled = false;
+          SuppressSearchSuggestions = true;
+          SendDoNotTrackHTTPHeader = true;
+        };
       };
+
+      # The machine-wide analytics copy lives at a path containing a space, which
+      # system.defaults.CustomSystemPreferences cannot express — nix-darwin's
+      # writeDefault escapes the key and value but interpolates the domain raw
+      # (modules/system/defaults-write.nix:8), so the command would split into
+      # the wrong arguments. Written by hand below instead.
       screencapture = {
         location = "~/Pictures/Screenshots"; # Set default screenshot location
         type = "png"; # Set default screenshot format
@@ -259,8 +315,18 @@ in
   # resolves ~/.homebrew; interactive shells set XDG_CONFIG_HOME and resolve
   # ~/.config/homebrew. Write both, ahead of the `homebrew` activation step
   # (extraActivation runs before the brew bundle step).
+  # Silent: it is idempotent and ran on every switch, which was just noise.
   system.activationScripts.extraActivation.text = lib.mkAfter ''
-    echo "writing Homebrew trust store and env..." >&2
+    # Privacy & Security > Analytics: the machine-wide "Share Mac Analytics" and
+    # "Share with App Developers" switches. Quoted properly, unlike what
+    # system.defaults.CustomSystemPreferences would generate for this path.
+    crashReporterPlist="/Library/Application Support/CrashReporter/DiagnosticMessagesHistory"
+    for key in AutoSubmit ThirdPartyDataSubmit; do
+      /usr/bin/defaults write "$crashReporterPlist" "$key" -bool false
+      /usr/bin/defaults write "$crashReporterPlist" "''${key}Version" -int 4
+    done
+    /bin/chmod 0644 "$crashReporterPlist.plist"
+
     for trustDir in "/Users/${user}/.homebrew" "/Users/${user}/.config/homebrew"; do
       mkdir -p "$trustDir"
       cp -f ${brewTrustFile} "$trustDir/trust.json"
