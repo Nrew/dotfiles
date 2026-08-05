@@ -16,5 +16,6 @@
     ./yazi
     ./direnv
     ./atuin
+    ./eza
   ];
 }

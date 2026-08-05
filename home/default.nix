@@ -80,10 +80,8 @@ in
       VISUAL = "nvim";
     };
 
+    # ls/ll/la/lt/lla come from programs.eza (modules/shared/eza).
     shellAliases = {
-      ls = "eza --icons --group-directories-first";
-      ll = "eza -l --icons --group-directories-first";
-      la = "eza -la --icons --group-directories-first";
       cat = "bat --style=plain";
       conf = "cd ~/.config/dotfiles && nvim";
       sys = "fastfetch";
