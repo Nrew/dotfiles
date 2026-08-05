@@ -36,49 +36,17 @@
 
   # ────────────────────────────────────────────────────────────────
   # Environment Variables
-  # ────────────────────────────────────────────────────────────────
-
-  # ────────────────────────────────────────────────────────────────
-  # Telemetry Opt-Out
   #
-  # Set system-wide rather than in home-manager so tools launched outside an
-  # interactive shell (editors, LSP servers, build hooks, launchd agents) are
-  # covered too. Each of these is honoured by the tool named in the comment;
-  # they are inert when that tool is not installed, so the list can stay ahead
-  # of what is actually on the machine.
-  #
-  # Homebrew additionally gets these through brew.env (hosts/owl), because its
-  # activation runs under sudo and does not inherit this environment.
+  # These reach shell sessions and their children. hosts/owl additionally feeds
+  # the telemetry set to launchd so GUI-launched apps are covered; see
+  # ./telemetry-env.nix for why one mechanism is not enough.
   # ────────────────────────────────────────────────────────────────
 
   environment.variables = {
     LANG = "en_US.UTF-8";
     LC_ALL = "en_US.UTF-8";
-
-    # consoledonottrack.com — honoured by an increasing number of CLIs, and the
-    # single most useful one to set.
-    DO_NOT_TRACK = "1";
-
-    HOMEBREW_NO_ANALYTICS = "1";
-
-    # Node/web toolchains, which are the worst offenders for phoning home.
-    NEXT_TELEMETRY_DISABLED = "1";
-    NUXT_TELEMETRY_DISABLED = "1";
-    GATSBY_TELEMETRY_DISABLED = "1";
-    ASTRO_TELEMETRY_DISABLED = "1";
-    NG_CLI_ANALYTICS = "false";
-
-    # npm/yarn postinstall funding and ad banners.
-    DISABLE_OPENCOLLECTIVE = "1";
-    ADBLOCK = "1";
-
-    # .NET and PowerShell, should either ever be installed.
-    DOTNET_CLI_TELEMETRY_OPTOUT = "1";
-    POWERSHELL_TELEMETRY_OPTOUT = "1";
-
-    # HashiCorp tools' update/version check ("checkpoint") service.
-    CHECKPOINT_DISABLE = "1";
-  };
+  }
+  // import ./telemetry-env.nix;
 
   # ────────────────────────────────────────────────────────────────
   # Nix Settings
