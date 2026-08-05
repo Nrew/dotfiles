@@ -232,14 +232,12 @@ in
         "com.apple.lookup.shared".LookupSuggestionsDisabled = true;
         "com.apple.Spotlight".suggestionsEnabled = false;
 
-        # Safari: same for the unified address/search bar. Safari is sandboxed,
-        # so this only takes effect if the activation user has Full Disk Access;
-        # harmless otherwise.
-        "com.apple.Safari" = {
-          UniversalSearchEnabled = false;
-          SuppressSearchSuggestions = true;
-          SendDoNotTrackHTTPHeader = true;
-        };
+        # Deliberately no com.apple.Safari block. Safari is sandboxed, so its
+        # prefs live in ~/Library/Containers/com.apple.Safari/... which
+        # `defaults` cannot write without Full Disk Access. It does not fail
+        # softly: it exits non-zero, and the activation script runs under
+        # `set -e`, so the whole switch aborts before home-manager runs.
+        # Set search-suggestion options in Safari's own settings instead.
       };
 
       # The machine-wide analytics copy lives at a path containing a space, which
