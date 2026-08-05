@@ -60,23 +60,14 @@
 
       # True colour passthrough
       set -sa terminal-overrides ",xterm*:Tc"
-
-      # Catppuccin status modules. home-manager emits extraConfig with mkAfter,
-      # i.e. after every plugin has been sourced, which is what these need —
-      # #{E:@catppuccin_status_*} is only defined once the plugin has run.
-      # Windows occupy the left (status-justify left), so status-left is empty.
-      set -g status-left ""
-      set -g  status-right "#{E:@catppuccin_status_application}"
-      set -ag status-right "#{E:@catppuccin_status_session}"
-      set -agF status-right "#{E:@catppuccin_status_cpu}"
-      set -agF status-right "#{E:@catppuccin_status_battery}"
-      set -ag status-right "#{E:@catppuccin_status_date_time}"
     '';
 
-    # mkAfter so these are sourced after the plugin the catppuccin module
-    # contributes: the cpu and battery status modules are backed by
-    # tmuxPlugins.cpu / tmuxPlugins.battery and only resolve once those have
-    # run. Without it the merge order of the two definitions is incidental.
+    # Order matters throughout, and home-manager emits a plugin's extraConfig
+    # immediately before that plugin's run-shell — which is the only hook that
+    # lets us interleave configuration between plugins.
+    #
+    # mkAfter puts this whole list after the plugin the catppuccin module
+    # contributes, so @catppuccin_status_* exists by the time we reference it.
     plugins = lib.mkAfter (
       with pkgs;
       [
@@ -84,14 +75,38 @@
           plugin = tmuxPlugins.resurrect;
           extraConfig = "set -g @resurrect-strategy-nvim 'session'";
         }
+        tmuxPlugins.yank
+        tmuxPlugins.vim-tmux-navigator
+
+        # The status bar is assembled here, before cpu and battery load, rather
+        # than in extraConfig. Those two plugins work by scanning status-right
+        # for their own placeholders (#{cpu_percentage}, #{battery_icon}, ...)
+        # and rewriting it when their script runs. extraConfig is emitted with
+        # mkAfter, i.e. after every run-shell, so setting status-right there
+        # left the placeholders behind and both segments rendered blank.
+        #
+        # Windows occupy the left (status-justify left), so status-left is empty.
+        {
+          plugin = tmuxPlugins.cpu;
+          extraConfig = ''
+            set -g status-left ""
+            set -g  status-right "#{E:@catppuccin_status_application}"
+            set -ag status-right "#{E:@catppuccin_status_session}"
+            set -agF status-right "#{E:@catppuccin_status_cpu}"
+            set -agF status-right "#{E:@catppuccin_status_battery}"
+            set -ag status-right "#{E:@catppuccin_status_date_time}"
+          '';
+        }
+        tmuxPlugins.battery
+
+        # Last: continuum appends its own #(continuum_save.sh) poller to
+        # status-right when it loads, and any later assignment would drop it,
+        # silently disabling autosave while restore kept reading a stale
+        # snapshot. Also depends on resurrect, loaded above.
         {
           plugin = tmuxPlugins.continuum;
           extraConfig = "set -g @continuum-restore 'on'";
         }
-        tmuxPlugins.yank
-        tmuxPlugins.vim-tmux-navigator
-        tmuxPlugins.cpu
-        tmuxPlugins.battery
       ]
     );
   };
