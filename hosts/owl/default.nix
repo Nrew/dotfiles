@@ -74,6 +74,7 @@ in
     options = "--delete-older-than 30d";
   };
 
+
   # ───────────────────────────────────────────────────────────────────────────────
   # macOS System Settings
   # NOTE: Some options are not supported by nix-darwin directly, manually configure
@@ -86,6 +87,7 @@ in
 
     checks.verifyNixPath = false;
     primaryUser = user;
+    startup.chime = false; # No boot chime
     defaults = {
       ".GlobalPreferences" = { };
       LaunchServices = {
@@ -97,6 +99,17 @@ in
         AppleShowAllExtensions = true; # Show all file extensions
         AppleICUForce24HourTime = true; # Use 24-hour time format
         KeyRepeat = 2; # Set faster key repeat rate
+        InitialKeyRepeat = 15; # Shorten the delay before repeat starts
+        ApplePressAndHoldEnabled = false; # Hold-to-repeat instead of the accent popover (vim)
+        AppleKeyboardUIMode = 3; # Full keyboard access to every control
+        NSAutomaticCapitalizationEnabled = false; # Leave typed text alone: these all
+        NSAutomaticDashSubstitutionEnabled = false; # mangle code and commit messages
+        NSAutomaticPeriodSubstitutionEnabled = false; # when pasted into GUI fields
+        NSAutomaticQuoteSubstitutionEnabled = false;
+        NSAutomaticSpellingCorrectionEnabled = false;
+        NSNavPanelExpandedStateForSaveMode = true; # Expanded save dialogs by default
+        NSDocumentSaveNewDocumentsToCloud = false; # Save locally, not to iCloud
+        AppleSpacesSwitchOnActivate = false; # Leave workspace switching to aerospace
       };
       trackpad.TrackpadThreeFingerDrag = true; # Enable three-finger drag gesture
       finder = {
@@ -127,6 +140,27 @@ in
         # wvous-tl-corner = 1;                  # Configure hot corners (top-left: Mission Control)
         # wvous-tr-corner = 1;                  # Configure hot corners (top-right: Mission Control)
       };
+      # macOS ships its own tiling and Stage Manager, both of which grab windows
+      # out from under aerospace. Turn the lot off.
+      WindowManager = {
+        GloballyEnabled = false; # Stage Manager
+        EnableTilingByEdgeDrag = false;
+        EnableTopTilingByEdgeDrag = false;
+        EnableTilingOptionAccelerator = false;
+        EnableTiledWindowMargins = false;
+        StandardHideDesktopIcons = false;
+        EnableStandardClickToShowDesktop = false;
+      };
+
+      # The menu bar is hidden (_HIHideMenuBar), so this only affects Control
+      # Centre itself.
+      controlcenter = {
+        BatteryShowPercentage = true;
+        Bluetooth = true;
+        Sound = true;
+        NowPlaying = false;
+      };
+
       CustomUserPreferences = {
         "com.apple.desktopservices" = {
           DSDontWriteNetworkStores = true; # Disable .DS_Store files on network volumes
