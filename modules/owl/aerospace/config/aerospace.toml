@@ -12,6 +12,18 @@
 # Global Settings
 #─────────────────────────────────────────────────────────────────────
 
+# Opt into the v2 config schema. v1 is the implicit default and warns on
+# reload-config. See https://nikitabobko.github.io/AeroSpace/guide#config-version
+config-version = 2
+
+# Workspaces that stay alive while empty and invisible.
+#
+# Required under config-version 2: v1 inferred this from the workspace names
+# mentioned in [mode.*.binding], so 1-9 persisted implicitly. v2 defaults to an
+# empty array, which would let empty workspaces disappear from list-workspaces
+# and break `workspace next/prev` cycling. Listing them restores v1 behavior.
+persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+
 # Start Aerospace automatically when the user logs in.
 start-at-login = true
 
@@ -19,18 +31,12 @@ start-at-login = true
 after-login-command = []
 
 # Commands to run immediately after AeroSpace successfully starts up.
-# Borders: catppuccin latte peach on the focused window, surface1 inactive.
-# Barik is disabled for now; re-add 'exec-and-forget barik' and the
-# exec-on-workspace-change SIGUSR1 notify below to bring it back.
+# Borders: catppuccin accent on the focused window, surface1 inactive.
+# Colors are injected by nix from the active flavor/accent (see
+# modules/owl/aerospace/default.nix and home/default.nix).
 after-startup-command = [
-  'exec-and-forget /opt/homebrew/bin/borders active_color=0xfffe640b inactive_color=0xffbcc0cc width=5.0',
+  'exec-and-forget /opt/homebrew/bin/borders active_color=@activeColor@ inactive_color=@inactiveColor@ width=5.0',
 ]
-
-# exec-on-workspace-change = [
-#   '/bin/bash',
-#   '-c',
-#   'pkill -SIGUSR1 barik 2>/dev/null || true'
-# ]
 
 # ─────────────────────────────────────────────────────────────────────
 # Normalization Settings - Hyprland-like Tiling Behavior
@@ -71,7 +77,6 @@ on-focus-changed = ['move-mouse window-lazy-center']
   inner.vertical   = 12
   outer.left       = 12
   outer.bottom     = 12
-  # With barik enabled this was [{ monitor.'^built-in.*$' = 12 }, 64]
   outer.top        = 12
   outer.right      = 12
 
@@ -153,16 +158,62 @@ on-focus-changed = ['move-mouse window-lazy-center']
 # Application-Specific Window Rules
 # ─────────────────────────────────────────────────────────────────────
 
+# Apps land in the workspace that matches what they're for, so nothing needs
+# moving by hand. Related apps share a workspace (browsers on 2, Discord + Mail
+# on 5). Workspaces 7-9 are left free for scratch work.
+#
+#   1  kitty                terminal
+#   2  Zen, Safari          web
+#   3  VS Code              code
+#   4  Obsidian             notes
+#   5  Discord, Mail        comms
+#   6  Spotify              media
+#
+# `if = 'test %{app-bundle-id} = ...'` is the documented form; the older
+# `if.app-id` shorthand is deprecated. Callbacks are evaluated in order and stop
+# at the first match, but every rule below matches a distinct bundle id, so
+# order is not significant and no rule needs check-further-callbacks.
+#
+# Deliberately absent: floating rules. AeroSpace floats windows with no
+# fullscreen button automatically via its dialog heuristic, so System Settings
+# and similar panels already float unmanaged. Only add an explicit
+# `layout floating` override if that heuristic guesses wrong for some app.
+
+# 1 — terminal
 [[on-window-detected]]
-  if.app-id = 'com.hnc.Discord'
+  if = 'test %{app-bundle-id} = net.kovidgoyal.kitty'
+  run = 'move-node-to-workspace 1'
+
+# 2 — web
+[[on-window-detected]]
+  if = 'test %{app-bundle-id} = app.zen-browser.zen'
   run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
-  if.app-id = 'com.microsoft.VSCode'
+  if = 'test %{app-bundle-id} = com.apple.Safari'
+  run = 'move-node-to-workspace 2'
+
+# 3 — code
+[[on-window-detected]]
+  if = 'test %{app-bundle-id} = com.microsoft.VSCode'
   run = 'move-node-to-workspace 3'
 
+# 4 — notes
 [[on-window-detected]]
-  if.app-id = 'app.zen-browser.zen'
-  check-further-callbacks = true
-  run = ['move-node-to-workspace 2']
+  if = 'test %{app-bundle-id} = md.obsidian'
+  run = 'move-node-to-workspace 4'
+
+# 5 — comms
+[[on-window-detected]]
+  if = 'test %{app-bundle-id} = com.hnc.Discord'
+  run = 'move-node-to-workspace 5'
+
+[[on-window-detected]]
+  if = 'test %{app-bundle-id} = com.apple.mail'
+  run = 'move-node-to-workspace 5'
+
+# 6 — media
+[[on-window-detected]]
+  if = 'test %{app-bundle-id} = com.spotify.client'
+  run = 'move-node-to-workspace 6'
 
