@@ -89,6 +89,11 @@ in
   # Enable TouchID for sudo
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  # environment.variables only reaches shells (nix-darwin sources it from
+  # /etc/zshrc), so anything started from the Dock, Spotlight or a launchd
+  # agent would miss the telemetry opt-out. launchd covers those.
+  launchd.user.envVariables = import ../telemetry-env.nix;
+
   # Garbage collection on a launchd schedule
   nix.gc = {
     automatic = true;
@@ -227,11 +232,13 @@ in
 
         # Privacy & Security > Analytics & Improvements: stop sharing crash and
         # usage data with Apple, and with third-party developers.
+        # Only the booleans: the *Version keys record which consent-sheet
+        # revision the choice belongs to, and macOS 26 writes 18. Forcing the
+        # value 4 from an old recipe would downgrade it on every switch and
+        # risks macOS treating the consent as stale and re-prompting.
         "com.apple.SubmitDiagInfo" = {
           AutoSubmit = false;
-          AutoSubmitVersion = 4;
           ThirdPartyDataSubmit = false;
-          ThirdPartyDataSubmitVersion = 4;
         };
 
         # "Improve Siri & Dictation" — 2 means explicitly opted out, which is
@@ -338,10 +345,10 @@ in
     # Privacy & Security > Analytics: the machine-wide "Share Mac Analytics" and
     # "Share with App Developers" switches. Quoted properly, unlike what
     # system.defaults.CustomSystemPreferences would generate for this path.
+    # Booleans only — the OS owns the matching *Version keys (18 on macOS 26).
     crashReporterPlist="/Library/Application Support/CrashReporter/DiagnosticMessagesHistory"
     for key in AutoSubmit ThirdPartyDataSubmit; do
       /usr/bin/defaults write "$crashReporterPlist" "$key" -bool false
-      /usr/bin/defaults write "$crashReporterPlist" "''${key}Version" -int 4
     done
     /bin/chmod 0644 "$crashReporterPlist.plist"
 
