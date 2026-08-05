@@ -8,6 +8,18 @@
     fileWidget.command = "fd --type f --hidden --follow --exclude .git";
     changeDirWidget.command = "fd --type d --hidden --follow --exclude .git";
 
+    # Widget-specific previews. The ctrl-/ toggle below only does something
+    # once a preview command exists.
+    fileWidget.options = [
+      "--preview 'bat --style=numbers --color=always --line-range=:200 {}'"
+      "--preview-window=right:60%:border-rounded"
+    ];
+    changeDirWidget.options = [
+      "--preview 'eza --tree --level=2 --icons --colour=always {}'"
+      "--preview-window=right:60%:border-rounded"
+    ];
+    historyWidget.options = [ "--preview-window=hidden" ];
+
     defaultOptions = [
       "--height=40%"
       "--layout=reverse"
