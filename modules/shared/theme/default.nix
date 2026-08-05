@@ -14,7 +14,9 @@ let
   # spicetify, fastfetch) follow `theme.catppuccin.flavor` instead of carrying
   # hardcoded hex that silently drifts when the flavor changes.
   palette = builtins.fromJSON (
-    builtins.readFile "${inputs.catppuccin.packages.${pkgs.stdenv.hostPlatform.system}.palette}/palette.json"
+    builtins.readFile "${
+      inputs.catppuccin.packages.${pkgs.stdenv.hostPlatform.system}.palette
+    }/palette.json"
   );
 in
 {

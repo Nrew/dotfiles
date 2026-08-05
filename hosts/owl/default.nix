@@ -1,4 +1,9 @@
-{ pkgs, lib, user, ... }:
+{
+  pkgs,
+  lib,
+  user,
+  ...
+}:
 
 let
   # Non-official Homebrew taps. Declared once and reused for both the tap
@@ -19,9 +24,11 @@ let
   # rewriting whichever store it resolved from the Brewfile alone — so seeding
   # ~/.homebrew is pointless, but seeding ~/.config keeps interactive `brew`
   # working. Both are written below so neither can go stale.
-  brewTrustFile = pkgs.writeText "homebrew-trust.json" (builtins.toJSON {
-    trustedtaps = homebrewTaps;
-  });
+  brewTrustFile = pkgs.writeText "homebrew-trust.json" (
+    builtins.toJSON {
+      trustedtaps = homebrewTaps;
+    }
+  );
 
   # Homebrew sources this on every invocation, including the `brew bundle` run
   # during activation. Opting out here (instead of `brew analytics off`, which
@@ -84,7 +91,6 @@ in
       Minute = 0;
     };
   };
-
 
   # ───────────────────────────────────────────────────────────────────────────────
   # macOS System Settings
@@ -236,7 +242,10 @@ in
     # it, Trust.replace! keeps only fully-qualified entries (bundle/trust.rb:
     # unqualified names cannot be mapped to a tap), dropping both taps and making
     # the `brew cleanup` subprocess fail on nikitabobko/tap/aerospace.
-    taps = map (name: { inherit name; trusted = true; }) homebrewTaps;
+    taps = map (name: {
+      inherit name;
+      trusted = true;
+    }) homebrewTaps;
     masApps = { }; # Add any macOS App Store apps here
     onActivation = {
       cleanup = "zap"; # Cleanup unused Homebrew packages on activation
