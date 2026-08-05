@@ -16,6 +16,19 @@ let
       channel = offset: toString (lib.fromHexString (builtins.substring offset 2 h));
     in
     "38;2;${channel 0};${channel 2};${channel 4}";
+
+  inherit (config.theme) palette;
+
+  # Every info module gets its own accent, so the block walks the full 14-colour
+  # accent range top to bottom instead of printing one flat colour. Grouped by
+  # section: system runs blue->green, environment yellow->red, hardware
+  # mauve->lavender. Separators use overlay0, which the style guide reserves for
+  # inactive borders.
+  rule = {
+    type = "separator";
+    string = "─────────────────────────────────────────";
+    outputColor = fg palette.overlay0;
+  };
 in
 {
   xdg.configFile."fastfetch/logo/tvchany.png".source = "${self}/images/tvchany.png";
@@ -51,93 +64,94 @@ in
             host = fg config.theme.accentHex;
           };
         }
-        {
-          type = "separator";
-          string = "─────────────────────────────────────────";
-        }
+        rule
 
         # System
         {
           type = "os";
           key = "󰒋 os";
+          keyColor = fg palette.blue;
           format = "{2} {9}";
         }
         {
           type = "host";
           key = " host";
+          keyColor = fg palette.sapphire;
           format = "{1}";
         }
         {
           type = "kernel";
           key = " kernel";
+          keyColor = fg palette.sky;
           format = "{1} {2}";
         }
         {
           type = "uptime";
           key = " uptime";
+          keyColor = fg palette.teal;
           format = "{?1}{1}d{?} {?2}{2}h{?} {?3}{3}m{?}";
         }
         {
           type = "packages";
           key = "󰏖 packages";
+          keyColor = fg palette.green;
         }
-        {
-          type = "separator";
-          string = "─────────────────────────────────────────";
-        }
+        rule
 
         # Environment
         {
           type = "shell";
           key = " shell";
+          keyColor = fg palette.yellow;
         }
         {
           type = "terminal";
           key = " terminal";
+          keyColor = fg palette.peach;
         }
         {
           type = "wm";
           key = "󰖲 wm";
+          keyColor = fg palette.maroon;
         }
         {
           type = "display";
           key = "󰍹 display";
+          keyColor = fg palette.red;
         }
-        {
-          type = "separator";
-          string = "─────────────────────────────────────────";
-        }
+        rule
 
         # Hardware
         {
           type = "cpu";
           key = " cpu";
+          keyColor = fg palette.mauve;
           format = "{1} ({5})";
         }
         {
           type = "gpu";
           key = "󰢮 gpu";
+          keyColor = fg palette.pink;
         }
         {
           type = "memory";
           key = " memory";
+          keyColor = fg palette.flamingo;
           format = "{1} / {2} ({3})";
         }
         {
           type = "disk";
           key = " disk";
-          folders = "/";
+          keyColor = fg palette.rosewater;
           format = "{1} / {2} ({3})";
         }
         {
           type = "battery";
           key = "󰁹 battery";
+          keyColor = fg palette.lavender;
           format = "{4} ({5})";
         }
-        {
-          type = "separator";
-          string = "─────────────────────────────────────────";
-        }
+        rule
 
         { type = "break"; }
         {
