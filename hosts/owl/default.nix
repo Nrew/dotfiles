@@ -6,29 +6,11 @@
 }:
 
 let
-  # Non-official Homebrew taps. Declared once and reused for both the tap
-  # list and the trust store below so the two never drift apart.
-  homebrewTaps = [
-    "nikitabobko/tap" # Aerospace tap
-    "felixkratz/formulae" # JankyBorders tap
-  ];
-
-  # Homebrew 6 enables HOMEBREW_REQUIRE_TAP_TRUST by default and refuses to load
-  # formulae/casks from untrusted non-official taps. Activation handles this via
-  # `trusted = true` on each tap below, which puts `trusted: true` in the Brewfile.
-  #
-  # This file is only for *interactive* shells. The trust store path depends on
-  # XDG_CONFIG_HOME: set (interactive) resolves ~/.config/homebrew/trust.json,
-  # unset (activation, since `sudo --preserve-env=PATH` drops it) resolves
-  # ~/.homebrew/trust.json. `brew bundle --force-cleanup` calls Trust.replace!,
-  # rewriting whichever store it resolved from the Brewfile alone — so seeding
-  # ~/.homebrew is pointless, but seeding ~/.config keeps interactive `brew`
-  # working. Both are written below so neither can go stale.
-  brewTrustFile = pkgs.writeText "homebrew-trust.json" (
-    builtins.toJSON {
-      trustedtaps = homebrewTaps;
-    }
-  );
+  # No non-official taps are needed any more: aerospace and jankyborders were
+  # the only two, and both now come from nixpkgs via services.* in
+  # ./aerospace.nix. That also retires the trust store this file used to write
+  # — Homebrew 6 only requires trust for taps outside homebrew/core and
+  # homebrew/cask, and nothing here is.
 
   # Homebrew sources this on every invocation, including the `brew bundle` run
   # during activation. Opting out here (instead of `brew analytics off`, which
@@ -56,6 +38,7 @@ in
 
   imports = [
     ../shared.nix
+    ./aerospace.nix
   ];
 
   # ───────────────────────────────────────────────────────────────────────────────
@@ -282,7 +265,6 @@ in
       "lua"
       "switchaudio-osx"
       "nowplaying-cli"
-      "felixkratz/formulae/borders" # JankyBorders: focused-window outline, launched by aerospace
     ];
     casks = [
       # Install GUI apps via Homebrew
@@ -295,18 +277,12 @@ in
       "font-sf-mono"
       "font-sf-pro"
       "zen"
-      "aerospace"
       "claude-code@latest"
     ];
-    # `trusted = true` adds `trusted: true` to each Brewfile tap entry, which is
-    # what lets `brew bundle` load these taps' casks during activation. Without
-    # it, Trust.replace! keeps only fully-qualified entries (bundle/trust.rb:
-    # unqualified names cannot be mapped to a tap), dropping both taps and making
-    # the `brew cleanup` subprocess fail on nikitabobko/tap/aerospace.
-    taps = map (name: {
-      inherit name;
-      trusted = true;
-    }) homebrewTaps;
+    # Empty: everything above is homebrew/core or homebrew/cask, which are
+    # trusted implicitly. aerospace was the last entry needing a third-party
+    # tap and now comes from nixpkgs.
+    taps = [ ];
     masApps = { }; # Add any macOS App Store apps here
     onActivation = {
       cleanup = "zap"; # Cleanup unused Homebrew packages on activation
@@ -334,10 +310,8 @@ in
 
     for trustDir in "/Users/${user}/.homebrew" "/Users/${user}/.config/homebrew"; do
       mkdir -p "$trustDir"
-      cp -f ${brewTrustFile} "$trustDir/trust.json"
       cp -f ${brewEnvFile} "$trustDir/brew.env"
-      chown ${user} "$trustDir" "$trustDir/trust.json" "$trustDir/brew.env"
-      chmod 0600 "$trustDir/trust.json"
+      chown ${user} "$trustDir" "$trustDir/brew.env"
       chmod 0644 "$trustDir/brew.env"
     done
   '';
