@@ -14,7 +14,7 @@
     set -g @catppuccin_window_number_position "right"
     set -g @catppuccin_window_text " #W"
     set -g @catppuccin_window_current_text " #W"
-    set -g @catppuccin_date_time_text "%H:%M"
+    set -g @catppuccin_date_time_text " %H:%M"
   '';
 
   programs.tmux = {
