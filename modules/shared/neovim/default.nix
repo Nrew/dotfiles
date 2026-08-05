@@ -47,7 +47,13 @@
   xdg.configFile."nvim/lua".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dotfiles/modules/shared/neovim/config/lua";
 
+  # The lua tree is an out-of-store symlink to this repo, so nix cannot write a
+  # generated file into it. initLua is nix-generated, though, so the theme is
+  # handed to lua through globals instead; plugins/colorscheme.lua reads them.
   programs.neovim.initLua = ''
+    vim.g.catppuccin_flavour = "${config.theme.catppuccin.flavor}"
+    vim.g.catppuccin_accent = "${config.catppuccin.accent}"
+
     require("config.lazy")
   '';
 }
