@@ -1,6 +1,22 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
+  # Read when the catppuccin plugin loads, so it has to go in the plugin's own
+  # extraConfig — home-manager emits that immediately before the plugin's
+  # run-shell. The status-* wiring below is the opposite case.
+  catppuccin.tmux.extraConfig = ''
+    set -g @catppuccin_window_status_style "rounded"
+    set -g @catppuccin_window_number_position "right"
+    set -g @catppuccin_window_text " #W"
+    set -g @catppuccin_window_current_text " #W"
+    set -g @catppuccin_date_time_text "%H:%M"
+  '';
+
   programs.tmux = {
     enable = true;
 
@@ -44,19 +60,39 @@
 
       # True colour passthrough
       set -sa terminal-overrides ",xterm*:Tc"
+
+      # Catppuccin status modules. home-manager emits extraConfig with mkAfter,
+      # i.e. after every plugin has been sourced, which is what these need —
+      # #{E:@catppuccin_status_*} is only defined once the plugin has run.
+      # Windows occupy the left (status-justify left), so status-left is empty.
+      set -g status-left ""
+      set -g  status-right "#{E:@catppuccin_status_application}"
+      set -ag status-right "#{E:@catppuccin_status_session}"
+      set -agF status-right "#{E:@catppuccin_status_cpu}"
+      set -agF status-right "#{E:@catppuccin_status_battery}"
+      set -ag status-right "#{E:@catppuccin_status_date_time}"
     '';
 
-    plugins = with pkgs; [
-      {
-        plugin = tmuxPlugins.resurrect;
-        extraConfig = "set -g @resurrect-strategy-nvim 'session'";
-      }
-      {
-        plugin = tmuxPlugins.continuum;
-        extraConfig = "set -g @continuum-restore 'on'";
-      }
-      tmuxPlugins.yank
-      tmuxPlugins.vim-tmux-navigator
-    ];
+    # mkAfter so these are sourced after the plugin the catppuccin module
+    # contributes: the cpu and battery status modules are backed by
+    # tmuxPlugins.cpu / tmuxPlugins.battery and only resolve once those have
+    # run. Without it the merge order of the two definitions is incidental.
+    plugins = lib.mkAfter (
+      with pkgs;
+      [
+        {
+          plugin = tmuxPlugins.resurrect;
+          extraConfig = "set -g @resurrect-strategy-nvim 'session'";
+        }
+        {
+          plugin = tmuxPlugins.continuum;
+          extraConfig = "set -g @continuum-restore 'on'";
+        }
+        tmuxPlugins.yank
+        tmuxPlugins.vim-tmux-navigator
+        tmuxPlugins.cpu
+        tmuxPlugins.battery
+      ]
+    );
   };
 }
