@@ -35,6 +35,7 @@ in
 
       # Development tools
       lazygit # Git TUI
+      nodejs_24 # node/npm/npx — required by npx-launched MCP servers (context7)
     ]
     ++ lib.optionals isDarwin [ m-cli ];
 }
