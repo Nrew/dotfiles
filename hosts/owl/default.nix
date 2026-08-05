@@ -261,10 +261,10 @@ in
     brews = [
       # Install CLI tools via Homebrew
       # `brew install`
+      # switchaudio-osx and nowplaying-cli used to be here for barik; nothing
+      # has referenced them since it was removed.
       "mas"
       "lua"
-      "switchaudio-osx"
-      "nowplaying-cli"
     ];
     casks = [
       # Install GUI apps via Homebrew
