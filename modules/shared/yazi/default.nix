@@ -56,8 +56,10 @@
         };
       };
 
+      # Deliberately not jump-to-char: it wants `f`, which is yazi's
+      # `filter --smart`, and relative-motions above already covers fast
+      # vertical movement (3j, 5k).
       smart-enter = pkgs.yaziPlugins.smart-enter;
-      jump-to-char = pkgs.yaziPlugins.jump-to-char;
       chmod = pkgs.yaziPlugins.chmod;
       toggle-pane = pkgs.yaziPlugins.toggle-pane;
     };
@@ -71,11 +73,6 @@
         on = "l";
         run = "plugin smart-enter";
         desc = "Enter the directory, or open the file";
-      }
-      {
-        on = "f";
-        run = "plugin jump-to-char";
-        desc = "Jump to a character";
       }
       {
         on = [
