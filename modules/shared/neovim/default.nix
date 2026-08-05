@@ -60,7 +60,6 @@
   # handed to lua through globals instead; plugins/colorscheme.lua reads them.
   programs.neovim.initLua = ''
     vim.g.catppuccin_flavour = "${config.theme.catppuccin.flavor}"
-    vim.g.catppuccin_accent = "${config.catppuccin.accent}"
 
     require("config.lazy")
   '';
