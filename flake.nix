@@ -9,8 +9,10 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     # Nix Darwin (for macOS)
+    # nix-darwin moved out of LnL7 to its own org in 2025; the old path is only
+    # a redirect. master is the branch that pairs with nixpkgs-unstable.
     darwin = {
-      url = "github:LnL7/nix-darwin/master";
+      url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -21,6 +23,9 @@
     };
 
     # Catppuccin
+    # Deliberately NOT following nixpkgs: catppuccin.cachix.org is populated by
+    # CI against catppuccin's own pin, so overriding it turns every cache hit
+    # into a local build of whiskers (rust) and the palette derivations.
     catppuccin.url = "github:catppuccin/nix";
 
     # Spicetify (Spotify theming)
