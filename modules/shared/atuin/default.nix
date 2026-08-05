@@ -17,8 +17,10 @@
       inline_height = 20;
       show_preview = true;
 
-      # Search the current directory's history first, then everything else.
-      filter_mode_shell_up_key_binding = "directory";
+      # Adds a workspace (git repo) filter mode to the set ctrl-r cycles
+      # through with tab. filter_mode is left at "global" — the
+      # filter_mode_shell_up_key_binding option only applies to the up-arrow
+      # binding, which --disable-up-arrow removes.
       workspaces = true;
 
       # Commands not worth recording or worth actively not recording.
