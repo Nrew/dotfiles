@@ -52,6 +52,14 @@
       bind -T copy-mode-vi v send -X begin-selection
       bind -T copy-mode-vi r send -X rectangle-toggle
 
+      # Targets for the cmd-key bindings in modules/shared/kitty. Both keys are
+      # free: h/j/k/l and H/J/K/L are taken by customPaneNavigationAndResize.
+      # C-k clears the visible screen *and* the scrollback, which is what cmd+k
+      # is expected to do — clear_terminal in kitty would only clear kitty's own
+      # buffer, not the one tmux is drawing into.
+      bind C-k send-keys -R \; clear-history \; display "Screen and history cleared"
+      bind / copy-mode \; send-keys ?
+
       # Reload config
       bind r source-file ${config.xdg.configHome}/tmux/tmux.conf \; display "Config reloaded!"
 
