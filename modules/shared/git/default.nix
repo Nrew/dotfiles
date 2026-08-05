@@ -29,6 +29,49 @@ in
     };
   };
 
+  # ────────────────────────────────────────────────────────────────
+  # Git TUI and GitHub CLI
+  # ────────────────────────────────────────────────────────────────
+
+  # As a module rather than a bare package: catppuccin.lazygit gates on
+  # programs.lazygit.enable, so the theme only applies this way.
+  programs.lazygit = {
+    enable = true;
+    settings = {
+      gui = {
+        showFileTree = true;
+        showRandomTip = false;
+        nerdFontsVersion = "3";
+        skipDiscardChangeWarning = false;
+      };
+      git = {
+        paging = {
+          colorArg = "always";
+          pager = "delta --dark --paging=never";
+        };
+        # Matches pull.rebase below so the TUI and the CLI agree.
+        pull.mode = "rebase";
+      };
+      promptToReturnFromSubprocess = false;
+    };
+  };
+
+  programs.gh = {
+    enable = true;
+    settings = {
+      version = 1;
+      git_protocol = "ssh";
+      prompt = "enabled";
+      aliases = {
+        co = "pr checkout";
+        pv = "pr view";
+      };
+    };
+    # Lets git authenticate to github over https using the gh token instead of
+    # a separately configured credential store.
+    gitCredentialHelper.enable = true;
+  };
+
   programs.git = {
     enable = true;
 
