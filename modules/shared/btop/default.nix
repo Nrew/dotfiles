@@ -12,6 +12,11 @@
       mem_graphs = true;
       net_auto = true;
       show_disks = true;
+
+      # Let kitty's background (theme.opacity.terminal) show through instead of
+      # btop painting its own opaque base over it.
+      theme_background = false;
+      rounded_corners = true;
     };
   };
 }
