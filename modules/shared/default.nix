@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 
 {
   imports = [
@@ -14,5 +14,6 @@
     ./neovim
     ./spicetify
     ./yazi
+    ./direnv
   ];
 }
