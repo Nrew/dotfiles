@@ -17,5 +17,6 @@
     ./direnv
     ./atuin
     ./eza
+    ./ripgrep
   ];
 }
