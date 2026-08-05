@@ -1,5 +1,13 @@
 { config, pkgs, ... }:
 {
+  # lazy.nvim owns the colorscheme (plugins/colorscheme.lua). The nix port
+  # would install a second copy of catppuccin-nvim and append its own
+  # `require("catppuccin").setup{}` *after* require("config.lazy") — a second
+  # setup call replaces the options from the first, silently discarding the
+  # integrations configured in colorscheme.lua. Flavor still comes from nix,
+  # via the vim.g globals set in initLua below.
+  catppuccin.nvim.enable = false;
+
   programs.neovim = {
     enable = true;
     defaultEditor = true;
