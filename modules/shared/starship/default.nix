@@ -26,11 +26,14 @@
         symbol = " ";
       };
 
+      # Catppuccin's style guide assigns green to success and red to errors;
+      # these were yellow and mauve, which read as "warning" and "keyword".
+      # Lavender marks the active/normal vim mode, per its "active border" role.
       character = {
         format = "$symbol ";
-        success_symbol = "[◎](bold italic yellow)";
-        error_symbol = "[○](italic mauve)";
-        vimcmd_symbol = "[■](italic dimmed green)";
+        success_symbol = "[◎](bold italic green)";
+        error_symbol = "[○](italic red)";
+        vimcmd_symbol = "[■](italic lavender)";
         vimcmd_replace_one_symbol = "◌";
         vimcmd_replace_symbol = "□";
         vimcmd_visual_symbol = "▼";
@@ -143,13 +146,13 @@
         untracked = "[◌◦](italic yellow)";
         stashed = "[◃◈](italic text)";
         modified = "[●◦](italic yellow)";
-        staged = "[▪┤[$count](bold text)│](italic sky)";
+        staged = "[▪┤[$count](bold text)│](italic green)";
         renamed = "[◎◦](italic sapphire)";
         deleted = "[✕](italic red)";
       };
 
       deno = {
-        format = " [deno](italic) [∫ $version](green bold)";
+        format = " [deno](italic) [∫ $version](teal bold)";
         version_format = "\${raw}";
       };
 
@@ -157,7 +160,7 @@
         format = " [lua](italic) [\${symbol}\${version}]($style)";
         version_format = "\${raw}";
         symbol = "⨀ ";
-        style = "bold yellow";
+        style = "bold blue";
       };
 
       nodejs = {
@@ -189,14 +192,14 @@
         format = " [rs](italic) [$symbol$version]($style)";
         symbol = "⊃ ";
         version_format = "\${raw}";
-        style = "bold red";
+        style = "bold peach";
       };
 
       package = {
         format = " [pkg](italic dimmed) [$symbol$version]($style)";
         version_format = "\${raw}";
         symbol = "◨ ";
-        style = "dimmed yellow italic bold";
+        style = "dimmed flamingo italic bold";
       };
 
       swift = {
@@ -213,68 +216,85 @@
         symbol = "▲ ";
       };
 
+      # Everything below referenced $style without defining one, so these
+      # rendered in starship's default ANSI rather than the palette. Each now
+      # takes a distinct accent, which is also what spreads the prompt across
+      # the full 14-colour range instead of recycling four of them.
       buf = {
         symbol = "■ ";
+        style = "bold lavender";
         format = " [buf](italic) [$symbol $version $buf_version]($style)";
       };
 
       c = {
         symbol = "ℂ ";
+        style = "bold sapphire";
         format = " [$symbol($version(-$name))]($style)";
       };
 
       conda = {
         symbol = "◯ ";
+        style = "bold green";
         format = " conda [$symbol$environment]($style)";
       };
 
       dart = {
         symbol = "◁◅ ";
+        style = "bold sky";
         format = " dart [$symbol($version )]($style)";
       };
 
       docker_context = {
         symbol = "◧ ";
+        style = "bold blue";
         format = " docker [$symbol$context]($style)";
       };
 
       elixir = {
         symbol = "△ ";
+        style = "bold mauve";
         format = " exs [$symbol $version OTP $otp_version ]($style)";
       };
 
       elm = {
         symbol = "◩ ";
+        style = "bold teal";
         format = " elm [$symbol($version )]($style)";
       };
 
       golang = {
         symbol = "∩ ";
+        style = "bold sky";
         format = " go [$symbol($version )]($style)";
       };
 
       haskell = {
         symbol = "❯λ ";
+        style = "bold mauve";
         format = " hs [$symbol($version )]($style)";
       };
 
       java = {
         symbol = "∪ ";
+        style = "bold maroon";
         format = " java [\${symbol}(\${version} )]($style)";
       };
 
       julia = {
         symbol = "◎ ";
+        style = "bold mauve";
         format = " jl [$symbol($version )]($style)";
       };
 
       memory_usage = {
         symbol = "▪▫▪ ";
+        style = "bold flamingo";
         format = " mem [\${ram}( \${swap})]($style)";
       };
 
       nim = {
         symbol = "▴▲▴ ";
+        style = "bold yellow";
         format = " nim [$symbol($version )]($style)";
       };
 
@@ -289,6 +309,7 @@
 
       spack = {
         symbol = "◇ ";
+        style = "bold rosewater";
         format = " spack [$symbol$environment]($style)";
       };
     };
