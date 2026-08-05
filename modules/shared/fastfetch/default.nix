@@ -1,9 +1,22 @@
 {
   config,
+  lib,
   pkgs,
   self,
   ...
 }:
+let
+  # fastfetch has no catppuccin port and takes raw SGR sequences, so palette
+  # colors are converted to 24-bit foreground escapes here rather than being
+  # hardcoded. Tracks `theme.catppuccin.flavor` via `theme.palette`.
+  fg =
+    hex:
+    let
+      h = lib.removePrefix "#" hex;
+      channel = offset: toString (lib.fromHexString (builtins.substring offset 2 h));
+    in
+    "38;2;${channel 0};${channel 2};${channel 4}";
+in
 {
   xdg.configFile."fastfetch/logo/tvchany.png".source = "${self}/images/tvchany.png";
 
@@ -23,8 +36,8 @@
         separator = "  ";
         key.width = 24;
         color = {
-          keys = "38;2;108;111;133";
-          output = "38;2;76;79;105";
+          keys = fg config.theme.palette.subtext0;
+          output = fg config.theme.palette.text;
         };
       };
 
@@ -33,9 +46,9 @@
           type = "title";
           format = "[ {1}@{2} ]";
           color = {
-            user = "38;2;254;100;11";
-            at = "38;2;140;143;161";
-            host = "38;2;254;100;11";
+            user = fg config.theme.accentHex;
+            at = fg config.theme.palette.overlay1;
+            host = fg config.theme.accentHex;
           };
         }
         {

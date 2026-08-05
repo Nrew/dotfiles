@@ -1,7 +1,21 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   cfg = config.theme;
+
+  # The catppuccin flake publishes its palette as JSON. Reading it here is what
+  # lets modules with no catppuccin port of their own (aerospace/JankyBorders,
+  # spicetify, fastfetch) follow `theme.catppuccin.flavor` instead of carrying
+  # hardcoded hex that silently drifts when the flavor changes.
+  palette = builtins.fromJSON (
+    builtins.readFile "${inputs.catppuccin.packages.${pkgs.stdenv.hostPlatform.system}.palette}/palette.json"
+  );
 in
 {
   options.theme = {
@@ -94,6 +108,34 @@ in
         default = 0.97;
         description = "Terminal background opacity (0.0 to 1.0)";
       };
+    };
+
+    # ────────────────────────────────────────────────────────────────
+    # Derived colors (read-only)
+    #
+    # For modules that have no catppuccin port and must be handed literal
+    # colors. Everything else should let the catppuccin home-manager module
+    # theme it; see `catppuccin.autoEnable` in home/default.nix.
+    # ────────────────────────────────────────────────────────────────
+
+    palette = lib.mkOption {
+      type = lib.types.attrsOf lib.types.str;
+      readOnly = true;
+      default = lib.mapAttrs (_: c: c.hex) palette.${cfg.catppuccin.flavor}.colors;
+      defaultText = "the active catppuccin flavor's palette";
+      description = ''
+        Color name to `#rrggbb` for the active catppuccin flavor, e.g.
+        `config.theme.palette.base`. Always catppuccin-derived: the other
+        `colorScheme` values only affect which catppuccin ports auto-enable.
+      '';
+    };
+
+    accentHex = lib.mkOption {
+      type = lib.types.str;
+      readOnly = true;
+      default = cfg.palette.${config.catppuccin.accent};
+      defaultText = "the hex for `catppuccin.accent`";
+      description = "Accent color as `#rrggbb`.";
     };
   };
 

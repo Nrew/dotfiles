@@ -2,25 +2,16 @@
   lib,
   pkgs,
   config,
-  inputs,
   ...
 }:
 let
-  # Catppuccin palette as published by the catppuccin/nix flake. Reading the
-  # JSON here lets the JankyBorders colors track whatever flavor/accent are set
-  # globally (home/default.nix) instead of hardcoding hex in aerospace.toml.
-  palette = builtins.fromJSON (
-    builtins.readFile "${inputs.catppuccin.packages.${pkgs.stdenv.hostPlatform.system}.palette}/palette.json"
-  );
-  colors = palette.${config.theme.catppuccin.flavor}.colors;
-
   # JankyBorders wants 0xAARRGGBB (opaque); the palette stores "#RRGGBB".
-  toBorderColor = name: "0xff${lib.removePrefix "#" colors.${name}.hex}";
+  toBorderColor = hex: "0xff${lib.removePrefix "#" hex}";
 in
 {
   xdg.configFile."aerospace/aerospace.toml".source = pkgs.replaceVars ./config/aerospace.toml {
-    activeColor = toBorderColor config.catppuccin.accent;
-    inactiveColor = toBorderColor "surface1";
+    activeColor = toBorderColor config.theme.accentHex;
+    inactiveColor = toBorderColor config.theme.palette.surface1;
   };
 
   # Reload AeroSpace on switch so config changes take effect immediately.

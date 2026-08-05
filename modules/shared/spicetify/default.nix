@@ -1,6 +1,20 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  lib,
+  config,
+  inputs,
+  ...
+}:
 let
   spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+
+  # spicetify has no catppuccin port, so the scheme is written out by hand from
+  # `theme.palette`, which tracks `theme.catppuccin.flavor`. The three entries
+  # that were peach are the accent, so they follow `catppuccin.accent` too.
+  inherit (config.theme) palette accentHex;
+
+  # Spicetify wants bare hex; the palette stores "#rrggbb".
+  hex = lib.removePrefix "#";
 in
 {
   programs.spicetify = {
@@ -8,22 +22,22 @@ in
     theme = spicePkgs.themes.bloom;
     colorScheme = "custom";
     customColorScheme = {
-      text = "4c4f69"; # latte text
-      subtext = "6c6f85"; # latte subtext0
-      main = "eff1f5"; # latte base
-      sidebar = "e6e9ef"; # latte mantle
-      player = "eff1f5"; # latte base
-      card = "ccd0da"; # latte surface0
-      shadow = "dce0e8"; # latte crust
-      selected-row = "bcc0cc"; # latte surface1
-      button = "fe640b"; # latte peach
-      button-active = "e64553"; # latte maroon
-      button-disabled = "acb0be"; # latte surface2
-      tab-active = "fe640b"; # latte peach
-      notification = "fe640b"; # latte peach
-      notification-error = "d20f39"; # latte red
-      misc = "8c8fa1"; # latte overlay1
-      highlight-elevated = "ccd0da"; # latte surface0
+      text = hex palette.text;
+      subtext = hex palette.subtext0;
+      main = hex palette.base;
+      sidebar = hex palette.mantle;
+      player = hex palette.base;
+      card = hex palette.surface0;
+      shadow = hex palette.crust;
+      selected-row = hex palette.surface1;
+      button = hex accentHex;
+      button-active = hex palette.maroon;
+      button-disabled = hex palette.surface2;
+      tab-active = hex accentHex;
+      notification = hex accentHex;
+      notification-error = hex palette.red;
+      misc = hex palette.overlay1;
+      highlight-elevated = hex palette.surface0;
     };
   };
 }
