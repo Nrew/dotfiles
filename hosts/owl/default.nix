@@ -74,6 +74,17 @@ in
     options = "--delete-older-than 30d";
   };
 
+  # Hard-link identical files in the store. Runs an hour after the GC above so
+  # the two never overlap.
+  nix.optimise = {
+    automatic = true;
+    interval = {
+      Weekday = 0;
+      Hour = 3;
+      Minute = 0;
+    };
+  };
+
 
   # ───────────────────────────────────────────────────────────────────────────────
   # macOS System Settings
