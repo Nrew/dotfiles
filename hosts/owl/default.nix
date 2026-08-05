@@ -1,5 +1,37 @@
-{ pkgs, user, ... }:
+{ pkgs, lib, user, ... }:
 
+let
+  # Non-official Homebrew taps. Declared once and reused for both the tap
+  # list and the trust store below so the two never drift apart.
+  homebrewTaps = [
+    "nikitabobko/tap" # Aerospace tap
+    "felixkratz/formulae" # JankyBorders tap
+  ];
+
+  # Homebrew 6 enables HOMEBREW_REQUIRE_TAP_TRUST by default and refuses to load
+  # formulae/casks from untrusted non-official taps. Activation handles this via
+  # `trusted = true` on each tap below, which puts `trusted: true` in the Brewfile.
+  #
+  # This file is only for *interactive* shells. The trust store path depends on
+  # XDG_CONFIG_HOME: set (interactive) resolves ~/.config/homebrew/trust.json,
+  # unset (activation, since `sudo --preserve-env=PATH` drops it) resolves
+  # ~/.homebrew/trust.json. `brew bundle --force-cleanup` calls Trust.replace!,
+  # rewriting whichever store it resolved from the Brewfile alone — so seeding
+  # ~/.homebrew is pointless, but seeding ~/.config keeps interactive `brew`
+  # working. Both are written below so neither can go stale.
+  brewTrustFile = pkgs.writeText "homebrew-trust.json" (builtins.toJSON {
+    trustedtaps = homebrewTaps;
+  });
+
+  # Homebrew sources this on every invocation, including the `brew bundle` run
+  # during activation. Opting out here (instead of `brew analytics off`, which
+  # mutates the brew git repo) keeps the setting declarative and silences the
+  # first-run analytics notice.
+  brewEnvFile = pkgs.writeText "brew.env" ''
+    HOMEBREW_NO_ANALYTICS=1
+    HOMEBREW_NO_ENV_HINTS=1
+  '';
+in
 {
   # ───────────────────────────────────────────────────────────────────────────────
   # Shared-Specific Settings
@@ -154,11 +186,12 @@
       "aerospace"
       "claude-code@latest"
     ];
-    taps = [
-      # Add additional Homebrew taps
-      "nikitabobko/tap" # Aerospace tap
-      "felixkratz/formulae" # JankyBorders tap
-    ];
+    # `trusted = true` adds `trusted: true` to each Brewfile tap entry, which is
+    # what lets `brew bundle` load these taps' casks during activation. Without
+    # it, Trust.replace! keeps only fully-qualified entries (bundle/trust.rb:
+    # unqualified names cannot be mapped to a tap), dropping both taps and making
+    # the `brew cleanup` subprocess fail on nikitabobko/tap/aerospace.
+    taps = map (name: { inherit name; trusted = true; }) homebrewTaps;
     masApps = { }; # Add any macOS App Store apps here
     onActivation = {
       cleanup = "zap"; # Cleanup unused Homebrew packages on activation
@@ -166,4 +199,21 @@
       upgrade = true; # Automatically upgrade Homebrew packages
     };
   };
+
+  # Homebrew reads its trust store and brew.env from $HOMEBREW_USER_CONFIG_HOME.
+  # During activation `brew bundle` runs via sudo without XDG_CONFIG_HOME, so it
+  # resolves ~/.homebrew; interactive shells set XDG_CONFIG_HOME and resolve
+  # ~/.config/homebrew. Write both, ahead of the `homebrew` activation step
+  # (extraActivation runs before the brew bundle step).
+  system.activationScripts.extraActivation.text = lib.mkAfter ''
+    echo "writing Homebrew trust store and env..." >&2
+    for trustDir in "/Users/${user}/.homebrew" "/Users/${user}/.config/homebrew"; do
+      mkdir -p "$trustDir"
+      cp -f ${brewTrustFile} "$trustDir/trust.json"
+      cp -f ${brewEnvFile} "$trustDir/brew.env"
+      chown ${user} "$trustDir" "$trustDir/trust.json" "$trustDir/brew.env"
+      chmod 0600 "$trustDir/trust.json"
+      chmod 0644 "$trustDir/brew.env"
+    done
+  '';
 }
