@@ -26,7 +26,7 @@ in
   theme = {
     enable = true;
     colorScheme = "catppuccin";
-    catppuccin.flavor = "latte"; # mocha, macchiato, frappe, latte
+    catppuccin.flavor = "mocha"; # mocha, macchiato, frappe, latte
     rosePine.variant = "main"; # main, moon, dawn
     font = {
       mono = "JetBrainsMono Nerd Font";
@@ -46,7 +46,7 @@ in
     enable = true;
     autoEnable = config.theme.colorScheme == "catppuccin";
     flavor = config.theme.catppuccin.flavor;
-    accent = "peach";
+    accent = "mauve";
   };
 
   # Enable home-manager
