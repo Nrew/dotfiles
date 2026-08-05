@@ -9,13 +9,29 @@ FLAKE_SYSTEM="darwinConfigurations.${SYSTEM_TYPE}.system"
 
 export NIXPKGS_ALLOW_UNFREE=1
 
-echo "${YELLOW}Starting build...${NC}"
-nix --extra-experimental-features 'nix-command flakes' build .#"$FLAKE_SYSTEM" "$@"
+# nh builds, prints a closure diff against the running generation, then
+# activates — so you see what actually changes before it happens. It elevates
+# for the activation step itself, so this script must not be run under sudo.
+#
+# --hostname is required: nh defaults to the machine's hostname
+# (Andrews-MacBook-Pro), but the configuration is named after the codename.
+#
+# The fallback matters for bootstrapping: on a fresh machine nh is not
+# installed until the first switch has already happened.
+if command -v nh > /dev/null 2>&1; then
+  echo "${YELLOW}Building and switching with nh...${NC}"
+  nh darwin switch --hostname "$SYSTEM_TYPE" "$@" .
+else
+  echo "${YELLOW}nh not found, falling back to darwin-rebuild...${NC}"
 
-echo "${YELLOW}Switching to new generation...${NC}"
-sudo ./result/sw/bin/darwin-rebuild switch --flake .#"$SYSTEM_TYPE" "$@"
+  echo "${YELLOW}Starting build...${NC}"
+  nix --extra-experimental-features 'nix-command flakes' build .#"$FLAKE_SYSTEM" "$@"
 
-echo "${YELLOW}Cleaning up...${NC}"
-unlink ./result
+  echo "${YELLOW}Switching to new generation...${NC}"
+  sudo ./result/sw/bin/darwin-rebuild switch --flake .#"$SYSTEM_TYPE" "$@"
+
+  echo "${YELLOW}Cleaning up...${NC}"
+  unlink ./result
+fi
 
 echo "${GREEN}Switch to new generation complete!${NC}"
