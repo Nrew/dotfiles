@@ -14,6 +14,10 @@ return {
         nixd = {},
         pyright = {},
 
+        -- No lang.sh extra exists in LazyVim, so bash is set up here.
+        -- Diagnostics come from shellcheck, which bashls invokes itself.
+        bashls = {},
+
         -- The lang.nix extra enables nil_ls, which would attach alongside
         -- nixd. Two nix servers on one buffer duplicate every diagnostic, so
         -- keep nixd and drop this one rather than installing `nil`.

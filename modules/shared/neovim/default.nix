@@ -57,8 +57,12 @@
 
       taplo # TOML
 
-      # Shell, for conform's default sh formatter
-      shfmt
+      # Shell. LazyVim has no sh extra, so bashls is declared in
+      # plugins/lsp.lua. shellcheck is not wired to nvim-lint: bashls shells
+      # out to it directly for diagnostics when it is on PATH.
+      bash-language-server
+      shellcheck
+      shfmt # conform's default sh formatter
 
       # Tools required by LazyVim and plugins
       tree-sitter
