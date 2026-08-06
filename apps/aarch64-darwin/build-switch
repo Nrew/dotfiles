@@ -20,7 +20,11 @@ export NIXPKGS_ALLOW_UNFREE=1
 # installed until the first switch has already happened.
 if command -v nh > /dev/null 2>&1; then
   echo "${YELLOW}Building and switching with nh...${NC}"
-  nh darwin switch --hostname "$SYSTEM_TYPE" "$@" .
+  # The installable must come before "$@": nh's signature is
+  # `[OPTIONS] [INSTALLABLE] [-- <EXTRA_ARGS>]`, so passing extra nix args as
+  # `-- --foo` with "$@" first would place `.` after the separator, consuming
+  # it as a nix argument and leaving nh with no installable.
+  nh darwin switch --hostname "$SYSTEM_TYPE" . "$@"
 else
   echo "${YELLOW}nh not found, falling back to darwin-rebuild...${NC}"
 
