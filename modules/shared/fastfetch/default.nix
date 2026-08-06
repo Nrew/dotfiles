@@ -7,8 +7,8 @@
 }:
 let
   # fastfetch has no catppuccin port and takes raw SGR sequences, so palette
-  # colors are converted to 24-bit foreground escapes here rather than being
-  # hardcoded. Tracks `theme.catppuccin.flavor` via `theme.palette`.
+  # colors are converted to 24-bit foreground escapes. Follows
+  # `theme.catppuccin.flavor` through `theme.palette`.
   fg =
     hex:
     let
@@ -19,11 +19,10 @@ let
 
   inherit (config.theme) palette;
 
-  # Every info module gets its own accent, so the block walks the full 14-colour
-  # accent range top to bottom instead of printing one flat colour. Grouped by
-  # section: system runs blue->green, environment yellow->red, hardware
-  # mauve->lavender. Separators use overlay0, which the style guide reserves for
-  # inactive borders.
+  # Each info module carries its own accent, so the block walks all 14 top to
+  # bottom: system blue->green, environment yellow->red, hardware
+  # mauve->lavender. Separators use overlay0, the style guide's "inactive
+  # borders" role.
   rule = {
     type = "separator";
     string = "─────────────────────────────────────────";

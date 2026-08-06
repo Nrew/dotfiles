@@ -47,20 +47,16 @@
     # ────────────────────────────────────────────────────────────────
     # Keybindings
     #
-    # A tmux session is always running inside kitty (see the zsh module), so
-    # tmux — not kitty — owns the panes, tabs and scrollback. Anything that
-    # acted on kitty's own windows was therefore dead: close_window shut the
-    # whole OS window instead of the pane, next_window/previous_window and
-    # move_window_* addressed kitty splits that never get created, and
-    # clear_terminal wiped kitty's buffer rather than the one tmux is drawing.
+    # A tmux session always runs inside kitty (see the zsh module), so tmux
+    # owns the panes, tabs and scrollback. These send the tmux prefix
+    # (C-space = \x00) followed by a key, making each cmd shortcut act on the
+    # tmux object rather than kitty's own windows.
     #
-    # These now send the tmux prefix (C-space = \x00) followed by the key, so
-    # the cmd shortcuts do the macOS-obvious thing to the tmux object. `all`
-    # rather than `normal` so they still fire when a full-screen program such
-    # as neovim has switched the keyboard into a different mode.
+    # Mode is `all`, not `normal`, so they still fire when a full-screen
+    # program such as neovim has switched the keyboard into another mode.
     #
-    # Pane navigation is deliberately absent: ctrl+h/j/k/l already moves
-    # between tmux panes and neovim splits alike, via vim-tmux-navigator.
+    # No pane navigation here on purpose: ctrl+h/j/k/l already crosses tmux
+    # panes and neovim splits alike, via vim-tmux-navigator.
     # ────────────────────────────────────────────────────────────────
 
     keybindings = {

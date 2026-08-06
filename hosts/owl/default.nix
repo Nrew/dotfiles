@@ -9,9 +9,9 @@ let
   # Homebrew 6 sets HOMEBREW_REQUIRE_TAP_TRUST, refusing to load formulae and
   # casks from taps outside homebrew/core and homebrew/cask — which aborts
   # activation. `trusted = true` adds that to the Brewfile entry; nix-darwin's
-  # option is a bool, so it cannot express upstream's per-cask trust. Empty
-  # since aerospace and jankyborders moved to nixpkgs, but kept so adding one
-  # stays a single line:
+  # option is a bool, so it cannot express upstream's per-cask trust. Empty —
+  # everything installed below is homebrew/core or homebrew/cask — but kept so
+  # adding one stays a single line:
   #
   #   homebrewTaps = [ "someone/tap" ];
   homebrewTaps = [ ];

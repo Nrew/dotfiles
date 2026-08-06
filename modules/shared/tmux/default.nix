@@ -70,12 +70,12 @@
       set -sa terminal-overrides ",xterm*:Tc"
     '';
 
-    # Order matters throughout, and home-manager emits a plugin's extraConfig
-    # immediately before that plugin's run-shell — which is the only hook that
-    # lets us interleave configuration between plugins.
+    # Order matters throughout. home-manager emits a plugin's extraConfig
+    # immediately before that plugin's run-shell, which is the only hook for
+    # interleaving configuration between plugins.
     #
-    # mkAfter puts this whole list after the plugin the catppuccin module
-    # contributes, so @catppuccin_status_* exists by the time we reference it.
+    # mkAfter places this list after the plugin the catppuccin module
+    # contributes, so @catppuccin_status_* is defined before it is referenced.
     plugins = lib.mkAfter (
       with pkgs;
       [
@@ -86,12 +86,12 @@
         tmuxPlugins.yank
         tmuxPlugins.vim-tmux-navigator
 
-        # The status bar is assembled here, before cpu and battery load, rather
-        # than in extraConfig. Those two plugins work by scanning status-right
-        # for their own placeholders (#{cpu_percentage}, #{battery_icon}, ...)
-        # and rewriting it when their script runs. extraConfig is emitted with
-        # mkAfter, i.e. after every run-shell, so setting status-right there
-        # left the placeholders behind and both segments rendered blank.
+        # The status bar must be assembled here, before cpu and battery load:
+        # both scan status-right for their own placeholders
+        # (#{cpu_percentage}, #{battery_icon}, ...) and rewrite it when their
+        # script runs. Setting status-right from extraConfig instead would land
+        # after every run-shell, leaving the placeholders unsubstituted and
+        # both segments blank.
         #
         # Windows occupy the left (status-justify left), so status-left is empty.
         {
