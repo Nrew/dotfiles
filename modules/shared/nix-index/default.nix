@@ -14,6 +14,13 @@
   programs.nix-index = {
     enable = true;
     enableZshIntegration = true;
+
+    # Upstream otherwise symlinks ~/.cache/nix-index/files into the store.
+    # Running `nix-index` by hand would replace that symlink with a real file
+    # and the next home-manager switch would abort on it being "in the way" —
+    # for no benefit, since nix-locate and comma are wrapped with
+    # NIX_INDEX_DATABASE pointing at the store copy and never read that path.
+    symlinkToCacheHome = false;
   };
 
   programs.nix-index-database.comma.enable = true;
