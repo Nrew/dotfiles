@@ -19,8 +19,8 @@
     icons = true;
   };
 
-  # Required by the assertion in programs.sesh when tmux integration is on: it
-  # sets FZF_TMUX=1 so fzf's shell widgets render as a tmux popup rather than
-  # taking over the pane.
-  programs.fzf.tmux.enableShellIntegration = true;
+  # programs.fzf.tmux.enableShellIntegration is required by an assertion in
+  # this module, but it changes fzf's widgets globally rather than only for
+  # sesh, so it is set in modules/shared/fzf instead of reaching across from
+  # here.
 }

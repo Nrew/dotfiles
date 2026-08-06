@@ -23,6 +23,19 @@
     # that explicit instead of order-dependent.
     historyWidget.command = "";
 
+    # Required by an assertion in programs.sesh (modules/shared/sesh), and set
+    # here because it affects every fzf widget, not just sesh's picker.
+    #
+    # It exports FZF_TMUX=1, which fzf's __fzfcmd turns into `fzf-tmux`. On its
+    # own that means `-d40%` — a bottom split pane — so the options below ask
+    # for a centred popup instead, matching the one sesh's own picker opens.
+    # The whole thing is guarded on $TMUX_PANE upstream, so widgets outside
+    # tmux are unaffected.
+    tmux = {
+      enableShellIntegration = true;
+      shellIntegrationOptions = [ "-p 80%,70%" ];
+    };
+
     defaultOptions = [
       "--height=40%"
       "--layout=reverse"
