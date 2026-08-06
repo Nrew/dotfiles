@@ -19,5 +19,6 @@
     ./eza
     ./ripgrep
     ./nh
+    ./sesh
   ];
 }
