@@ -78,6 +78,40 @@ in
     gitCredentialHelper.enable = true;
   };
 
+  # A PR/issue dashboard on top of gh, run with `gh dash`. Sections are the
+  # queries it opens with; these cover work waiting on you before work you
+  # started. catppuccin.gh-dash (auto-enabled) supplies the theme.
+  programs.gh-dash = {
+    enable = true;
+    settings = {
+      prSections = [
+        {
+          title = "needs my review";
+          filters = "is:open review-requested:@me";
+        }
+        {
+          title = "mine";
+          filters = "is:open author:@me";
+        }
+        {
+          title = "involved";
+          filters = "is:open involves:@me -author:@me";
+        }
+      ];
+      issuesSections = [
+        {
+          title = "assigned";
+          filters = "is:open assignee:@me";
+        }
+        {
+          title = "mine";
+          filters = "is:open author:@me";
+        }
+      ];
+      defaults.preview.open = true;
+    };
+  };
+
   programs.git = {
     enable = true;
 
