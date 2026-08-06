@@ -15,6 +15,9 @@
     viAlias = true;
     withPython3 = false;
     withRuby = false;
+    # Mason is disabled (plugins/lsp.lua), so every binary LazyVim expects has
+    # to appear here or the server fails with "not executable" — silently, in
+    # ~/.local/state/nvim/lsp.log rather than the UI.
     extraPackages = with pkgs; [
       # Lua
       lua-language-server
@@ -22,10 +25,14 @@
 
       # Nix
       nixd
+      statix # nvim-lint
+
       nixfmt
 
-      # TypeScript / JS
-      typescript-language-server
+      # TypeScript / JS. vtsls, not typescript-language-server: the
+      # lang.typescript extra sets vim.g.lazyvim_ts_lsp = "vtsls" and force
+      # disables every other ts server, so ts_ls would never attach.
+      vtsls
       nodejs
       eslint_d
       prettierd
@@ -41,6 +48,15 @@
 
       # C / Makefile (clangd)
       clang-tools
+
+      # Data and docs formats pulled in by the json/yaml/markdown extras
+      vscode-langservers-extracted # jsonls
+      yaml-language-server
+      marksman
+      markdownlint-cli2 # nvim-lint
+
+      # Shell, for conform's default sh formatter
+      shfmt
 
       # Tools required by LazyVim and plugins
       tree-sitter
