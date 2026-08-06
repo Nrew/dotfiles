@@ -3,13 +3,9 @@ return {
     "folke/snacks.nvim",
     opts = {
       statuscolumn = { enabled = true },
-      explorer = {
-        win = {
-          wo = {
-            winhighlight = "Normal:SnacksExplorerNormal,NormalFloat:SnacksExplorerNormal,SignColumn:SnacksExplorerNormal",
-          },
-        },
-      },
+      -- No explorer winhighlight override: remapping Normal to a group that
+      -- nothing defines blanks the explorer instead of theming it. The
+      -- catppuccin snacks integration already colours it.
     },
   },
 }

@@ -9,7 +9,8 @@ return {
         "python",
         "rust",
         "c",
-        "json", "json5", "jsonc",
+        -- No "jsonc": not a real parser, json handles it
+        "json", "json5",
         "yaml",
         "toml",
         "markdown", "markdown_inline",

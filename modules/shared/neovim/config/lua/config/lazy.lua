@@ -48,8 +48,10 @@ require("lazy").setup({
     notify = false,
   },
   rocks = {
-    -- hererocks tries to compile Lua 5.1 from source; disabled on nix
-    hererocks = false,
+    -- luarocks support off entirely: hererocks would try to compile Lua 5.1
+    -- from source, and no plugin in this spec needs rocks. Disabling only
+    -- hererocks leaves two checkhealth warnings behind.
+    enabled = false,
   },
   performance = {
     rtp = {
