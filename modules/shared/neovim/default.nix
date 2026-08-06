@@ -55,6 +55,8 @@
       marksman
       markdownlint-cli2 # nvim-lint
 
+      taplo # TOML
+
       # Shell, for conform's default sh formatter
       shfmt
 
@@ -65,6 +67,16 @@
       ghostscript
       tectonic
       mermaid-cli
+    ];
+
+    # extraPackages is appended to PATH, so /usr/bin wins for any name macOS
+    # also ships — clangd being the one that matters here, where Apple's build
+    # is older than the pinned clang-tools. Prefixing makes the pin authoritative.
+    extraWrapperArgs = [
+      "--prefix"
+      "PATH"
+      ":"
+      "${pkgs.clang-tools}/bin"
     ];
   };
 

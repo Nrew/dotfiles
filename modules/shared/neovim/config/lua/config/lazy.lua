@@ -26,14 +26,18 @@ require("lazy").setup({
     -- LazyVim base distribution
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
 
-    -- Language extras (LSP config, treesitter, formatter wiring per language)
+    -- Language extras (LSP config, treesitter, formatter wiring per language).
+    -- Each expects its tooling on PATH; Mason is disabled, so anything added
+    -- here also needs its binaries in modules/shared/neovim/default.nix.
     { import = "lazyvim.plugins.extras.lang.typescript" },
     { import = "lazyvim.plugins.extras.lang.python" },
     { import = "lazyvim.plugins.extras.lang.rust" },
+    { import = "lazyvim.plugins.extras.lang.clangd" },
     { import = "lazyvim.plugins.extras.lang.nix" },
     { import = "lazyvim.plugins.extras.lang.json" },
     { import = "lazyvim.plugins.extras.lang.yaml" },
     { import = "lazyvim.plugins.extras.lang.markdown" },
+    { import = "lazyvim.plugins.extras.lang.toml" },
 
     -- Local overrides (colorscheme, lsp, dashboard, formatting, treesitter)
     { import = "plugins" },
