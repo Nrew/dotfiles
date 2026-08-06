@@ -20,5 +20,6 @@
     ./ripgrep
     ./nh
     ./sesh
+    ./vivid
   ];
 }
