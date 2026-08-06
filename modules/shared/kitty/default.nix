@@ -46,10 +46,6 @@
 
     # ────────────────────────────────────────────────────────────────
     # Keybindings
-    # ────────────────────────────────────────────────────────────────
-
-    # ────────────────────────────────────────────────────────────────
-    # Keybindings
     #
     # A tmux session is always running inside kitty (see the zsh module), so
     # tmux — not kitty — owns the panes, tabs and scrollback. Anything that

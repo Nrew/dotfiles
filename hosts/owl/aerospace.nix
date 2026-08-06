@@ -7,8 +7,7 @@
 
 let
   # Borders wants 0xAARRGGBB (opaque); the palette stores "#rrggbb". Read from
-  # the home-manager theme so the outline still follows catppuccin.accent —
-  # same source of truth as before, just no longer via a TOML placeholder.
+  # the home-manager theme so the outline follows catppuccin.accent.
   theme = config.home-manager.users.${user}.theme;
   toBorderColor = hex: "0xff${lib.removePrefix "#" hex}";
 in
@@ -174,9 +173,8 @@ in
   # ────────────────────────────────────────────────────────────────
   # JankyBorders
   #
-  # Outlines the focused window. Previously a brew formula launched from
-  # aerospace's after-startup-command; now its own launchd agent, so it no
-  # longer depends on AeroSpace having started successfully.
+  # Outlines the focused window. Its own launchd agent rather than an
+  # after-startup-command, so it does not depend on AeroSpace starting.
   # ────────────────────────────────────────────────────────────────
 
   services.jankyborders = {

@@ -26,9 +26,8 @@
         symbol = " ";
       };
 
-      # Catppuccin's style guide assigns green to success and red to errors;
-      # these were yellow and mauve, which read as "warning" and "keyword".
-      # Lavender marks the active/normal vim mode, per its "active border" role.
+      # Colours follow catppuccin's style guide: green for success, red for
+      # errors, lavender for the active vim mode.
       character = {
         format = "$symbol ";
         success_symbol = "[◎](bold italic green)";
@@ -216,10 +215,9 @@
         symbol = "▲ ";
       };
 
-      # Everything below referenced $style without defining one, so these
-      # rendered in starship's default ANSI rather than the palette. Each now
-      # takes a distinct accent, which is also what spreads the prompt across
-      # the full 14-colour range instead of recycling four of them.
+      # Each of these needs an explicit style: referencing $style without
+      # defining one falls back to starship's ANSI defaults, outside the
+      # palette. Distinct accents also spread the prompt across all 14.
       buf = {
         symbol = "■ ";
         style = "bold lavender";

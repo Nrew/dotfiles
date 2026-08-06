@@ -6,16 +6,17 @@
 }:
 
 let
-  # Homebrew 6 refuses to load formulae and casks from taps outside
-  # homebrew/core and homebrew/cask unless trusted, aborting activation;
-  # `trusted = true` adds that to the Brewfile entry. Empty since aerospace and
-  # jankyborders moved to nixpkgs, but kept so adding one stays a single line:
+  # Homebrew 6 sets HOMEBREW_REQUIRE_TAP_TRUST, refusing to load formulae and
+  # casks from taps outside homebrew/core and homebrew/cask — which aborts
+  # activation. `trusted = true` adds that to the Brewfile entry; nix-darwin's
+  # option is a bool, so it cannot express upstream's per-cask trust. Empty
+  # since aerospace and jankyborders moved to nixpkgs, but kept so adding one
+  # stays a single line:
   #
   #   homebrewTaps = [ "someone/tap" ];
   homebrewTaps = [ ];
 
-  # Only for interactive brew, which ignores the Brewfile. Skipped when empty:
-  # would drop hand-trusted taps.
+  # Only for interactive brew, which ignores the Brewfile.
   brewTrustFile = pkgs.writeText "homebrew-trust.json" (
     builtins.toJSON { trustedtaps = homebrewTaps; }
   );
@@ -113,7 +114,8 @@ in
         InitialKeyRepeat = 15; # Shorten the delay before repeat starts
         ApplePressAndHoldEnabled = false; # Hold-to-repeat instead of the accent popover (vim)
         AppleKeyboardUIMode = 3; # Full keyboard access to every control
-        # Smart quotes and dashes mangle code pasted into GUI fields.
+        # Auto-capitalisation and smart dash/period/quote substitution mangle
+        # code pasted into GUI fields.
         NSAutomaticCapitalizationEnabled = false;
         NSAutomaticDashSubstitutionEnabled = false;
         NSAutomaticPeriodSubstitutionEnabled = false;
@@ -189,8 +191,9 @@ in
         };
 
         # Analytics & Improvements. Booleans only: the matching *Version keys
-        # record which consent sheet the choice belongs to and macOS 26 writes
-        # 18, so setting them would downgrade it on every switch.
+        # record which consent sheet the choice belongs to, and macOS 26 writes
+        # 18. Pinning the 4 that older recipes use would downgrade it on every
+        # switch and can re-trigger the consent prompt.
         "com.apple.SubmitDiagInfo" = {
           AutoSubmit = false;
           ThirdPartyDataSubmit = false;
@@ -271,11 +274,13 @@ in
     };
   };
 
-  # Runs before the homebrew activation step.
+  # Runs before the homebrew step, so brew.env and trust.json exist by the time
+  # `brew bundle` reads them.
   system.activationScripts.extraActivation.text = lib.mkAfter ''
-    # Machine-wide half of Analytics & Improvements. Written by hand because
-    # the path contains a space and CustomSystemPreferences interpolates the
-    # domain unquoted (defaults-write.nix:8), splitting the command.
+    # Machine-wide half of Analytics & Improvements; booleans only, as above.
+    # Written by hand because the path contains a space and
+    # CustomSystemPreferences interpolates the domain unquoted
+    # (nix-darwin defaults-write.nix:9), splitting the command.
     crashReporterPlist="/Library/Application Support/CrashReporter/DiagnosticMessagesHistory"
     for key in AutoSubmit ThirdPartyDataSubmit; do
       /usr/bin/defaults write "$crashReporterPlist" "$key" -bool false
@@ -290,6 +295,8 @@ in
       cp -f ${brewEnvFile} "$brewDir/brew.env"
       chown ${user} "$brewDir" "$brewDir/brew.env"
       chmod 0644 "$brewDir/brew.env"
+    # Guarded: with no taps this would write an empty store and drop anything
+    # trusted by hand with `brew tap --trust`.
     ${lib.optionalString (homebrewTaps != [ ]) ''
       cp -f ${brewTrustFile} "$brewDir/trust.json"
       chown ${user} "$brewDir/trust.json"
