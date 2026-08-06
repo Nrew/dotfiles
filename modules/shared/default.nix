@@ -21,5 +21,6 @@
     ./nh
     ./sesh
     ./vivid
+    ./nix-index
   ];
 }

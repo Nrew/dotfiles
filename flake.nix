@@ -36,6 +36,14 @@
 
     # Homebrew
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
+
+    # Prebuilt nix-index database, refreshed weekly upstream. Without it the
+    # index has to be generated locally, which takes tens of minutes and then
+    # goes stale; this is what makes command-not-found and comma actually work.
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   #──────────────────────────────────────────────────────────────────
