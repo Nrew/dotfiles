@@ -87,29 +87,27 @@
       # Apps (wrappers around the scripts in apps/<system>/)
       #──────────────────────────────────────────────────────────────────
 
-      mkApp = scriptName: system: {
-        type = "app";
-        program = "${
-          (nixpkgs.legacyPackages.${system}.writeScriptBin scriptName ''
+      # apps/common holds the scripts that already branch on the host at
+      # runtime; apps/<system> holds the ones that genuinely differ.
+      mkApp =
+        system: dir: scriptName:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          type = "app";
+          program = "${(pkgs.writeScriptBin scriptName ''
             #!/usr/bin/env bash
-            PATH=${nixpkgs.legacyPackages.${system}.git}/bin:$PATH
+            PATH=${pkgs.git}/bin:$PATH
             echo "Running ${scriptName} for ${system}"
-            exec ${self}/apps/${system}/${scriptName}
-          '')
-        }/bin/${scriptName}";
-      };
-      mkLinuxApps = system: {
-        "build-switch" = mkApp "build-switch" system;
-        "check" = mkApp "check" system;
-        "update" = mkApp "update" system;
-      };
-      mkDarwinApps = system: {
-        "build" = mkApp "build" system;
-        "build-switch" = mkApp "build-switch" system;
-        "rollback" = mkApp "rollback" system;
-        "check" = mkApp "check" system;
-        "update" = mkApp "update" system;
-      };
+            exec ${self}/apps/${dir}/${scriptName}
+          '')}/bin/${scriptName}";
+        };
+
+      mkApps =
+        systemScripts: system:
+        nixpkgs.lib.genAttrs [ "check" "update" ] (mkApp system "common")
+        // nixpkgs.lib.genAttrs systemScripts (mkApp system system);
     in
     {
       #──────────────────────────────────────────────────────────────────
@@ -142,7 +140,12 @@
       #──────────────────────────────────────────────────────────────────
 
       apps =
-        nixpkgs.lib.genAttrs linuxSystems mkLinuxApps // nixpkgs.lib.genAttrs darwinSystems mkDarwinApps;
+        nixpkgs.lib.genAttrs linuxSystems (mkApps [ "build-switch" ])
+        // nixpkgs.lib.genAttrs darwinSystems (mkApps [
+          "build"
+          "build-switch"
+          "rollback"
+        ]);
 
       devShells = forAllSystems (
         system:
