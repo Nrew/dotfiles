@@ -21,31 +21,21 @@ in
     inputs.spicetify-nix.homeManagerModules.default
   ];
 
-  # Change colorScheme to switch themes globally
-  # Options: "catppuccin", "rose-pine", "nord", "gruvbox", "tokyo-night"
   theme = {
-    enable = true;
-    colorScheme = "catppuccin";
-    catppuccin.flavor = "mocha"; # mocha, macchiato, frappe, latte
-    rosePine.variant = "main"; # main, moon, dawn
-    font = {
-      mono = "JetBrainsMono Nerd Font";
-      sans = "Inter";
-      size = {
-        small = 12;
-        normal = 14;
-        large = 16;
-      };
-    };
-    borderRadius = 8;
+    flavor = "mocha"; # mocha, macchiato, frappe, latte
+    font.mono = "JetBrainsMono Nerd Font";
+    font.size = 14;
     gap = 16;
     opacity.terminal = 0.97;
   };
 
+  # autoEnable is what themes everything; never set `catppuccin.<prog>.enable`
+  # per program, since those already default to it. Stated explicitly because
+  # upstream warns when `enable` is set without it.
   catppuccin = {
     enable = true;
-    autoEnable = config.theme.colorScheme == "catppuccin";
-    flavor = config.theme.catppuccin.flavor;
+    autoEnable = true;
+    flavor = config.theme.flavor;
     accent = "mauve";
   };
 

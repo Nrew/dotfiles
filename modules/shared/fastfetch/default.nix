@@ -1,14 +1,13 @@
 {
   config,
   lib,
-  pkgs,
   self,
   ...
 }:
 let
   # fastfetch has no catppuccin port and takes raw SGR sequences, so palette
-  # colors are converted to 24-bit foreground escapes. Follows
-  # `theme.catppuccin.flavor` through `theme.palette`.
+  # colors are converted to 24-bit foreground escapes. Follows `theme.flavor`
+  # through `theme.palette`.
   fg =
     hex:
     let

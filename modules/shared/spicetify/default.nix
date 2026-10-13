@@ -9,7 +9,7 @@ let
   spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 
   # spicetify has no catppuccin port, so the scheme is written out by hand from
-  # `theme.palette`, which tracks `theme.catppuccin.flavor`. button, tab-active
+  # `theme.palette`, which tracks `theme.flavor`. button, tab-active
   # and notification use `accentHex`, so they follow `catppuccin.accent`.
   inherit (config.theme) palette accentHex;
 

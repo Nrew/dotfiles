@@ -10,8 +10,7 @@
 
     font = {
       name = config.theme.font.mono;
-      size =
-        if pkgs.stdenv.isDarwin then config.theme.font.size.normal else config.theme.font.size.normal - 1;
+      size = if pkgs.stdenv.isDarwin then config.theme.font.size else config.theme.font.size - 1;
     };
 
     # ────────────────────────────────────────────────────────────────

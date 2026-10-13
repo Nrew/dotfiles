@@ -2,10 +2,9 @@
 
 # The styles below name catppuccin palette colors (mauve, sapphire, overlay1,
 # ...), which exist because the auto-enabled catppuccin.starship port injects
-# `palette = "catppuccin_<flavor>"` and the matching [palettes] table. If
-# theme.colorScheme is ever switched away from catppuccin, autoEnable turns that
-# port off and these names resolve to nothing — the prompt loses its colors
-# rather than falling back. Any new scheme needs its own palette wired up here.
+# `palette = "catppuccin_<flavor>"` and the matching [palettes] table, so they
+# follow `theme.flavor`. Disabling that port leaves these names resolving to
+# nothing: the prompt loses its colors rather than falling back.
 {
   programs.starship = {
     enable = true;

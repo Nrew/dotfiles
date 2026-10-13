@@ -91,7 +91,7 @@
   # generated file into it. initLua is nix-generated, though, so the theme is
   # handed to lua through globals instead; plugins/colorscheme.lua reads them.
   programs.neovim.initLua = ''
-    vim.g.catppuccin_flavour = "${config.theme.catppuccin.flavor}"
+    vim.g.catppuccin_flavour = "${config.theme.flavor}"
 
     require("config.lazy")
   '';

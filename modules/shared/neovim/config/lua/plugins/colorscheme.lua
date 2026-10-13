@@ -1,5 +1,5 @@
 -- Flavor comes from nix (see modules/shared/neovim/default.nix), so
--- `theme.catppuccin.flavor` stays the single switch for the whole desktop.
+-- `theme.flavor` stays the single switch for the whole desktop.
 local flavour = vim.g.catppuccin_flavour or "mocha"
 
 return {
