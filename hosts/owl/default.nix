@@ -59,8 +59,13 @@ in
     shell = pkgs.zsh;
   };
 
-  # Enable TouchID for sudo
-  security.pam.services.sudo_local.touchIdAuth = true;
+  # TouchID for sudo. reattach (pam_reattach) is what makes it work inside
+  # tmux, which every kitty window runs; without it sudo falls back to the
+  # password prompt there.
+  security.pam.services.sudo_local = {
+    touchIdAuth = true;
+    reattach = true;
+  };
 
   # environment.variables reaches shells only (sourced from /etc/zshrc); this
   # covers anything started from the Dock, Spotlight or a launchd agent.
