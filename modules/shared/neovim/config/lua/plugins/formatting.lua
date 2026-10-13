@@ -11,7 +11,7 @@ return {
       formatters_by_ft = {
         lua             = { "stylua" },
         nix             = { "nixfmt" },
-        python          = { "ruff_format", "black", stop_after_first = true },
+        python          = { "ruff_format" },
         typescript      = prettier,
         typescriptreact = prettier,
         javascript      = prettier,

@@ -45,7 +45,6 @@ in
       # Python
       pyright
       ruff
-      black
 
       # Rust
       rust-analyzer
