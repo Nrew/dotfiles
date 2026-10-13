@@ -56,9 +56,11 @@
 
   nix = {
     settings = {
+      # Each platform's administrators group. NixOS only trusts root by
+      # default, so wheel has to be listed just as @admin does on macOS.
       trusted-users = [
-        "@admin"
         user
+        (if pkgs.stdenv.hostPlatform.isDarwin then "@admin" else "@wheel")
       ];
       substituters = [
         "https://nix-community.cachix.org"
