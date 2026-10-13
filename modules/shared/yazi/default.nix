@@ -22,18 +22,18 @@
 
       # Registers the git plugin as a fetcher so status shows in the file list.
       # Both patterns are needed: files and directories are fetched separately.
-      plugin.prepend_fetchers = [
-        {
-          id = "git";
-          name = "*";
-          run = "git";
-        }
-        {
-          id = "git";
-          name = "*/";
-          run = "git";
-        }
-      ];
+      # Sharing a group means only one of them runs per entry.
+      plugin.prepend_fetchers =
+        map
+          (url: {
+            inherit url;
+            run = "git";
+            group = "git";
+          })
+          [
+            "*"
+            "*/"
+          ];
     };
 
     plugins = {
