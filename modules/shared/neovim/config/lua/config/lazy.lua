@@ -43,7 +43,7 @@ require("lazy").setup({
     -- config; also applies its fixes on save after the main formatter.
     { import = "lazyvim.plugins.extras.linting.eslint" },
 
-    -- Local overrides (colorscheme, formatting, lsp, tmux, treesitter)
+    -- Local overrides (colorscheme, formatting, lsp, markdown, tmux, treesitter)
     { import = "plugins" },
   },
   defaults = {
