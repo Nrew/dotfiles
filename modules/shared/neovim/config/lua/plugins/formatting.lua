@@ -1,29 +1,29 @@
+-- Format on save is LazyVim's job (toggle with vim.g.autoformat); it warns
+-- and ignores conform's own format_on_save, so only formatters live here.
+local prettier = { "prettierd", "prettier", stop_after_first = true }
+
 return {
   {
     "stevearc/conform.nvim",
     opts = {
-      -- Map filetypes to formatter lists (tried in order, first available wins)
+      -- A plain list runs every formatter in turn; stop_after_first makes it
+      -- "first available wins" instead.
       formatters_by_ft = {
         lua             = { "stylua" },
         nix             = { "nixfmt" },
-        python          = { "ruff_format", "black" },
-        typescript      = { "prettierd", "prettier" },
-        typescriptreact = { "prettierd", "prettier" },
-        javascript      = { "prettierd", "prettier" },
-        javascriptreact = { "prettierd", "prettier" },
+        python          = { "ruff_format", "black", stop_after_first = true },
+        typescript      = prettier,
+        typescriptreact = prettier,
+        javascript      = prettier,
+        javascriptreact = prettier,
         rust            = { "rustfmt" },
-        json            = { "prettierd", "prettier" },
-        jsonc           = { "prettierd", "prettier" },
-        yaml            = { "prettierd", "prettier" },
-        markdown        = { "prettierd", "prettier" },
-        ["markdown.mdx"] = { "prettierd", "prettier" },
-        css             = { "prettierd", "prettier" },
-        html            = { "prettierd", "prettier" },
-      },
-      -- Format on save; fall back to LSP if no formatter is configured
-      format_on_save = {
-        timeout_ms = 2000,
-        lsp_format = "fallback",
+        json            = prettier,
+        jsonc           = prettier,
+        yaml            = prettier,
+        markdown        = prettier,
+        ["markdown.mdx"] = prettier,
+        css             = prettier,
+        html            = prettier,
       },
     },
   },
