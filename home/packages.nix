@@ -1,9 +1,5 @@
 { pkgs, lib, ... }:
 
-let
-  isDarwin = pkgs.stdenv.isDarwin;
-  isLinux = pkgs.stdenv.isLinux;
-in
 {
   # User-space packages (managed by home-manager)
   home.packages =
@@ -33,5 +29,5 @@ in
       # Development tools
       nodejs_24 # node/npm/npx — required by npx-launched MCP servers (context7)
     ]
-    ++ lib.optionals isDarwin [ m-cli ];
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ m-cli ];
 }
