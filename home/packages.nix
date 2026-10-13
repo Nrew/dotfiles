@@ -13,7 +13,6 @@
 
       # Media and system info
       ffmpeg # Media processing
-      htop # Process viewer
       imagemagick # Image processing
       gowall # Wallpaper palette converter
 
