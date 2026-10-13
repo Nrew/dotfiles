@@ -1,4 +1,9 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  lib,
+  ...
+}:
 
 {
   programs.kitty = {
@@ -70,15 +75,6 @@
       "cmd+t" = "send_text all \\x00c"; # new
       "cmd+]" = "send_text all \\x00n"; # next
       "cmd+[" = "send_text all \\x00p"; # previous
-      "cmd+1" = "send_text all \\x001";
-      "cmd+2" = "send_text all \\x002";
-      "cmd+3" = "send_text all \\x003";
-      "cmd+4" = "send_text all \\x004";
-      "cmd+5" = "send_text all \\x005";
-      "cmd+6" = "send_text all \\x006";
-      "cmd+7" = "send_text all \\x007";
-      "cmd+8" = "send_text all \\x008";
-      "cmd+9" = "send_text all \\x009";
 
       # Sessions, search, scrollback
       "cmd+s" = "send_text all \\x00s"; # session picker
@@ -93,6 +89,10 @@
       "cmd+c" = "copy_to_clipboard";
       "cmd+v" = "paste_from_clipboard";
       "cmd+shift+r" = "load_config_file";
-    };
+    }
+    # cmd+N selects tmux window N.
+    // lib.listToAttrs (
+      map (n: lib.nameValuePair "cmd+${n}" "send_text all \\x00${n}") (map toString (lib.range 1 9))
+    );
   };
 }

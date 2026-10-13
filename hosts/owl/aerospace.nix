@@ -12,6 +12,22 @@ let
 
   # Borders wants 0xAARRGGBB (opaque); the palette stores "#rrggbb".
   toBorderColor = hex: "0xff${lib.removePrefix "#" hex}";
+
+  workspaces = map toString (lib.range 1 9);
+
+  # Apps land in the workspace that matches what they are for. Related apps
+  # share one (browsers on 2, Discord + Mail on 5); 7-9 stay free for scratch
+  # work.
+  appWorkspaces = {
+    "net.kovidgoyal.kitty" = 1;
+    "app.zen-browser.zen" = 2;
+    "com.apple.Safari" = 2;
+    "com.microsoft.VSCode" = 3;
+    "md.obsidian" = 4;
+    "com.hnc.Discord" = 5;
+    "com.apple.mail" = 5;
+    "com.spotify.client" = 6;
+  };
 in
 {
   # ────────────────────────────────────────────────────────────────
@@ -37,17 +53,7 @@ in
       # Required under config-version 2: v1 inferred these from the workspace
       # names in [mode.*.binding]. v2 defaults to empty, which would let empty
       # workspaces vanish and break `workspace next/prev` cycling.
-      persistent-workspaces = [
-        "1"
-        "2"
-        "3"
-        "4"
-        "5"
-        "6"
-        "7"
-        "8"
-        "9"
-      ];
+      persistent-workspaces = workspaces;
 
       # Hyprland-like tiling: flatten containers, and alternate orientation for
       # nested ones so new splits spiral.
@@ -63,56 +69,39 @@ in
       on-focus-changed = [ "move-mouse window-lazy-center" ];
 
       gaps = {
-        inner.horizontal = theme.gap;
-        inner.vertical = theme.gap;
-        outer.left = theme.gap;
-        outer.right = theme.gap;
-        outer.top = theme.gap;
-        outer.bottom = theme.gap;
+        inner = lib.genAttrs [ "horizontal" "vertical" ] (_: theme.gap);
+        outer = lib.genAttrs [ "left" "right" "top" "bottom" ] (_: theme.gap);
       };
 
-      mode.main.binding = {
-        # Workspaces
-        alt-1 = "workspace 1";
-        alt-2 = "workspace 2";
-        alt-3 = "workspace 3";
-        alt-4 = "workspace 4";
-        alt-5 = "workspace 5";
-        alt-6 = "workspace 6";
-        alt-7 = "workspace 7";
-        alt-8 = "workspace 8";
-        alt-9 = "workspace 9";
+      mode.main.binding =
+        # Workspaces: alt-N to switch, alt-shift-N to send the window there.
+        lib.listToAttrs (
+          lib.concatMap (n: [
+            (lib.nameValuePair "alt-${n}" "workspace ${n}")
+            (lib.nameValuePair "alt-shift-${n}" "move-node-to-workspace ${n}")
+          ]) workspaces
+        )
+        // {
+          # Focus and move, vim-style
+          alt-h = "focus left";
+          alt-j = "focus down";
+          alt-k = "focus up";
+          alt-l = "focus right";
 
-        alt-shift-1 = "move-node-to-workspace 1";
-        alt-shift-2 = "move-node-to-workspace 2";
-        alt-shift-3 = "move-node-to-workspace 3";
-        alt-shift-4 = "move-node-to-workspace 4";
-        alt-shift-5 = "move-node-to-workspace 5";
-        alt-shift-6 = "move-node-to-workspace 6";
-        alt-shift-7 = "move-node-to-workspace 7";
-        alt-shift-8 = "move-node-to-workspace 8";
-        alt-shift-9 = "move-node-to-workspace 9";
+          alt-shift-h = "move left";
+          alt-shift-j = "move down";
+          alt-shift-k = "move up";
+          alt-shift-l = "move right";
 
-        # Focus and move, vim-style
-        alt-h = "focus left";
-        alt-j = "focus down";
-        alt-k = "focus up";
-        alt-l = "focus right";
+          # Layout
+          alt-f = "layout floating tiling";
+          alt-t = "layout tiles";
+          alt-s = "layout accordion";
+          alt-m = "fullscreen";
+          alt-r = "mode resize";
 
-        alt-shift-h = "move left";
-        alt-shift-j = "move down";
-        alt-shift-k = "move up";
-        alt-shift-l = "move right";
-
-        # Layout
-        alt-f = "layout floating tiling";
-        alt-t = "layout tiles";
-        alt-s = "layout accordion";
-        alt-m = "fullscreen";
-        alt-r = "mode resize";
-
-        alt-enter = "exec-and-forget open -na Kitty";
-      };
+          alt-enter = "exec-and-forget open -na Kitty";
+        };
 
       mode.resize.binding = {
         esc = "mode main";
@@ -126,49 +115,13 @@ in
         equal = "resize smart +50";
       };
 
-      # Apps land in the workspace that matches what they are for. Related apps
-      # share one (browsers on 2, Discord + Mail on 5); 7-9 stay free for
-      # scratch work.
-      #
-      #   1 kitty  2 Zen/Safari  3 VS Code  4 Obsidian  5 Discord/Mail  6 Spotify
-      #
       # No floating rules on purpose: AeroSpace already floats windows with no
       # fullscreen button via its dialog heuristic, so System Settings and
       # similar panels are unmanaged without being told.
-      on-window-detected = [
-        {
-          "if".app-id = "net.kovidgoyal.kitty";
-          run = "move-node-to-workspace 1";
-        }
-        {
-          "if".app-id = "app.zen-browser.zen";
-          run = "move-node-to-workspace 2";
-        }
-        {
-          "if".app-id = "com.apple.Safari";
-          run = "move-node-to-workspace 2";
-        }
-        {
-          "if".app-id = "com.microsoft.VSCode";
-          run = "move-node-to-workspace 3";
-        }
-        {
-          "if".app-id = "md.obsidian";
-          run = "move-node-to-workspace 4";
-        }
-        {
-          "if".app-id = "com.hnc.Discord";
-          run = "move-node-to-workspace 5";
-        }
-        {
-          "if".app-id = "com.apple.mail";
-          run = "move-node-to-workspace 5";
-        }
-        {
-          "if".app-id = "com.spotify.client";
-          run = "move-node-to-workspace 6";
-        }
-      ];
+      on-window-detected = lib.mapAttrsToList (appId: workspace: {
+        "if".app-id = appId;
+        run = "move-node-to-workspace ${toString workspace}";
+      }) appWorkspaces;
     };
   };
 
