@@ -47,6 +47,11 @@ require("lazy").setup({
     version = false,
   },
   install = { colorscheme = { "catppuccin", "habamax" } },
+  -- Committed next to this config (path handed in from nix, like the theme
+  -- flavor) so every host installs the same plugin commits instead of that
+  -- day's HEADs. Falls back to lazy's default location when the global is
+  -- unset — a nil key in this table simply leaves the default in place.
+  lockfile = vim.g.lazy_lockfile,
   checker = {
     enabled = true,
     notify = false,

@@ -1,4 +1,10 @@
 { config, pkgs, ... }:
+let
+  # The lua tree and the lockfile must point at the working tree, not the
+  # store, so edits and `:Lazy update` take effect without a rebuild. That
+  # makes the repo location load-bearing; keep it in one place.
+  configRoot = "${config.home.homeDirectory}/.config/dotfiles/modules/shared/neovim/config";
+in
 {
   # lazy.nvim owns the colorscheme (plugins/colorscheme.lua). The nix port
   # would install a second copy of catppuccin-nvim and append its own
@@ -84,14 +90,23 @@
     ];
   };
 
-  xdg.configFile."nvim/lua".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dotfiles/modules/shared/neovim/config/lua";
+  xdg.configFile."nvim/lua".source = config.lib.file.mkOutOfStoreSymlink "${configRoot}/lua";
 
   # The lua tree is an out-of-store symlink to this repo, so nix cannot write a
   # generated file into it. initLua is nix-generated, though, so the theme is
   # handed to lua through globals instead; plugins/colorscheme.lua reads them.
+  #
+  # The lockfile path travels the same way. By default lazy.nvim keeps
+  # lazy-lock.json in ~/.config/nvim, where it is invisible to git and to the
+  # other host — the plugin *set* is declarative but the versions a fresh
+  # install resolves to are whatever HEAD happens to be that day. Pointing the
+  # lockfile into the repo makes it flake.lock for plugins: lazy's startup
+  # install of missing plugins checks out the recorded commits, so a new
+  # machine reproduces this one, and `:Lazy update` writes straight back here
+  # so version bumps land as reviewable diffs.
   programs.neovim.initLua = ''
     vim.g.catppuccin_flavour = "${config.theme.flavor}"
+    vim.g.lazy_lockfile = "${configRoot}/lazy-lock.json"
 
     require("config.lazy")
   '';
