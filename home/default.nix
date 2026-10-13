@@ -64,17 +64,9 @@ in
     # incompatible changes.
     stateVersion = "26.05";
 
-    # Theme configuration
     sessionVariables = {
       EDITOR = "nvim";
       VISUAL = "nvim";
-    };
-
-    # ls/ll/la/lt/lla come from programs.eza (modules/shared/eza).
-    shellAliases = {
-      cat = "bat --style=plain";
-      conf = "cd ~/.config/dotfiles && nvim";
-      sys = "fastfetch";
     };
   };
 }

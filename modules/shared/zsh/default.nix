@@ -1,23 +1,9 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 {
-  programs.zoxide = {
-    enable = true;
-    enableZshIntegration = true;
-  };
-
-  programs.bat = {
-    enable = true;
-    config = {
-      pager = "less -FR";
-      style = "plain";
-    };
-  };
-
   programs.zsh = {
     enable = true;
 
@@ -93,43 +79,44 @@
       setopt RC_QUOTES
       unsetopt FLOW_CONTROL       # Disable start/stop characters in shell editor
     '';
-
-    shellAliases = {
-      # Navigation
-      ".." = "cd ..";
-      "..." = "cd ../..";
-      "...." = "cd ../../..";
-      "....." = "cd ../../../..";
-
-      # Git
-      ga = "git add";
-      gc = "git commit";
-      gco = "git checkout";
-      gd = "git diff";
-      gp = "git push";
-      gpl = "git pull";
-      gs = "git status";
-
-      # Vim
-      v = "nvim";
-
-      # System
-      grep = "rg";
-      rm = "rm -i";
-      cp = "cp -i";
-      mv = "mv -i";
-      mkdir = "mkdir -p";
-
-      # Utils
-      h = "history";
-      j = "jobs -l";
-      path = "echo -e \${PATH//:/\\n}";
-      ports = "sudo lsof -iTCP -sTCP:LISTEN -n -P";
-    };
   };
 
-  home.sessionVariables = {
-    MANPAGER = "sh -c 'col -bx | bat -l man -p'";
-    MANWIDTH = "80";
+  # The single alias list. `home.shellAliases` rather than
+  # `programs.zsh.shellAliases`: home-manager feeds the former into the latter,
+  # so tool modules elsewhere can contribute to the same set.
+  #
+  # ls/ll/la/lt/lla come from programs.eza (modules/shared/eza).
+  home.shellAliases = {
+    # Navigation
+    ".." = "cd ..";
+    "..." = "cd ../..";
+    "...." = "cd ../../..";
+    "....." = "cd ../../../..";
+    conf = "cd ~/.config/dotfiles && nvim";
+
+    # Git
+    ga = "git add";
+    gc = "git commit";
+    gco = "git checkout";
+    gd = "git diff";
+    gp = "git push";
+    gpl = "git pull";
+    gs = "git status";
+
+    # Vim
+    v = "nvim";
+
+    # System
+    grep = "rg";
+    rm = "rm -i";
+    cp = "cp -i";
+    mv = "mv -i";
+    mkdir = "mkdir -p";
+
+    # Utils
+    h = "history";
+    j = "jobs -l";
+    path = "echo -e \${PATH//:/\\n}";
+    ports = "sudo lsof -iTCP -sTCP:LISTEN -n -P";
   };
 }

@@ -31,6 +31,8 @@ in
 {
   xdg.configFile."fastfetch/logo/tvchany.png".source = "${self}/images/tvchany.png";
 
+  home.shellAliases.sys = "fastfetch";
+
   programs.fastfetch = {
     enable = true;
 

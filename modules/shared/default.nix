@@ -3,24 +3,26 @@
 {
   imports = [
     ./theme
-    ./kitty
-    ./tmux
-    ./zsh
-    ./starship
-    ./git
+    ./atuin
+    ./bat
+    ./btop
+    ./direnv
+    ./eza
     ./fastfetch
     ./fzf
-    ./btop
+    ./git
+    ./kitty
     ./neovim
-    ./spicetify
-    ./yazi
-    ./direnv
-    ./atuin
-    ./eza
-    ./ripgrep
     ./nh
-    ./sesh
-    ./vivid
     ./nix-index
+    ./ripgrep
+    ./sesh
+    ./spicetify
+    ./starship
+    ./tmux
+    ./vivid
+    ./yazi
+    ./zoxide
+    ./zsh
   ];
 }
