@@ -124,10 +124,7 @@ in
     # Core Git Configuration
     # ────────────────────────────────────────────────────────────────
     settings = {
-      user = {
-        name = name;
-        email = email;
-      };
+      user = { inherit name email; };
 
       init.defaultBranch = "main";
       pull.rebase = true;

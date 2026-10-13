@@ -42,14 +42,10 @@ in
   # Enable home-manager
   programs.home-manager.enable = true;
 
-  # XDG Configuration
-  xdg = {
-    enable = true;
-    configHome = "${config.home.homeDirectory}/.config";
-    cacheHome = "${config.home.homeDirectory}/.cache";
-    dataHome = "${config.home.homeDirectory}/.local/share";
-    stateHome = "${config.home.homeDirectory}/.local/state";
-  };
+  # Exports XDG_*_HOME and makes xdg.configFile work. The individual paths are
+  # left at their defaults, which are already ~/.config, ~/.cache,
+  # ~/.local/share and ~/.local/state.
+  xdg.enable = true;
 
   #──────────────────────────────────────────────────────────────────
   # Home Configuration

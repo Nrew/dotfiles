@@ -1,12 +1,17 @@
 { ... }:
+let
+  # --follow to traverse symlinked project dirs, and .git excluded rather than
+  # left to fd's gitignore handling, which --hidden would otherwise expose.
+  fd = type: "fd --type ${type} --hidden --follow --exclude .git";
+in
 {
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
 
-    defaultCommand = "fd --type f --hidden --follow --exclude .git";
-    fileWidget.command = "fd --type f --hidden --follow --exclude .git";
-    changeDirWidget.command = "fd --type d --hidden --follow --exclude .git";
+    defaultCommand = fd "f";
+    fileWidget.command = fd "f";
+    changeDirWidget.command = fd "d";
 
     # Widget-specific previews. The ctrl-/ toggle below only does something
     # once a preview command exists.

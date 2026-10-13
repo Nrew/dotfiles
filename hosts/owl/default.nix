@@ -46,8 +46,8 @@ in
 
   # Enable Nix-Homebrew configuration
   nix-homebrew = {
+    inherit user; # Homebrew installed for the current user
     enable = true;
-    user = user; # Homebrew installed for the current user
     autoMigrate = true; # Automatically migrate old Homebrew packages
   };
 
