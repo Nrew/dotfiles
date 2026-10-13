@@ -39,7 +39,6 @@ in
       # disables every other ts server, so ts_ls would never attach.
       vtsls
       nodejs
-      eslint_d
       prettierd
 
       # Python
@@ -54,7 +53,7 @@ in
       clang-tools
 
       # Data and docs formats pulled in by the json/yaml/markdown extras
-      vscode-langservers-extracted # jsonls
+      vscode-langservers-extracted # jsonls, eslint (linting.eslint)
       yaml-language-server
       marksman
       markdownlint-cli2 # nvim-lint

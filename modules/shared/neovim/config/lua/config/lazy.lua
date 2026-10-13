@@ -39,6 +39,10 @@ require("lazy").setup({
     { import = "lazyvim.plugins.extras.lang.markdown" },
     { import = "lazyvim.plugins.extras.lang.toml" },
 
+    -- eslint's language server, run against each project's own eslint
+    -- config; also applies its fixes on save after the main formatter.
+    { import = "lazyvim.plugins.extras.linting.eslint" },
+
     -- Local overrides (colorscheme, formatting, lsp, tmux, treesitter)
     { import = "plugins" },
   },
