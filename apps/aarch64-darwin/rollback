@@ -5,20 +5,22 @@ YELLOW='\033[1;33m'
 RED='\033[1;31m'
 NC='\033[0m'
 
-FLAKE="owl"
+DARWIN_REBUILD=/run/current-system/sw/bin/darwin-rebuild
 
-echo "${YELLOW}Available generations:${NC}"
-/run/current-system/sw/bin/darwin-rebuild --list-generations
+printf '%b\n' "${YELLOW}Available generations:${NC}"
+"$DARWIN_REBUILD" --list-generations
 
-echo "${YELLOW}Enter the generation number for rollback:${NC}"
+printf '%b\n' "${YELLOW}Enter the generation number for rollback:${NC}"
 read -r GEN_NUM
 
 if [ -z "$GEN_NUM" ]; then
-  echo "${RED}No generation number entered. Aborting rollback.${NC}"
+  printf '%b\n' "${RED}No generation number entered. Aborting rollback.${NC}"
   exit 1
 fi
 
-echo "${YELLOW}Rolling back to generation $GEN_NUM...${NC}"
-/run/current-system/sw/bin/darwin-rebuild switch --flake .#"$FLAKE" --switch-generation "$GEN_NUM"
+# Activation must run as root. --switch-generation activates the recorded
+# system profile as-is, so no --flake is involved.
+printf '%b\n' "${YELLOW}Rolling back to generation $GEN_NUM...${NC}"
+sudo "$DARWIN_REBUILD" --switch-generation "$GEN_NUM"
 
-echo "${GREEN}Rollback to generation $GEN_NUM complete!${NC}"
+printf '%b\n' "${GREEN}Rollback to generation $GEN_NUM complete!${NC}"
