@@ -1,13 +1,4 @@
-{
-  config,
-  pkgs,
-  inputs,
-  user,
-  ...
-}:
-let
-  isDarwin = pkgs.stdenv.isDarwin;
-in
+{ config, inputs, ... }:
 {
   #──────────────────────────────────────────────────────────────────
   # Imports & Core Configuration
@@ -50,10 +41,9 @@ in
   #──────────────────────────────────────────────────────────────────
   # Home Configuration
   #──────────────────────────────────────────────────────────────────
+  # username and homeDirectory come from users.users.<name> on each host;
+  # home-manager's NixOS and nix-darwin module fills them in.
   home = {
-    username = user;
-    homeDirectory = if isDarwin then "/Users/${user}" else "/home/${user}";
-
     # This value determines the Home Manager release that your
     # configuration is compatible with. This helps avoid breakage
     # when a new Home Manager release introduces backwards
