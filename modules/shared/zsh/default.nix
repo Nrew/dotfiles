@@ -108,7 +108,7 @@
     "..." = "cd ../..";
     "...." = "cd ../../..";
     "....." = "cd ../../../..";
-    conf = "cd ~/.config/dotfiles && nvim";
+    conf = "cd ${config.dotfiles.path} && nvim";
 
     # Git
     ga = "git add";

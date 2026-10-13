@@ -1,9 +1,8 @@
 { config, pkgs, ... }:
 let
   # The lua tree and the lockfile must point at the working tree, not the
-  # store, so edits and `:Lazy update` take effect without a rebuild. That
-  # makes the repo location load-bearing; keep it in one place.
-  configRoot = "${config.home.homeDirectory}/.config/dotfiles/modules/shared/neovim/config";
+  # store, so edits and `:Lazy update` take effect without a rebuild.
+  configRoot = "${config.dotfiles.path}/modules/shared/neovim/config";
 in
 {
   # lazy.nvim owns the colorscheme (plugins/colorscheme.lua). The nix port

@@ -7,6 +7,7 @@
     ./bat
     ./btop
     ./direnv
+    ./dotfiles
     ./eza
     ./fastfetch
     ./fzf
