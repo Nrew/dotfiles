@@ -7,8 +7,6 @@
     [
       # CLI utilities
       fd # Fast find alternative
-      bat # Cat with syntax highlighting
-      zoxide # Smart cd command
       jq # JSON processor
       wget # File downloader
       curl # URL transfer tool
