@@ -53,12 +53,9 @@
 
   services.openssh.enable = true;
 
-  # Garbage collection on a systemd timer
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 30d";
-  };
+  # Store maintenance schedule (settings in ../shared.nix), matching Owl.
+  nix.gc.dates = "Sun 02:00";
+  nix.optimise.dates = [ "Sun 03:00" ];
 
   # Set once at first install. Do not change afterwards.
   system.stateVersion = "26.05";

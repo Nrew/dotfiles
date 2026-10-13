@@ -71,25 +71,16 @@ in
   # covers anything started from the Dock, Spotlight or a launchd agent.
   launchd.user.envVariables = import ../telemetry-env.nix;
 
-  # Garbage collection on a launchd schedule
-  nix.gc = {
-    automatic = true;
-    interval = {
-      Weekday = 0;
-      Hour = 2;
-      Minute = 0;
-    };
-    options = "--delete-older-than 30d";
+  # Store maintenance schedule (settings in ../shared.nix): Sundays.
+  nix.gc.interval = {
+    Weekday = 0;
+    Hour = 2;
+    Minute = 0;
   };
-
-  # Hard-links identical store files, an hour after nix.gc so they never overlap.
-  nix.optimise = {
-    automatic = true;
-    interval = {
-      Weekday = 0;
-      Hour = 3;
-      Minute = 0;
-    };
+  nix.optimise.interval = {
+    Weekday = 0;
+    Hour = 3;
+    Minute = 0;
   };
 
   # ───────────────────────────────────────────────────────────────────────────────

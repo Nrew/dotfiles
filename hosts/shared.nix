@@ -55,6 +55,15 @@
   nixpkgs.config.allowUnfree = true;
 
   nix = {
+    # Both hosts collect and optimise the store weekly, optimising an hour
+    # after collection so the two never overlap. Only the schedule is set per
+    # host: launchd takes calendar intervals, systemd takes OnCalendar strings.
+    gc = {
+      automatic = true;
+      options = "--delete-older-than 30d";
+    };
+    optimise.automatic = true;
+
     settings = {
       # Each platform's administrators group. NixOS only trusts root by
       # default, so wheel has to be listed just as @admin does on macOS.
