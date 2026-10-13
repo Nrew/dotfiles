@@ -11,7 +11,7 @@ HOST="crow"
 # fallback covers a fresh install, where nh arrives with the first switch.
 if command -v nh > /dev/null 2>&1; then
   printf '%b\n' "${YELLOW}Building and switching with nh...${NC}"
-  # Installable before "$@"; see apps/aarch64-darwin/build-switch.
+  # Installable before "$@"; see apps/owl/build-switch.
   nh os switch --hostname "$HOST" . "$@"
 else
   printf '%b\n' "${YELLOW}nh not found, falling back to nixos-rebuild...${NC}"

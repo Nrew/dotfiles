@@ -61,10 +61,26 @@
     }@inputs:
     let
       user = "nrew";
-      linuxSystems = [ "x86_64-linux" ];
-      darwinSystems = [ "aarch64-darwin" ];
+      inherit (nixpkgs) lib;
 
-      forAllSystems = f: nixpkgs.lib.genAttrs (darwinSystems ++ linuxSystems) f;
+      # One entry per machine: its platform, and the scripts in apps/<host>
+      # it exposes on top of the shared ones in apps/common.
+      hosts = {
+        owl = {
+          system = "aarch64-darwin";
+          scripts = [
+            "build"
+            "build-switch"
+            "rollback"
+          ];
+        };
+        crow = {
+          system = "x86_64-linux";
+          scripts = [ "build-switch" ];
+        };
+      };
+
+      forAllSystems = lib.genAttrs (lib.mapAttrsToList (_: host: host.system) hosts);
 
       specialArgs = {
         inherit inputs self user;
@@ -84,11 +100,11 @@
       };
 
       #──────────────────────────────────────────────────────────────────
-      # Apps (wrappers around the scripts in apps/<system>/)
+      # Apps (wrappers around the scripts in apps/)
       #──────────────────────────────────────────────────────────────────
 
       # apps/common holds the scripts that already branch on the host at
-      # runtime; apps/<system> holds the ones that genuinely differ.
+      # runtime; apps/<host> holds the ones that genuinely differ.
       mkApp =
         system: dir: scriptName:
         let
@@ -105,9 +121,11 @@
         };
 
       mkApps =
-        systemScripts: system:
-        nixpkgs.lib.genAttrs [ "check" "update" ] (mkApp system "common")
-        // nixpkgs.lib.genAttrs systemScripts (mkApp system system);
+        name: host:
+        lib.nameValuePair host.system (
+          lib.genAttrs [ "check" "update" ] (mkApp host.system "common")
+          // lib.genAttrs host.scripts (mkApp host.system name)
+        );
     in
     {
       #──────────────────────────────────────────────────────────────────
@@ -117,7 +135,7 @@
       darwinConfigurations.owl = darwin.lib.darwinSystem {
         inherit specialArgs;
         modules = [
-          { nixpkgs.hostPlatform = "aarch64-darwin"; }
+          { nixpkgs.hostPlatform = hosts.owl.system; }
           ./hosts/owl
           home-manager.darwinModules.home-manager
           (mkHome [ ./modules/owl ])
@@ -125,10 +143,10 @@
         ];
       };
 
-      nixosConfigurations.crow = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.crow = lib.nixosSystem {
         inherit specialArgs;
         modules = [
-          { nixpkgs.hostPlatform = "x86_64-linux"; }
+          { nixpkgs.hostPlatform = hosts.crow.system; }
           ./hosts/crow
           home-manager.nixosModules.home-manager
           (mkHome [ ./modules/crow ])
@@ -139,13 +157,7 @@
       # Tooling
       #──────────────────────────────────────────────────────────────────
 
-      apps =
-        nixpkgs.lib.genAttrs linuxSystems (mkApps [ "build-switch" ])
-        // nixpkgs.lib.genAttrs darwinSystems (mkApps [
-          "build"
-          "build-switch"
-          "rollback"
-        ]);
+      apps = lib.mapAttrs' mkApps hosts;
 
       devShells = forAllSystems (
         system:
