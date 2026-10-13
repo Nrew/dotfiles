@@ -10,9 +10,7 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
-        lua_ls = {},
         nixd = {},
-        pyright = {},
 
         -- No lang.sh extra exists in LazyVim, so bash is set up here.
         -- Diagnostics come from shellcheck, which bashls invokes itself.
@@ -23,10 +21,11 @@ return {
         -- keep nixd and drop this one rather than installing `nil`.
         nil_ls = { enabled = false },
 
-        -- Deliberately absent, all owned by a language extra: ts_ls
-        -- (lang.typescript force-disables it for vtsls), rust_analyzer
-        -- (lang.rust hands rust to rustaceanvim), and clangd (lang.clangd
-        -- adds clangd_extensions and <leader>ch source/header switching).
+        -- Deliberately absent, all owned by LazyVim: lua_ls (core), pyright
+        -- (lang.python), ts_ls (lang.typescript force-disables it for vtsls),
+        -- rust_analyzer (lang.rust hands rust to rustaceanvim), and clangd
+        -- (lang.clangd adds clangd_extensions and <leader>ch source/header
+        -- switching).
       },
     },
   },

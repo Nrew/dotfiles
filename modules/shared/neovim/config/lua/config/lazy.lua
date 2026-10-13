@@ -39,7 +39,7 @@ require("lazy").setup({
     { import = "lazyvim.plugins.extras.lang.markdown" },
     { import = "lazyvim.plugins.extras.lang.toml" },
 
-    -- Local overrides (colorscheme, lsp, dashboard, formatting, treesitter)
+    -- Local overrides (colorscheme, formatting, lsp, tmux, treesitter)
     { import = "plugins" },
   },
   defaults = {

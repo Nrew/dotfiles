@@ -3,6 +3,9 @@
 local flavour = vim.g.catppuccin_flavour or "mocha"
 
 return {
+  -- LazyVim's default colorscheme, installed alongside catppuccin otherwise.
+  { "folke/tokyonight.nvim", enabled = false },
+
   {
     "LazyVim/LazyVim",
     opts = {
