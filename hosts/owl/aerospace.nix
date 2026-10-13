@@ -6,9 +6,11 @@
 }:
 
 let
-  # Borders wants 0xAARRGGBB (opaque); the palette stores "#rrggbb". Read from
-  # the home-manager theme so the outline follows catppuccin.accent.
+  # Read from the home-manager theme so gaps follow theme.gap and the border
+  # follows catppuccin.accent.
   theme = config.home-manager.users.${user}.theme;
+
+  # Borders wants 0xAARRGGBB (opaque); the palette stores "#rrggbb".
   toBorderColor = hex: "0xff${lib.removePrefix "#" hex}";
 in
 {
@@ -61,12 +63,12 @@ in
       on-focus-changed = [ "move-mouse window-lazy-center" ];
 
       gaps = {
-        inner.horizontal = 12;
-        inner.vertical = 12;
-        outer.left = 12;
-        outer.right = 12;
-        outer.top = 12;
-        outer.bottom = 12;
+        inner.horizontal = theme.gap;
+        inner.vertical = theme.gap;
+        outer.left = theme.gap;
+        outer.right = theme.gap;
+        outer.top = theme.gap;
+        outer.bottom = theme.gap;
       };
 
       mode.main.binding = {
