@@ -20,15 +20,6 @@ let
   brewTrustFile = pkgs.writeText "homebrew-trust.json" (
     builtins.toJSON { trustedtaps = homebrewTaps; }
   );
-
-  # Declarative alternative to `brew analytics off`, which mutates brew's git
-  # repo. Also in environment.variables; brew.env is what covers the sudo
-  # activation run, which inherits no user env.
-  brewEnvFile = pkgs.writeText "brew.env" ''
-    HOMEBREW_NO_ANALYTICS=1
-    HOMEBREW_NO_INSECURE_REDIRECT=1
-    HOMEBREW_NO_ENV_HINTS=1
-  '';
 in
 {
   # Enable Nix-Homebrew configuration
@@ -36,6 +27,13 @@ in
     inherit user; # Homebrew installed for the current user
     enable = true;
     autoMigrate = true; # Automatically migrate old Homebrew packages
+
+    # Baked into the brew launcher, so every run gets them, activation's too.
+    extraEnv = {
+      HOMEBREW_NO_ANALYTICS = "1";
+      HOMEBREW_NO_INSECURE_REDIRECT = "1";
+      HOMEBREW_NO_ENV_HINTS = "1";
+    };
   };
 
   # ────────────────────────────────────────────────────────────────
@@ -90,24 +88,15 @@ in
     };
   };
 
-  # Runs before the homebrew step, so brew.env and trust.json exist by the time
-  # `brew bundle` reads them.
-  system.activationScripts.extraActivation.text = lib.mkAfter ''
-    # Which path brew resolves depends on XDG_CONFIG_HOME: interactive shells
-    # get ~/.config/homebrew, activation runs under sudo without it and falls
-    # back to ~/.homebrew. Write both.
-    for brewDir in "/Users/${user}/.homebrew" "/Users/${user}/.config/homebrew"; do
-      mkdir -p "$brewDir"
-      cp -f ${brewEnvFile} "$brewDir/brew.env"
-      chown ${user} "$brewDir" "$brewDir/brew.env"
-      chmod 0644 "$brewDir/brew.env"
-    # Guarded: with no taps this would write an empty store and drop anything
-    # trusted by hand with `brew tap --trust`.
-    ${lib.optionalString (homebrewTaps != [ ]) ''
-      cp -f ${brewTrustFile} "$brewDir/trust.json"
-      chown ${user} "$brewDir/trust.json"
-      chmod 0600 "$brewDir/trust.json"
-    ''}
-    done
-  '';
+  # trust.json has no system-wide path: brew uses ~/.homebrew under sudo and
+  # ~/.config/homebrew otherwise. Skipped with no taps so hand-trusted ones
+  # survive.
+  system.activationScripts.extraActivation.text = lib.mkIf (homebrewTaps != [ ]) (
+    lib.mkAfter ''
+      for brewDir in "/Users/${user}/.homebrew" "/Users/${user}/.config/homebrew"; do
+        /usr/bin/install -d -o ${user} -g staff "$brewDir"
+        /usr/bin/install -m 0600 -o ${user} -g staff ${brewTrustFile} "$brewDir/trust.json"
+      done
+    ''
+  );
 }
