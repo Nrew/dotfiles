@@ -6,6 +6,7 @@
     ./atuin
     ./bat
     ./btop
+    ./carapace
     ./direnv
     ./dotfiles
     ./eza
