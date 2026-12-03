@@ -5,6 +5,10 @@
   ...
 }:
 
+let
+  # The tmux prefix (C-space = \x00) followed by a key.
+  tmux = key: "send_text all \\x00${key}";
+in
 {
   programs.kitty = {
     enable = true;
@@ -53,9 +57,7 @@
     # Keybindings
     #
     # A tmux session always runs inside kitty (see the zsh module), so tmux
-    # owns the panes, tabs and scrollback. These send the tmux prefix
-    # (C-space = \x00) followed by a key, making each cmd shortcut act on the
-    # tmux object rather than kitty's own windows.
+    # owns the panes, tabs and scrollback.
     #
     # Mode is `all`, not `normal`, so they still fire when a full-screen
     # program such as neovim has switched the keyboard into another mode.
@@ -66,20 +68,20 @@
 
     keybindings = {
       # Panes
-      "cmd+d" = "send_text all \\x00|"; # split right
-      "cmd+shift+d" = "send_text all \\x00-"; # split down
-      "cmd+w" = "send_text all \\x00x"; # close pane (asks first)
-      "cmd+enter" = "send_text all \\x00z"; # zoom pane toggle
+      "cmd+d" = tmux "|"; # split right
+      "cmd+shift+d" = tmux "-"; # split down
+      "cmd+w" = tmux "x"; # close pane (asks first)
+      "cmd+enter" = tmux "z"; # zoom pane toggle
 
       # Tabs (tmux windows)
-      "cmd+t" = "send_text all \\x00c"; # new
-      "cmd+]" = "send_text all \\x00n"; # next
-      "cmd+[" = "send_text all \\x00p"; # previous
+      "cmd+t" = tmux "c"; # new
+      "cmd+]" = tmux "n"; # next
+      "cmd+[" = tmux "p"; # previous
 
       # Sessions, search, scrollback
-      "cmd+s" = "send_text all \\x00s"; # session picker
-      "cmd+f" = "send_text all \\x00/"; # copy mode, search backwards
-      "cmd+k" = "send_text all \\x00\\x0b"; # clear screen + history
+      "cmd+s" = tmux "s"; # session picker
+      "cmd+f" = tmux "/"; # copy mode, search backwards
+      "cmd+k" = tmux "\\x0b"; # clear screen + history
 
       # Kitty itself
       "cmd+n" = "new_os_window"; # new window = new tmux session
@@ -91,8 +93,6 @@
       "cmd+shift+r" = "load_config_file";
     }
     # cmd+N selects tmux window N.
-    // lib.listToAttrs (
-      map (n: lib.nameValuePair "cmd+${n}" "send_text all \\x00${n}") (map toString (lib.range 1 9))
-    );
+    // lib.listToAttrs (map (n: lib.nameValuePair "cmd+${n}" (tmux n)) (map toString (lib.range 1 9)));
   };
 }
