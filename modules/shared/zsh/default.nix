@@ -14,11 +14,7 @@
     syntaxHighlighting.enable = true;
 
     history = {
-      size = 10000;
       path = "${config.xdg.dataHome}/zsh/history";
-      save = 10000;
-      ignoreDups = true;
-      share = true;
       extended = true;
 
       # Both belong here rather than in setOptions below: this block maps every
