@@ -120,7 +120,6 @@
     v = "nvim";
 
     # System
-    grep = "rg";
     rm = "rm -i";
     cp = "cp -i";
     mv = "mv -i";
