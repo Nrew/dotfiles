@@ -5,8 +5,7 @@
   # ────────────────────────────────────────────────────────────────
 
   environment.systemPackages = with pkgs; [
-    git
-    git-lfs
+    git # root fetches flake inputs with it
     cmake
     cargo
     texinfo
