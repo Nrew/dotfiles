@@ -32,7 +32,6 @@
 
     extraConfig = ''
       # Status bar
-      set -g status on
       set -g status-justify left
       set -g status-position top
       set -g status-interval 5
