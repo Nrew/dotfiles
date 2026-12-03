@@ -1,10 +1,8 @@
 { pkgs, ... }:
 {
   programs.yazi = {
+    # Launch with `y`, which cd's the shell to wherever yazi quits.
     enable = true;
-
-    # `y` instead of `yazi`, so quitting cd's the shell to the last directory.
-    shellWrapperName = "y";
 
     settings = {
       mgr = {
