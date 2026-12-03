@@ -112,12 +112,14 @@
         in
         {
           type = "app";
-          program = "${(pkgs.writeScriptBin scriptName ''
-            #!/usr/bin/env bash
-            PATH=${pkgs.git}/bin:$PATH
-            echo "Running ${scriptName} for ${system}"
-            exec ${self}/apps/${dir}/${scriptName}
-          '')}/bin/${scriptName}";
+          program = lib.getExe (
+            pkgs.writeShellScriptBin scriptName ''
+              PATH=${pkgs.git}/bin:$PATH
+              echo "Running ${scriptName} for ${system}"
+              exec ${self}/apps/${dir}/${scriptName} "$@"
+            ''
+          );
+          meta.description = "Run apps/${dir}/${scriptName}";
         };
 
       mkApps =
