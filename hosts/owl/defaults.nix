@@ -23,63 +23,55 @@ let
 in
 {
   system.defaults = {
-    ".GlobalPreferences" = { };
-    LaunchServices = {
-      LSQuarantine = false; # Disable quarantine for downloaded files
-    };
+    LaunchServices.LSQuarantine = false;
+
     NSGlobalDomain = {
-      _HIHideMenuBar = true; # Hide the menu bar
-      AppleInterfaceStyle = "Dark"; # Use dark mode by default
-      AppleShowAllExtensions = true; # Show all file extensions
-      AppleICUForce24HourTime = true; # Use 24-hour time format
-      KeyRepeat = 2; # Set faster key repeat rate
-      InitialKeyRepeat = 15; # Shorten the delay before repeat starts
-      ApplePressAndHoldEnabled = false; # Hold-to-repeat instead of the accent popover (vim)
-      AppleKeyboardUIMode = 3; # Full keyboard access to every control
-      # Auto-capitalisation and smart dash/period/quote substitution mangle
-      # code pasted into GUI fields.
+      _HIHideMenuBar = true;
+      AppleInterfaceStyle = "Dark";
+      AppleShowAllExtensions = true;
+      AppleICUForce24HourTime = true;
+      KeyRepeat = 2;
+      InitialKeyRepeat = 15;
+      ApplePressAndHoldEnabled = false; # hold-to-repeat instead of the accent popover (vim)
+      AppleKeyboardUIMode = 3; # full keyboard access to every control
+      # These mangle code pasted into GUI fields.
       NSAutomaticCapitalizationEnabled = false;
       NSAutomaticDashSubstitutionEnabled = false;
       NSAutomaticPeriodSubstitutionEnabled = false;
       NSAutomaticQuoteSubstitutionEnabled = false;
       NSAutomaticSpellingCorrectionEnabled = false;
-      NSNavPanelExpandedStateForSaveMode = true; # Expanded save dialogs by default
-      NSDocumentSaveNewDocumentsToCloud = false; # Save locally, not to iCloud
-      AppleSpacesSwitchOnActivate = false; # Leave workspace switching to aerospace
+      NSNavPanelExpandedStateForSaveMode = true;
+      NSDocumentSaveNewDocumentsToCloud = false;
+      AppleSpacesSwitchOnActivate = false; # workspace switching belongs to AeroSpace
     };
-    trackpad.TrackpadThreeFingerDrag = true; # Enable three-finger drag gesture
-    finder = {
-      AppleShowAllFiles = true; # Show hidden files
-      CreateDesktop = false; # Disable icons on the desktop
-      FXDefaultSearchScope = "SCcf"; # Set default Finder search scope to "Current Folder"
-      FXEnableExtensionChangeWarning = false; # Disable warnings for changing file extensions
-      FXPreferredViewStyle = "Nlsv"; # Set default Finder view style to list view
-      QuitMenuItem = true; # Allow quitting Finder via Command+Q
-      ShowPathbar = true; # Show the path bar in Finder
-      ShowStatusBar = true; # Show the status bar in Finder
-      _FXShowPosixPathInTitle = true; # Show POSIX paths in the title bar
-      _FXSortFoldersFirst = true; # Sort folders first
-    };
-    dock = {
-      autohide = true; # Auto-hide the dock
-      expose-animation-duration = 0.15; # Speed up Mission Control animation
-      show-recents = false; # Disable recent apps in the dock
-      showhidden = true; # Show hidden apps as translucent
-      # persistent-apps = [                   # Add pinned apps
-      #     "/Applications/Discord.app"
-      #     "${pkgs.kitty}/Applications/kitty.app"
-      # ];
-      tilesize = 30; # Set dock tile size
 
-      # wvous-bl-corner = 1;                  # Configure hot corners (bottom-left: Mission Control)
-      # wvous-br-corner = 1;                  # Configure hot corners (bottom-right: Mission Control)
-      # wvous-tl-corner = 1;                  # Configure hot corners (top-left: Mission Control)
-      # wvous-tr-corner = 1;                  # Configure hot corners (top-right: Mission Control)
+    trackpad.TrackpadThreeFingerDrag = true;
+
+    finder = {
+      AppleShowAllFiles = true;
+      CreateDesktop = false;
+      FXDefaultSearchScope = "SCcf"; # current folder
+      FXEnableExtensionChangeWarning = false;
+      FXPreferredViewStyle = "Nlsv"; # list view
+      QuitMenuItem = true;
+      ShowPathbar = true;
+      ShowStatusBar = true;
+      _FXShowPosixPathInTitle = true;
+      _FXSortFoldersFirst = true;
     };
-    # macOS ships its own tiling and Stage Manager, both of which grab windows
-    # out from under aerospace. Turn the lot off.
+
+    dock = {
+      autohide = true;
+      expose-animation-duration = 0.15;
+      show-recents = false;
+      showhidden = true;
+      tilesize = 30;
+    };
+
+    # macOS's own tiling and Stage Manager grab windows out from under
+    # AeroSpace.
     WindowManager = {
-      GloballyEnabled = false; # Stage Manager
+      GloballyEnabled = false;
       EnableTilingByEdgeDrag = false;
       EnableTopTilingByEdgeDrag = false;
       EnableTilingOptionAccelerator = false;
@@ -88,8 +80,6 @@ in
       EnableStandardClickToShowDesktop = false;
     };
 
-    # The menu bar is hidden (_HIHideMenuBar), so this only affects Control
-    # Centre itself.
     controlcenter = {
       BatteryShowPercentage = true;
       Bluetooth = true;
@@ -99,11 +89,9 @@ in
 
     CustomUserPreferences = {
       "com.apple.desktopservices" = {
-        DSDontWriteNetworkStores = true; # Disable .DS_Store files on network volumes
-        DSDontWriteUSBStores = true; # Disable .DS_Store files on USB drives
+        DSDontWriteNetworkStores = true;
+        DSDontWriteUSBStores = true;
       };
-
-      # Privacy domains below have no first-class nix-darwin options.
 
       # Privacy & Security > Apple Advertising
       "com.apple.AdLib" = {
@@ -112,10 +100,9 @@ in
         forceLimitAdTracking = true;
       };
 
-      # Analytics & Improvements. Booleans only: the matching *Version keys
-      # record which consent sheet the choice belongs to, and macOS 26 writes
-      # 18. Pinning the 4 that older recipes use would downgrade it on every
-      # switch and can re-trigger the consent prompt.
+      # Analytics & Improvements. Booleans only: the *Version keys record which
+      # consent sheet the choice belongs to (18 on macOS 26), and pinning an
+      # older one re-triggers the consent prompt.
       "com.apple.SubmitDiagInfo" = {
         AutoSubmit = false;
         ThirdPartyDataSubmit = false;
@@ -128,23 +115,21 @@ in
       "com.apple.lookup.shared".LookupSuggestionsDisabled = true;
       "com.apple.Spotlight".suggestionsEnabled = false;
 
-      # No com.apple.Safari block on purpose: it is sandboxed, so `defaults`
-      # cannot write its container without Full Disk Access, and it exits
-      # non-zero — which aborts the whole switch under `set -e`.
+      # No com.apple.Safari: it is sandboxed, so `defaults` fails without Full
+      # Disk Access, and that aborts the whole switch.
     };
 
     screencapture = {
       # screencapture neither expands ~ nor creates the directory.
       location = "/Users/${user}/Pictures/Screenshots";
-      type = "png"; # Set default screenshot format
+      type = "png";
     };
   };
 
   system.activationScripts.extraActivation.text = lib.mkAfter ''
-    # Machine-wide half of Analytics & Improvements; booleans only, as above.
-    # Written by hand because the path contains a space and
-    # CustomSystemPreferences interpolates the domain unquoted
-    # (nix-darwin defaults-write.nix:9), splitting the command.
+    # Machine-wide half of Analytics & Improvements. By hand because
+    # CustomSystemPreferences leaves the domain unquoted, and this path has a
+    # space.
     crashReporterPlist="/Library/Application Support/CrashReporter/DiagnosticMessagesHistory"
     for key in AutoSubmit ThirdPartyDataSubmit; do
       /usr/bin/defaults write "$crashReporterPlist" "$key" -bool false
