@@ -17,7 +17,7 @@ in
       continuation_prompt = "[∙](overlay0) ";
 
       format = ''
-        $username$hostname$directory$git_branch$git_commit$git_state$git_status$jj_bookmark$jj_status$fill$c$golang$java$lua$nodejs$python$rust$swift$nix_shell$jobs$cmd_duration
+        $username$hostname$directory$git_branch$git_commit$git_state$git_status$jj_bookmark$jj_status$fill$c$golang$java$lua$nodejs$python$rust$swift$nix_shell$jobs$status$cmd_duration
         $env_var$character
       '';
 
@@ -118,6 +118,13 @@ in
         symbol = "✦";
         style = "blue";
         format = "[$symbol$number]($style) ";
+      };
+
+      # Only shown when the last command failed.
+      status = {
+        disabled = false;
+        style = "red";
+        format = "[$status]($style) ";
       };
 
       cmd_duration = {
