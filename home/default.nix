@@ -40,11 +40,7 @@
   #──────────────────────────────────────────────────────────────────
   # username and homeDirectory come from users.users.<name> on each host;
   # home-manager's NixOS and nix-darwin module fills them in.
-  home = {
-    # This value determines the Home Manager release that your
-    # configuration is compatible with. This helps avoid breakage
-    # when a new Home Manager release introduces backwards
-    # incompatible changes.
-    stateVersion = "26.05";
-  };
+
+  # Set once at first install. Do not change afterwards.
+  home.stateVersion = "26.05";
 }
