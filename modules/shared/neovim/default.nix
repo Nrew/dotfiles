@@ -31,7 +31,6 @@ in
       # Nix
       nixd
       statix # nvim-lint
-
       nixfmt
 
       # TypeScript / JS. vtsls, not typescript-language-server: the

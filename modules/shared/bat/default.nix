@@ -3,6 +3,7 @@
   programs.bat = {
     enable = true;
     config = {
+      # nix-darwin's PAGER (less -R) would otherwise drop -F.
       pager = "less -FR";
       style = "plain";
     };
