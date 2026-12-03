@@ -29,8 +29,6 @@ let
   };
 in
 {
-  xdg.configFile."fastfetch/logo/tvchany.png".source = "${self}/images/tvchany.png";
-
   home.shellAliases.sys = "fastfetch";
 
   programs.fastfetch = {
@@ -41,7 +39,7 @@ in
 
       logo = {
         type = "kitty-icat";
-        source = "${config.xdg.configHome}/fastfetch/logo/tvchany.png";
+        source = "${self}/images/tvchany.png";
         padding.top = 1;
       };
 
