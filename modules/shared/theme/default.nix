@@ -30,7 +30,6 @@ in
         "frappe"
         "latte"
       ];
-      default = "mocha";
       description = ''
         Catppuccin flavor. The single switch for color across the whole
         desktop: it drives `catppuccin.flavor` (and through it every
@@ -41,26 +40,22 @@ in
     font = {
       mono = lib.mkOption {
         type = lib.types.str;
-        default = "JetBrainsMono Nerd Font";
         description = "Monospace font";
       };
 
       size = lib.mkOption {
         type = lib.types.int;
-        default = 14;
         description = "Base monospace font size in points";
       };
     };
 
     gap = lib.mkOption {
       type = lib.types.int;
-      default = 16;
       description = "Window gap/padding size in pixels";
     };
 
     opacity.terminal = lib.mkOption {
       type = lib.types.float;
-      default = 0.97;
       description = "Terminal background opacity (0.0 to 1.0)";
     };
 
