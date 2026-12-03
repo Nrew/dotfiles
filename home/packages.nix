@@ -1,27 +1,24 @@
 { pkgs, ... }:
 
 {
-  # User-space packages (managed by home-manager)
-  home.packages =
-    with pkgs;
-    [
-      # CLI utilities
-      jq # JSON processor
-      wget # File downloader
-      curl # URL transfer tool
+  home.packages = with pkgs; [
+    # CLI utilities
+    jq
+    wget
+    curl
 
-      # Media and system info
-      ffmpeg # Media processing
-      imagemagick # Image processing
-      gowall # Wallpaper palette converter
+    # Media
+    ffmpeg
+    imagemagick
+    gowall # wallpaper palette converter
 
-      # Modern CLI replacements
-      dust # du with charts
-      duf # df with readable output
-      hyperfine # Command benchmarking
-      glow # Markdown renderer
+    # Modern CLI replacements
+    dust
+    duf
+    hyperfine
+    glow
 
-      # Development tools
-      nodejs_24 # node/npm/npx — required by npx-launched MCP servers (context7)
-    ];
+    # npx-launched MCP servers (context7) need node on PATH.
+    nodejs_24
+  ];
 }
