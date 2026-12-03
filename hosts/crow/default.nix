@@ -50,7 +50,14 @@
   # hardware and distro details are known.
   # ───────────────────────────────────────────────────────────────────────────────
 
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
 
   # Store maintenance schedule (settings in ../shared.nix), matching Owl.
   nix.gc.dates = "Sun 02:00";
