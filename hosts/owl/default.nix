@@ -49,8 +49,6 @@
 
   # ───────────────────────────────────────────────────────────────────────────────
   # macOS System Settings
-  # NOTE: Some options are not supported by nix-darwin directly, manually configure
-  #   1. To avoid conflicts with neovim, disable ctrl + up/down/left/right
   # ───────────────────────────────────────────────────────────────────────────────
 
   system = {

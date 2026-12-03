@@ -1,5 +1,21 @@
-{ lib, ... }:
+{ lib, user, ... }:
 
+let
+  asUser = "launchctl asuser \"$(id -u -- ${user})\" sudo --user=${user} --";
+
+  # Mission Control (32, 34), application windows (33, 35) and move a Space
+  # left/right (79-82): ctrl + arrows, which terminal apps should receive.
+  disabledHotkeys = [
+    32
+    33
+    34
+    35
+    79
+    80
+    81
+    82
+  ];
+in
 {
   system.defaults = {
     ".GlobalPreferences" = { };
@@ -128,5 +144,16 @@
       /usr/bin/defaults write "$crashReporterPlist" "$key" -bool false
     done
     /bin/chmod 0644 "$crashReporterPlist.plist"
+  '';
+
+  # After the defaults steps, so activateSettings applies those too.
+  system.activationScripts.postActivation.text = lib.mkAfter ''
+    # Merged key by key: CustomUserPreferences would replace the whole
+    # AppleSymbolicHotKeys dict and reset every other shortcut.
+    for key in ${lib.concatMapStringsSep " " toString disabledHotkeys}; do
+      ${asUser} defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys \
+        -dict-add "$key" '<dict><key>enabled</key><false/></dict>'
+    done
+    ${asUser} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
   '';
 }
