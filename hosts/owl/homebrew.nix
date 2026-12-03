@@ -26,7 +26,9 @@ in
   nix-homebrew = {
     inherit user; # Homebrew installed for the current user
     enable = true;
-    autoMigrate = true; # Automatically migrate old Homebrew packages
+    # Left to homebrew.enable*Integration below; both would eval shellenv twice.
+    enableBashIntegration = false;
+    enableZshIntegration = false;
 
     # Baked into the brew launcher, so every run gets them, activation's too.
     extraEnv = {
@@ -55,6 +57,8 @@ in
 
   homebrew = {
     enable = true;
+    enableBashIntegration = true;
+    enableZshIntegration = true;
     brews = [
       # Install CLI tools via Homebrew
       # `brew install`
