@@ -8,9 +8,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
-    # Nix Darwin (for macOS)
-    # nix-darwin moved out of LnL7 to its own org in 2025; the old path is only
-    # a redirect. master is the branch that pairs with nixpkgs-unstable.
+    # master is the branch that pairs with nixpkgs-unstable.
     darwin = {
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -86,9 +84,9 @@
         inherit inputs self user;
       };
 
-      # Home-manager wiring shared by the Owl and Crow hosts.
-      # Platform-specific home modules are passed per host because imports
-      # cannot depend on pkgs without infinite recursion.
+      # Home-manager wiring shared by the Owl and Crow hosts. Platform-specific
+      # home modules are passed per host because imports cannot depend on pkgs
+      # without infinite recursion.
       mkHome = hostModules: {
         home-manager = {
           useGlobalPkgs = true;
