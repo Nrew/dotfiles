@@ -128,7 +128,7 @@
     # Utils
     h = "history";
     j = "jobs -l";
-    path = "echo -e \${PATH//:/\\n}";
+    path = "print -l $path";
     ports = "sudo lsof -iTCP -sTCP:LISTEN -n -P";
   };
 }
