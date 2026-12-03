@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 
 {
   # User-space packages (managed by home-manager)
@@ -23,6 +23,5 @@
 
       # Development tools
       nodejs_24 # node/npm/npx — required by npx-launched MCP servers (context7)
-    ]
-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ m-cli ];
+    ];
 }
