@@ -1,4 +1,9 @@
-{ lib, user, ... }:
+{
+  config,
+  lib,
+  user,
+  ...
+}:
 
 let
   asUser = "launchctl asuser \"$(id -u -- ${user})\" sudo --user=${user} --";
@@ -129,7 +134,8 @@ in
     };
 
     screencapture = {
-      location = "~/Pictures/Screenshots"; # Set default screenshot location
+      # screencapture neither expands ~ nor creates the directory.
+      location = "/Users/${user}/Pictures/Screenshots";
       type = "png"; # Set default screenshot format
     };
   };
@@ -144,6 +150,8 @@ in
       /usr/bin/defaults write "$crashReporterPlist" "$key" -bool false
     done
     /bin/chmod 0644 "$crashReporterPlist.plist"
+
+    /usr/bin/install -d -o ${user} -g staff "${config.system.defaults.screencapture.location}"
   '';
 
   # After the defaults steps, so activateSettings applies those too.
