@@ -55,17 +55,6 @@ in
       # workspaces vanish and break `workspace next/prev` cycling.
       persistent-workspaces = workspaces;
 
-      # Hyprland-like tiling: flatten containers, and alternate orientation for
-      # nested ones so new splits spiral.
-      enable-normalization-flatten-containers = true;
-      enable-normalization-opposite-orientation-for-nested-containers = true;
-
-      default-root-container-layout = "tiles";
-      default-root-container-orientation = "auto";
-      accordion-padding = 30;
-      key-mapping.preset = "qwerty";
-
-      on-focused-monitor-changed = [ "move-mouse monitor-lazy-center" ];
       on-focus-changed = [ "move-mouse window-lazy-center" ];
 
       gaps = {
@@ -134,7 +123,6 @@ in
 
   services.jankyborders = {
     enable = true;
-    width = 5.0;
     hidpi = true;
     active_color = toBorderColor theme.accentHex;
     inactive_color = toBorderColor theme.palette.surface1;
