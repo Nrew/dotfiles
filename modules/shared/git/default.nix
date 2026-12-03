@@ -2,6 +2,8 @@
 let
   name = "Nrew";
   email = "andrew.sayegh29@gmail.com";
+
+  prettyLog = "log --graph --abbrev-commit --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'";
 in
 {
 
@@ -174,8 +176,8 @@ in
         dc = "diff --cached";
 
         # Log viewing
-        lg = "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit";
-        lga = "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --all";
+        lg = prettyLog;
+        lga = "${prettyLog} --all";
         ls = "log --pretty=format:'%C(yellow)%h%Cred%d %Creset%s%Cblue [%cn]' --decorate";
 
         # Branch management
