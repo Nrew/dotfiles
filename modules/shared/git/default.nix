@@ -25,7 +25,6 @@ in
     options = {
       diff-so-fancy = true;
       navigate = true;
-      light = false;
       side-by-side = true;
       line-numbers = true;
     };
@@ -41,10 +40,8 @@ in
     enable = true;
     settings = {
       gui = {
-        showFileTree = true;
         showRandomTip = false;
         nerdFontsVersion = "3";
-        skipDiscardChangeWarning = false;
       };
       # `pagers` (a list), not the old `paging` mapping. lazygit migrates the
       # old key on startup and writes the result back to its config file — which
@@ -67,9 +64,7 @@ in
   programs.gh = {
     enable = true;
     settings = {
-      version = 1;
       git_protocol = "ssh";
-      prompt = "enabled";
       aliases = {
         co = "pr checkout";
         pv = "pr view";
@@ -140,8 +135,6 @@ in
         autocrlf = "input";
       };
 
-      color.ui = true;
-
       # Helper settings
       help.autocorrect = 1;
 
@@ -154,9 +147,6 @@ in
         autosquash = true;
         autostash = true;
       };
-
-      # Security settings
-      # commit.gpgSign = true;
 
       # Remote URL shortcuts
       url."git@github.com:".insteadOf = "gh:";
