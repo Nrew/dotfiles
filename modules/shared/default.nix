@@ -21,6 +21,7 @@
     ./sesh
     ./spicetify
     ./starship
+    ./tealdeer
     ./tmux
     ./vivid
     ./yazi
