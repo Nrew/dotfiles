@@ -5,6 +5,27 @@
   ...
 }:
 
+let
+  # Shown before a window's name, keyed by an fnmatch pattern for the program
+  # running in it.
+  programIcons = [
+    {
+      pattern = "claude";
+      icon = "";
+    }
+    {
+      pattern = "*vim";
+      icon = "";
+    }
+    {
+      pattern = "*sh";
+      icon = "";
+    }
+  ];
+  windowIcon = lib.foldr (
+    p: rest: "#{?#{m:${p.pattern},#{pane_current_command}},${p.icon} ,${rest}}"
+  ) "" programIcons;
+in
 {
   # Read when the catppuccin plugin loads, so it has to go in the plugin's own
   # extraConfig — home-manager emits that immediately before the plugin's
@@ -12,8 +33,10 @@
   catppuccin.tmux.extraConfig = ''
     set -g @catppuccin_window_status_style "rounded"
     set -g @catppuccin_window_number_position "right"
-    set -g @catppuccin_window_text " #W"
-    set -g @catppuccin_window_current_text " #W"
+    set -g @catppuccin_window_text " ${windowIcon}#W"
+    set -g @catppuccin_window_current_text " ${windowIcon}#W"
+    set -g @catppuccin_session_icon " "
+    set -g @catppuccin_date_time_icon "󰅐 "
     set -g @catppuccin_date_time_text " %H:%M"
   '';
 
@@ -98,8 +121,7 @@
           plugin = tmuxPlugins.cpu;
           extraConfig = ''
             set -g status-left ""
-            set -g  status-right "#{E:@catppuccin_status_application}"
-            set -ag status-right "#{E:@catppuccin_status_session}"
+            set -g  status-right "#{E:@catppuccin_status_session}"
             set -agF status-right "#{E:@catppuccin_status_cpu}"
             set -agF status-right "#{E:@catppuccin_status_battery}"
             set -ag status-right "#{E:@catppuccin_status_date_time}"
