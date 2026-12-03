@@ -46,10 +46,5 @@
     # when a new Home Manager release introduces backwards
     # incompatible changes.
     stateVersion = "26.05";
-
-    sessionVariables = {
-      EDITOR = "nvim";
-      VISUAL = "nvim";
-    };
   };
 }
