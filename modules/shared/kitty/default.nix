@@ -42,8 +42,8 @@ in
       input_delay = "3";
       sync_to_monitor = "yes";
 
-      shell_integration = "enabled";
-      allow_remote_control = "yes";
+      # "yes" would also obey escape codes in any output, ssh sessions included.
+      allow_remote_control = "socket-only";
       listen_on = "unix:/tmp/kitty-{kitty_pid}";
       enable_audio_bell = "no";
 
