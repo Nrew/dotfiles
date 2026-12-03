@@ -1,4 +1,4 @@
-{ pkgs, user, ... }:
+{ user, ... }:
 
 {
   # ───────────────────────────────────────────────────────────────────────────────
@@ -16,12 +16,8 @@
   # macOS-Specific Settings
   # ───────────────────────────────────────────────────────────────────────────────
 
-  # User configuration
-  users.users.${user} = {
-    home = "/Users/${user}";
-    isHidden = false;
-    shell = pkgs.zsh;
-  };
+  # home-manager's homeDirectory; other user fields only apply to knownUsers.
+  users.users.${user}.home = "/Users/${user}";
 
   # TouchID for sudo. reattach (pam_reattach) is what makes it work inside
   # tmux, which every kitty window runs; without it sudo falls back to the
