@@ -44,6 +44,9 @@
       # Automatically renumber windows when one is closed
       set -g renumber-windows on
 
+      # Lets kitty's graphics protocol through, for fastfetch's logo.
+      set -g allow-passthrough on
+
       # Split panes, preserving current path
       bind | split-window -h -c "#{pane_current_path}"
       bind - split-window -v -c "#{pane_current_path}"

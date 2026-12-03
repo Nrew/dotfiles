@@ -77,8 +77,8 @@
       # syntax highlighting at 1200, so at the default order 1000 the shell you
       # drop back into when tmux exits would be only half configured.
       (lib.mkOrder 1300 ''
-        # Run fastfetch on shell start (kitty terminal, before tmux attaches)
-        if [[ -n "$KITTY_WINDOW_ID" && -z "$TMUX" ]] && command -v fastfetch &>/dev/null; then
+        # Not before tmux: its screen would hide the output.
+        if [[ -n "$TMUX" && -z "$NVIM" && "$(tmux display -p -t "$TMUX_PANE" '#{session_name}:#{session_windows}:#{window_panes}')" == kitty-*:1:1 ]]; then
           fastfetch
         fi
 
