@@ -135,8 +135,7 @@ in
         autocrlf = "input";
       };
 
-      # Helper settings
-      help.autocorrect = 1;
+      help.autocorrect = "prompt";
 
       # Diff and merge settings
       diff.colorMoved = "default";
