@@ -30,9 +30,6 @@
     accent = "mauve";
   };
 
-  # Enable home-manager
-  programs.home-manager.enable = true;
-
   # Exports XDG_*_HOME and makes xdg.configFile work. The individual paths are
   # left at their defaults, which are already ~/.config, ~/.cache,
   # ~/.local/share and ~/.local/state.
