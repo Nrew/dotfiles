@@ -13,6 +13,7 @@
     ./fastfetch
     ./fd
     ./fzf
+    ./fzf-tab
     ./git
     ./kitty
     ./neovim
