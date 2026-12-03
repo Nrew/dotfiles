@@ -6,7 +6,6 @@
     with pkgs;
     [
       # CLI utilities
-      fd # Fast find alternative
       jq # JSON processor
       wget # File downloader
       curl # URL transfer tool

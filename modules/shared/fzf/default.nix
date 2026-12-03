@@ -1,8 +1,6 @@
 { ... }:
 let
-  # --follow to traverse symlinked project dirs, and .git excluded rather than
-  # left to fd's gitignore handling, which --hidden would otherwise expose.
-  fd = type: "fd --type ${type} --hidden --follow --exclude .git";
+  fd = type: "fd --type ${type} --hidden --follow";
 in
 {
   programs.fzf = {

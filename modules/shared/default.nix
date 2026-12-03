@@ -10,6 +10,7 @@
     ./dotfiles
     ./eza
     ./fastfetch
+    ./fd
     ./fzf
     ./git
     ./kitty
