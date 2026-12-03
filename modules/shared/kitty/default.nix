@@ -37,11 +37,6 @@ in
 
       background_opacity = toString config.theme.opacity.terminal;
 
-      # Smooth animations for clean minimal aesthetics
-      repaint_delay = "10";
-      input_delay = "3";
-      sync_to_monitor = "yes";
-
       # "yes" would also obey escape codes in any output, ssh sessions included.
       allow_remote_control = "socket-only";
       listen_on = "unix:/tmp/kitty-{kitty_pid}";
