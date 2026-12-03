@@ -19,6 +19,8 @@
   # home-manager's homeDirectory; other user fields only apply to knownUsers.
   users.users.${user}.home = "/Users/${user}";
 
+  environment.variables.LANG = "en_US.UTF-8";
+
   # TouchID for sudo. reattach (pam_reattach) is what makes it work inside
   # tmux, which every kitty window runs; without it sudo falls back to the
   # password prompt there.

@@ -36,17 +36,9 @@
 
   # ────────────────────────────────────────────────────────────────
   # Environment Variables
-  #
-  # These reach shell sessions and their children. hosts/owl additionally feeds
-  # the telemetry set to launchd so GUI-launched apps are covered; see
-  # ./telemetry-env.nix for why one mechanism is not enough.
   # ────────────────────────────────────────────────────────────────
 
-  environment.variables = {
-    LANG = "en_US.UTF-8";
-    LC_ALL = "en_US.UTF-8";
-  }
-  // import ./telemetry-env.nix;
+  environment.variables = import ./telemetry-env.nix;
 
   # ────────────────────────────────────────────────────────────────
   # Nix Settings
