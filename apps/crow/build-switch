@@ -1,22 +1,19 @@
 #!/bin/sh -e
-
-GREEN='\033[1;32m'
-YELLOW='\033[1;33m'
-NC='\033[0m'
+. "$(dirname "$0")/../lib.sh"
 
 HOST="crow"
 
 # Same flow as Owl's build-switch: nh shows a closure diff before activating
 # and elevates only for activation, so this must not run under sudo. The
 # fallback covers a fresh install, where nh arrives with the first switch.
-if command -v nh > /dev/null 2>&1; then
-  printf '%b\n' "${YELLOW}Building and switching with nh...${NC}"
+if command -v nh >/dev/null 2>&1; then
+  step "Building and switching with nh..."
   # Installable before "$@"; see apps/owl/build-switch.
   nh os switch --hostname "$HOST" . "$@"
 else
-  printf '%b\n' "${YELLOW}nh not found, falling back to nixos-rebuild...${NC}"
-  # Pass the SSH agent through so root can fetch private flake inputs
+  step "nh not found, falling back to nixos-rebuild..."
+  # Pass the SSH agent through so root can fetch private flake inputs.
   sudo SSH_AUTH_SOCK="$SSH_AUTH_SOCK" /run/current-system/sw/bin/nixos-rebuild switch --flake .#"$HOST" "$@"
 fi
 
-printf '%b\n' "${GREEN}Switch to new generation complete!${NC}"
+ok "Switch to new generation complete!"

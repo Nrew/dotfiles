@@ -1,11 +1,8 @@
 #!/bin/sh -e
+. "$(dirname "$0")/../lib.sh"
 
-GREEN='\033[1;32m'
-YELLOW='\033[1;33m'
-NC='\033[0m'
-
-printf '%b\n' "${YELLOW}Updating flake inputs...${NC}"
+step "Updating flake inputs..."
 nix flake update
 
-printf '%b\n' "${GREEN}Inputs updated.${NC}"
-printf '%b\n' "${YELLOW}Review with 'git diff flake.lock', then apply with 'nix run .#build-switch'.${NC}"
+ok "Inputs updated."
+step "Review with 'git diff flake.lock', then apply with 'nix run .#build-switch'."

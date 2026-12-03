@@ -1,22 +1,19 @@
 #!/bin/sh -e
-
-GREEN='\033[1;32m'
-YELLOW='\033[1;33m'
-NC='\033[0m'
+. "$(dirname "$0")/../lib.sh"
 
 if [ "$(uname)" = "Darwin" ]; then
-  printf '%b\n' "${YELLOW}Evaluating Owl (nix-darwin)...${NC}"
+  step "Evaluating Owl (nix-darwin)..."
   nix build .#darwinConfigurations.owl.system --dry-run
 
-  printf '%b\n' "${YELLOW}Sanity-checking Crow wiring (full evaluation needs a Linux machine)...${NC}"
+  step "Sanity-checking Crow..."
   nix eval --raw .#nixosConfigurations.crow.config.networking.hostName >/dev/null
   nix eval --raw .#nixosConfigurations.crow.config.home-manager.users.nrew.home.homeDirectory >/dev/null
 else
-  printf '%b\n' "${YELLOW}Evaluating Crow (NixOS)...${NC}"
+  step "Evaluating Crow (NixOS)..."
   nix build .#nixosConfigurations.crow.config.system.build.toplevel --dry-run
 
-  printf '%b\n' "${YELLOW}Sanity-checking Owl wiring (full evaluation needs a Mac)...${NC}"
+  step "Sanity-checking Owl..."
   nix eval --raw .#darwinConfigurations.owl.config.home-manager.users.nrew.home.homeDirectory >/dev/null
 fi
 
-printf '%b\n' "${GREEN}All checks passed!${NC}"
+ok "All checks passed!"

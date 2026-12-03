@@ -1,8 +1,5 @@
 #!/bin/sh -e
-
-GREEN='\033[1;32m'
-YELLOW='\033[1;33m'
-NC='\033[0m'
+. "$(dirname "$0")/../lib.sh"
 
 HOST="owl"
 
@@ -15,21 +12,18 @@ HOST="owl"
 #
 # The fallback matters for bootstrapping: on a fresh machine nh is not
 # installed until the first switch has already happened.
-if command -v nh > /dev/null 2>&1; then
-  printf '%b\n' "${YELLOW}Building and switching with nh...${NC}"
+if command -v nh >/dev/null 2>&1; then
+  step "Building and switching with nh..."
   # The installable must come before "$@": nh's signature is
   # `[OPTIONS] [INSTALLABLE] [-- <EXTRA_ARGS>]`, so passing extra nix args as
   # `-- --foo` with "$@" first would place `.` after the separator, consuming
   # it as a nix argument and leaving nh with no installable.
   nh darwin switch --hostname "$HOST" . "$@"
 else
-  printf '%b\n' "${YELLOW}nh not found, falling back to darwin-rebuild...${NC}"
-
-  printf '%b\n' "${YELLOW}Starting build...${NC}"
+  step "nh not found, falling back to darwin-rebuild..."
+  # darwin-rebuild isn't on PATH until the first switch.
   system=$(nix --extra-experimental-features 'nix-command flakes' build --no-link --print-out-paths .#darwinConfigurations."$HOST".system "$@")
-
-  printf '%b\n' "${YELLOW}Switching to new generation...${NC}"
   sudo "$system/sw/bin/darwin-rebuild" switch --flake .#"$HOST" "$@"
 fi
 
-printf '%b\n' "${GREEN}Switch to new generation complete!${NC}"
+ok "Switch to new generation complete!"
