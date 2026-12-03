@@ -16,7 +16,7 @@ let
     in
     "38;2;${channel 0};${channel 2};${channel 4}";
 
-  inherit (config.theme) palette;
+  inherit (config.theme) palette accentHex;
 
   # Each info module carries its own accent, so the block walks all 14 top to
   # bottom: system blue->green, environment yellow->red, hardware
@@ -47,8 +47,8 @@ in
         separator = "  ";
         key.width = 24;
         color = {
-          keys = fg config.theme.palette.subtext0;
-          output = fg config.theme.palette.text;
+          keys = fg palette.subtext0;
+          output = fg palette.text;
         };
       };
 
@@ -57,9 +57,9 @@ in
           type = "title";
           format = "[ {1}@{2} ]";
           color = {
-            user = fg config.theme.accentHex;
-            at = fg config.theme.palette.overlay1;
-            host = fg config.theme.accentHex;
+            user = fg accentHex;
+            at = fg palette.overlay1;
+            host = fg accentHex;
           };
         }
         rule
