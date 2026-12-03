@@ -4,6 +4,5 @@
   # This covers zsh completion, fzf previews, tree and coreutils ls.
   programs.vivid = {
     enable = true;
-    enableZshIntegration = true;
   };
 }

@@ -2,7 +2,6 @@
 {
   programs.atuin = {
     enable = true;
-    enableZshIntegration = true;
 
     # Up-arrow stays bound to the prefix search set up in the zsh module;
     # ctrl-r is atuin's.

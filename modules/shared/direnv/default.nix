@@ -2,7 +2,6 @@
 {
   programs.direnv = {
     enable = true;
-    enableZshIntegration = true;
 
     # Caches `use flake` evaluations and keeps a GC root for them, so entering a
     # project shell does not re-evaluate the flake or lose it to nix-collect-

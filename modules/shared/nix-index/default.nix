@@ -6,7 +6,6 @@
 
   programs.nix-index = {
     enable = true;
-    enableZshIntegration = true;
 
     # Upstream symlinks ~/.cache/nix-index/files into the store. Running
     # `nix-index` by hand would replace it with a real file and the next switch

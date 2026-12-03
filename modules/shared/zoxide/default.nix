@@ -4,6 +4,5 @@
   # interactive jump that reuses the fzf configured in modules/shared/fzf.
   programs.zoxide = {
     enable = true;
-    enableZshIntegration = true;
   };
 }

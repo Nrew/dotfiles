@@ -2,7 +2,6 @@
 {
   programs.yazi = {
     enable = true;
-    enableZshIntegration = true;
 
     # `y` instead of `yazi`, so quitting cd's the shell to the last directory.
     shellWrapperName = "y";
