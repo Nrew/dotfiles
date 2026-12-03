@@ -87,7 +87,7 @@
           if [[ -n "$KITTY_WINDOW_ID" ]]; then
             tmux new-session -A -s "kitty-''${KITTY_WINDOW_ID}"
           else
-            tmux attach-session -t main 2>/dev/null || tmux new-session -s main
+            tmux new-session -A -s main
           fi
         fi
       '')
