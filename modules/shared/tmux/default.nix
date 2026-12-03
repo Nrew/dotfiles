@@ -27,6 +27,7 @@
     historyLimit = 50000;
     keyMode = "vi";
     customPaneNavigationAndResize = true;
+    focusEvents = true; # so neovim knows when the terminal gains/loses focus
     prefix = "C-space";
 
     extraConfig = ''
@@ -65,9 +66,6 @@
 
       # Reload config
       bind r source-file ${config.xdg.configHome}/tmux/tmux.conf \; display "Config reloaded!"
-
-      # Focus events so neovim knows when the terminal gains/loses focus
-      set -g focus-events on
 
       # True colour passthrough
       set -sa terminal-overrides ",xterm*:Tc"
