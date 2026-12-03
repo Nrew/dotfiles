@@ -215,9 +215,6 @@ in
     # Git Ignore Patterns
     # ────────────────────────────────────────────────────────────────
     ignores = [
-      # Version control
-      ".git/"
-
       # Build outputs
       "dist/"
       "build/"
