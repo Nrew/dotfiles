@@ -8,6 +8,7 @@
     enable = true;
 
     dotDir = "${config.xdg.configHome}/zsh";
+    defaultKeymap = "viins";
     enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
@@ -69,7 +70,7 @@
         bindkey "^[[A" up-line-or-beginning-search
         bindkey "^[[B" down-line-or-beginning-search
 
-        # Fix backspace in vi mode
+        # viins backspace otherwise stops at the point insert mode began.
         bindkey "^?" backward-delete-char
 
         # Remove / from WORDCHARS for better path word navigation
