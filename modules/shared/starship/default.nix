@@ -17,7 +17,7 @@ in
       continuation_prompt = "[∙](overlay0) ";
 
       format = ''
-        $username$hostname$directory$git_branch$git_commit$git_state$git_status$fill$c$golang$java$lua$nodejs$python$rust$swift$nix_shell$jobs$cmd_duration
+        $username$hostname$directory$git_branch$git_commit$git_state$git_status$jj_bookmark$jj_status$fill$c$golang$java$lua$nodejs$python$rust$swift$nix_shell$jobs$cmd_duration
         $env_var$character
       '';
 
@@ -85,6 +85,19 @@ in
         behind = "⇣";
         diverged = "⇕";
         stashed = "≡";
+      };
+
+      jj_bookmark = {
+        style = "subtext0";
+        format = "[$symbol$bookmark$diverged]($style) ";
+      };
+
+      # Same symbols-only look as git_status.
+      jj_status = {
+        style = "peach";
+        format = "([$all]($style) )";
+        # jj's working copy is usually undescribed, so this would always show.
+        description_empty = "";
       };
 
       c = language " ";
