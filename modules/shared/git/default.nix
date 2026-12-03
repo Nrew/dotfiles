@@ -109,6 +109,11 @@ in
     };
   };
 
+  programs.difftastic = {
+    enable = true;
+    jujutsu.enable = true;
+  };
+
   programs.jujutsu = {
     enable = true;
     settings.user = { inherit name email; };
@@ -144,6 +149,14 @@ in
 
       # Diff and merge settings
       diff.colorMoved = "default";
+
+      # `git difftool` for syntax-aware diffs. Set by hand: home-manager's
+      # difftastic git integration cannot coexist with delta's.
+      diff.tool = "difftastic";
+      difftool = {
+        prompt = false;
+        difftastic.cmd = ''${pkgs.difftastic}/bin/difft "$LOCAL" "$REMOTE"'';
+      };
       merge.conflictstyle = "zdiff3";
 
       # Rebase configuration
