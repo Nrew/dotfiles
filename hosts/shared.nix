@@ -8,6 +8,7 @@
     git # root fetches flake inputs with it
     cmake
     cargo
+    rustc
     texinfo
 
     (python3.withPackages (
